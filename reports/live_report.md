@@ -1,0 +1,9 @@
+# Live WNBA Recommendations
+Generated: 2025-08-21 12:01:28
+
+| Time | Game | Bet | Prob | Odds | Edge | Stake |
+|---|---|---|---|---|---|---|
+| 2025-08-21T23:00:00Z | WASHINGTON MYSTICS @ CONNECTICUT SUN | HOME | 0.774 | 2.19 | 0.317 | $145.96 |
+| 2025-08-21T02:00:00Z | DALLAS WINGS @ LOS ANGELES SPARKS | AWAY | 0.410 | 3.87 | 0.151 | $51.01 |
+| 2025-08-21T23:00:00Z | CHICAGO SKY @ NEW YORK LIBERTY | AWAY | 0.275 | 7.11 | 0.134 | $38.97 |
+| 2025-08-22T02:00:00Z | PHOENIX MERCURY @ LAS VEGAS ACES | HOME | 0.619 | 1.78 | 0.059 | $33.45 |

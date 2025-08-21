@@ -1,0 +1,6 @@
+id,commence_time,home_team,away_team,home_odds,away_odds,home_odds_std,away_odds_std,num_bookmakers,source
+sample_1,2025-08-21T02:00:00Z,LOS ANGELES SPARKS,DALLAS WINGS,1.26,3.87,0.015,0.216,9,sample_data
+sample_2,2025-08-21T23:00:00Z,NEW YORK LIBERTY,CHICAGO SKY,1.09,7.11,0.015,0.597,5,sample_data
+sample_3,2025-08-22T02:00:00Z,CONNECTICUT SUN,INDIANA FEVER,1.45,2.85,0.025,0.085,7,sample_data
+sample_4,2025-08-22T23:00:00Z,LAS VEGAS ACES,PHOENIX MERCURY,1.18,4.25,0.020,0.150,8,sample_data
+sample_5,2025-08-23T02:00:00Z,SEATTLE STORM,MINNESOTA LYNX,1.65,2.35,0.030,0.075,6,sample_data
