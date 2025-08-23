@@ -1,0 +1,56 @@
+{
+  "timestamp": "2025-08-23T16:06:26.143652",
+  "data": [
+    {
+      "commence_time": "2025-08-23T18:00:00Z",
+      "home_team": "Atlanta Dream",
+      "away_team": "New York Liberty",
+      "home_odds": 1.498888888888889,
+      "away_odds": 2.643333333333333,
+      "home_odds_std": 0.026010444246043634,
+      "away_odds_std": 0.040276819911981995,
+      "spread": -4.555555555555555,
+      "total": 161.77777777777777,
+      "over_odds": 1.9000000000000001,
+      "under_odds": 1.9155555555555555,
+      "num_bookmakers": 9,
+      "bookmakers": "fanduel, mybookieag, lowvig, bovada, betus, betonlineag, draftkings, betmgm, betrivers",
+      "data_source": "The Odds API",
+      "data_quality_score": 0.983
+    },
+    {
+      "commence_time": "2025-08-23T19:00:00Z",
+      "home_team": "Washington Mystics",
+      "away_team": "Las Vegas Aces",
+      "home_odds": 3.945555555555556,
+      "away_odds": 1.2566666666666668,
+      "home_odds_std": 0.13022298065763213,
+      "away_odds_std": 0.010540925533894607,
+      "spread": 8.444444444444445,
+      "total": 161.0,
+      "over_odds": 1.9177777777777776,
+      "under_odds": 1.8922222222222222,
+      "num_bookmakers": 9,
+      "bookmakers": "fanduel, mybookieag, lowvig, bovada, betus, betonlineag, draftkings, betmgm, betrivers",
+      "data_source": "The Odds API",
+      "data_quality_score": 0.965
+    },
+    {
+      "commence_time": "2025-08-23T20:00:00Z",
+      "home_team": "Chicago Sky",
+      "away_team": "Connecticut Sun",
+      "home_odds": 1.6644444444444444,
+      "away_odds": 2.243333333333333,
+      "home_odds_std": 0.03269764215458255,
+      "away_odds_std": 0.04807401700618649,
+      "spread": -2.7777777777777777,
+      "total": 159.22222222222223,
+      "over_odds": 1.9088888888888889,
+      "under_odds": 1.9088888888888889,
+      "num_bookmakers": 9,
+      "bookmakers": "fanduel, mybookieag, lowvig, bovada, betus, betonlineag, draftkings, betmgm, betrivers",
+      "data_source": "The Odds API",
+      "data_quality_score": 0.98
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "timestamp": "2025-08-23T16:06:27.412829",
+  "data": [
+    {
+      "commence_time": "2025-08-23T18:00Z",
+      "home_team": "Dream",
+      "away_team": "Liberty",
+      "home_odds": null,
+      "away_odds": null,
+      "home_odds_std": 0,
+      "away_odds_std": 0,
+      "spread": null,
+      "total": null,
+      "over_odds": null,
+      "under_odds": null,
+      "num_bookmakers": 0,
+      "bookmakers": "",
+      "data_source": "ESPN API",
+      "data_quality_score": 0.1
+    },
+    {
+      "commence_time": "2025-08-23T19:00Z",
+      "home_team": "Mystics",
+      "away_team": "Aces",
+      "home_odds": null,
+      "away_odds": null,
+      "home_odds_std": 0,
+      "away_odds_std": 0,
+      "spread": null,
+      "total": null,
+      "over_odds": null,
+      "under_odds": null,
+      "num_bookmakers": 0,
+      "bookmakers": "",
+      "data_source": "ESPN API",
+      "data_quality_score": 0.1
+    },
+    {
+      "commence_time": "2025-08-23T20:00Z",
+      "home_team": "Sky",
+      "away_team": "Sun",
+      "home_odds": null,
+      "away_odds": null,
+      "home_odds_std": 0,
+      "away_odds_std": 0,
+      "spread": null,
+      "total": null,
+      "over_odds": null,
+      "under_odds": null,
+      "num_bookmakers": 0,
+      "bookmakers": "",
+      "data_source": "ESPN API",
+      "data_quality_score": 0.1
+    }
+  ]
+}
