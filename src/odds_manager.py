@@ -569,6 +569,60 @@ class AdvancedOddsManager:
         
         logger.info(f"Data quality metrics updated: {self.data_quality_metrics}")
     
+    def test_api_connection(self) -> bool:
+        """Test if The Odds API connection is working"""
+        try:
+            # Try to get a simple response from the API
+            test_url = f"{self.primary_api['base_url']}/sports"
+            response = requests.get(test_url, params={'apiKey': self.primary_api['key']})
+            return response.status_code == 200
+        except Exception as e:
+            logger.error(f"API connection test failed: {e}")
+            return False
+    
+    def get_match_odds(self, home_team: str, away_team: str) -> Optional[Dict[str, Any]]:
+        """Get odds for a specific match"""
+        try:
+            # Fetch odds for WNBA
+            odds_df = self.fetch_odds_comprehensive()
+            
+            if odds_df.empty:
+                return None
+            
+            # Find the specific match
+            match_mask = (
+                (odds_df['home_team'].str.contains(home_team, case=False, na=False)) &
+                (odds_df['away_team'].str.contains(away_team, case=False, na=False))
+            ) | (
+                (odds_df['home_team'].str.contains(away_team, case=False, na=False)) &
+                (odds_df['away_team'].str.contains(home_team, case=False, na=False))
+            )
+            
+            match_odds = odds_df[match_mask]
+            
+            if match_odds.empty:
+                return None
+            
+            # Return the first match found
+            match = match_odds.iloc[0]
+            
+            return {
+                'home_team': match['home_team'],
+                'away_team': match['away_team'],
+                'home_odds': match['home_odds'],
+                'away_odds': match['away_odds'],
+                'spread': match['spread'],
+                'total': match['total'],
+                'over_odds': match['over_odds'],
+                'under_odds': match['under_odds'],
+                'commence_time': match['commence_time'],
+                'data_quality_score': match['data_quality_score']
+            }
+            
+        except Exception as e:
+            logger.error(f"Failed to get match odds for {home_team} vs {away_team}: {e}")
+            return None
+    
     def get_data_quality_report(self) -> Dict[str, Any]:
         """Get comprehensive data quality report"""
         return {

@@ -424,14 +424,18 @@ class AutomaticModelTrainer:
             # Feature selection
             X_selected, selected_features = self.select_features(X, y)
             
+            # Create and fit feature scaler
+            self.feature_scaler = StandardScaler()
+            X_scaled = self.feature_scaler.fit_transform(X_selected)
+            
             # Create and train ensemble model
             self.ensemble_model = self.create_ensemble_model()
             
             # Time series cross-validation
             tscv = TimeSeriesSplit(n_splits=self.training_config["cv_folds"])
             
-            # Train model
-            self.ensemble_model.fit(X_selected, y)
+            # Train model with scaled features
+            self.ensemble_model.fit(X_scaled, y)
             
             # Evaluate model
             cv_scores = cross_val_score(self.ensemble_model, X_selected, y, cv=tscv, scoring='accuracy')
@@ -450,6 +454,9 @@ class AutomaticModelTrainer:
                 'feature_importance': feature_importance,
                 'model_version': self._get_next_model_version()
             }
+            
+            # Store the selected features for prediction
+            self.selected_features = selected_features
             
             # Save model
             self._save_model()
@@ -556,10 +563,10 @@ class AutomaticModelTrainer:
                 logger.warning("No models in registry")
                 return False
             
-            # Find best model by CV accuracy
+            # Find best model by CV accuracy, then by training date (newer is better)
             best_model = max(
                 self.model_registry['models'].values(),
-                key=lambda x: x.get('cv_accuracy', 0)
+                key=lambda x: (x.get('cv_accuracy', 0), x.get('training_date', ''))
             )
             
             model_version = best_model['version']

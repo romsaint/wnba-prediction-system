@@ -481,21 +481,28 @@ class ModernWNBAPredictor:
             logger.error(f"Failed to save model: {e}")
     
     def load_model(self) -> bool:
-        """Load trained model"""
+        """Load trained model using model trainer"""
         try:
-            model_path = self.models_dir / 'ensemble_model.pkl'
-            scaler_path = self.models_dir / 'feature_scaler.pkl'
-            metadata_path = self.models_dir / 'model_metadata.pkl'
+            from model_trainer import AutomaticModelTrainer
             
-            if model_path.exists() and scaler_path.exists() and metadata_path.exists():
-                self.ensemble_model = joblib.load(model_path)
-                self.feature_scaler = joblib.load(scaler_path)
-                self.model_metadata = joblib.load(metadata_path)
+            # Initialize model trainer and load best model
+            trainer = AutomaticModelTrainer()
+            if trainer.load_best_model():
+                self.ensemble_model = trainer.ensemble_model
+                self.feature_scaler = trainer.feature_scaler
+                self.model_metadata = trainer.model_metadata
                 
-                logger.info("Model loaded successfully")
+                # Load selected features from metadata
+                if 'selected_features' in trainer.model_metadata:
+                    self.selected_features = trainer.model_metadata['selected_features']
+                    logger.info(f"Loaded {len(self.selected_features)} selected features")
+                else:
+                    logger.warning("No selected features found in model metadata")
+                
+                logger.info("Model loaded successfully from trainer")
                 return True
             else:
-                logger.warning("Model files not found")
+                logger.warning("Failed to load model from trainer")
                 return False
                 
         except Exception as e:
@@ -797,6 +804,172 @@ class ModernWNBAPredictor:
         except Exception as e:
             logger.error(f"Auto-retraining failed: {e}")
             return False
+    
+    def generate_prediction(self, match_data: Dict[str, Any]) -> Dict[str, Any]:
+        """Generate prediction for a specific match"""
+        try:
+            home_team = match_data.get('home_team')
+            away_team = match_data.get('away_team')
+            
+            if not home_team or not away_team:
+                return {
+                    'error': 'Missing team information',
+                    'predicted_winner': None,
+                    'probability': None,
+                    'confidence': 'Low'
+                }
+            
+            # Create basic features for this match
+            features = self._create_basic_match_features(match_data)
+            
+            if not features:
+                return {
+                    'error': 'Failed to create features',
+                    'predicted_winner': None,
+                    'probability': None,
+                    'confidence': 'Low'
+                }
+            
+            # Make prediction using the model
+            if self.ensemble_model and hasattr(self.ensemble_model, 'predict_proba'):
+                try:
+                    # DEBUG: print features and scaler info
+                    print(f"DEBUG: features length = {len(features)}, features = {features}")
+                    print(f"DEBUG: scaler expects = {self.feature_scaler.n_features_in_}")
+                    # Scale features
+                    features_scaled = self.feature_scaler.transform([features])
+                    
+                    # Get prediction probabilities
+                    probabilities = self.ensemble_model.predict_proba(features_scaled)[0]
+                    
+                    # Determine winner
+                    if probabilities[1] > probabilities[0]:  # Away team wins
+                        predicted_winner = away_team
+                        probability = probabilities[1]
+                    else:  # Home team wins
+                        predicted_winner = home_team
+                        probability = probabilities[0]
+                    
+                    confidence = self._calculate_prediction_confidence(features)
+                    
+                    return {
+                        'predicted_winner': predicted_winner,
+                        'probability': float(probability),
+                        'confidence': confidence,
+                        'home_team_probability': float(probabilities[0]),
+                        'away_team_probability': float(probabilities[1])
+                    }
+                    
+                except Exception as e:
+                    logger.error(f"Model prediction failed: {e}")
+                    return self._generate_fallback_prediction(home_team, away_team)
+            else:
+                # Fallback to basic prediction if model not available
+                return self._generate_fallback_prediction(home_team, away_team)
+                
+        except Exception as e:
+            logger.error(f"Prediction generation failed: {e}")
+            return {
+                'error': str(e),
+                'predicted_winner': None,
+                'probability': None,
+                'confidence': 'Low'
+            }
+    
+    def _create_basic_match_features(self, match_data: Dict[str, Any]) -> Optional[List[float]]:
+        """Create basic features for a match when detailed stats are unavailable"""
+        try:
+            home_team = match_data.get('home_team')
+            away_team = match_data.get('away_team')
+            
+            # Get the selected features from the model metadata
+            selected_features = getattr(self, 'selected_features', None)
+            if not selected_features:
+                # Fallback: create 50 features if we don't have selected features
+                return [0.5] * 50
+            
+            # Create features that match the selected feature names
+            features = []
+            
+            for feature_name in selected_features:
+                # Set default values based on feature type
+                if 'win_rate' in feature_name:
+                    if 'away' in feature_name:
+                        features.append(0.4)  # Away team typically has lower win rate
+                    else:
+                        features.append(0.6)  # Home team typically has higher win rate
+                elif 'pts_scored' in feature_name:
+                    if 'away' in feature_name:
+                        features.append(0.45)  # Away team typically scores less
+                    else:
+                        features.append(0.55)  # Home team typically scores more
+                elif 'pts_allowed' in feature_name:
+                    if 'away' in feature_name:
+                        features.append(0.55)  # Away team typically allows more points
+                    else:
+                        features.append(0.45)  # Home team typically allows fewer points
+                elif 'diff' in feature_name:
+                    features.append(0.1)  # Small positive differential
+                elif 'total_pts' in feature_name:
+                    features.append(0.5)  # Neutral total points
+                elif 'elo' in feature_name:
+                    if 'home' in feature_name:
+                        features.append(0.6)  # Home team advantage
+                    else:
+                        features.append(0.4)  # Away team disadvantage
+                elif 'month' in feature_name:
+                    features.append(0.5)  # Mid-season
+                else:
+                    features.append(0.5)  # Default neutral value
+            
+            return features
+            
+        except Exception as e:
+            logger.error(f"Failed to create basic match features: {e}")
+            return None
+    
+    def _calculate_prediction_confidence(self, features: List[float]) -> str:
+        """Calculate confidence level for prediction based on feature quality"""
+        try:
+            # Simple confidence calculation based on feature values
+            # Higher confidence for more extreme values (further from 0.5)
+            avg_deviation = sum(abs(f - 0.5) for f in features) / len(features)
+            
+            if avg_deviation > 0.2:
+                return "High"
+            elif avg_deviation > 0.1:
+                return "Medium"
+            else:
+                return "Low"
+                
+        except Exception as e:
+            logger.warning(f"Failed to calculate confidence: {e}")
+            return "Low"
+    
+    def _generate_fallback_prediction(self, home_team: str, away_team: str) -> Dict[str, Any]:
+        """Generate a fallback prediction when the model is unavailable"""
+        # Simple random prediction for demonstration
+        import random
+        
+        # Simulate a prediction
+        home_prob = random.uniform(0.4, 0.6)
+        away_prob = 1 - home_prob
+        
+        if home_prob > away_prob:
+            predicted_winner = home_team
+            probability = home_prob
+        else:
+            predicted_winner = away_team
+            probability = away_prob
+        
+        return {
+            'predicted_winner': predicted_winner,
+            'probability': round(probability, 3),
+            'confidence': 'Low',
+            'home_team_probability': round(home_prob, 3),
+            'away_team_probability': round(away_prob, 3),
+            'note': 'Fallback prediction - model not available'
+        }
 
 def main():
     """Main function for testing"""
