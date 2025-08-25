@@ -1,0 +1,31 @@
+# WNBA Prediction System V2 - Зависимости
+# Основные ML библиотеки
+xgboost>=1.7.0
+lightgbm>=4.0.0
+scikit-learn>=1.3.0
+optuna>=3.0.0
+
+# Обработка данных
+pandas>=2.0.0
+numpy>=1.24.0
+
+# API и HTTP
+requests>=2.31.0
+urllib3>=2.0.0
+
+# Логирование и утилиты
+python-dateutil>=2.8.0
+pytz>=2023.3
+
+# Дополнительные ML инструменты
+joblib>=1.3.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Тестирование
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Документация
+jupyter>=1.0.0
+notebook>=6.5.0

@@ -31,10 +31,10 @@ class ESPNManager:
         self.last_request_time = 0
         self.min_request_interval = 1.0  # 1 second between requests
         
-        # Cache for API responses
+        # Cache for API responses - ИСПРАВЛЕНО: 5 минут вместо 1 часа
         self.cache_dir = Path("data/cache/espn")
         self.cache_dir.mkdir(parents=True, exist_ok=True)
-        self.cache_ttl = 3600  # 1 hour cache
+        self.cache_ttl = 300  # 5 minutes cache (300 seconds)
         
         # Timezone handling for daylight saving time adjustment
         self.utc_tz = pytz.UTC

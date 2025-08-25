@@ -1,0 +1,3008 @@
+{
+  "data": [
+    {
+      "id": 874129,
+      "date": "1946-11-01",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 66,
+      "visitor_team_score": 68,
+      "datetime": null,
+      "home_team": {
+        "id": 41,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Toronto Huskies",
+        "full_name": "Toronto Huskies",
+        "abbreviation": "HUS"
+      },
+      "visitor_team": {
+        "id": 20,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "New York",
+        "name": "Knicks",
+        "full_name": "New York Knicks",
+        "abbreviation": "NYK"
+      }
+    },
+    {
+      "id": 874125,
+      "date": "1946-11-02",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 63,
+      "visitor_team_score": 47,
+      "datetime": null,
+      "home_team": {
+        "id": 37,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Chicago Stags",
+        "full_name": "Chicago Stags",
+        "abbreviation": "CHS"
+      },
+      "visitor_team": {
+        "id": 20,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "New York",
+        "name": "Knicks",
+        "full_name": "New York Knicks",
+        "abbreviation": "NYK"
+      }
+    },
+    {
+      "id": 874126,
+      "date": "1946-11-02",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 59,
+      "visitor_team_score": 53,
+      "datetime": null,
+      "home_team": {
+        "id": 43,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Providence Steamrollers",
+        "full_name": "Providence Steamrollers",
+        "abbreviation": "PRO"
+      },
+      "visitor_team": {
+        "id": 2,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "Boston",
+        "name": "Celtics",
+        "full_name": "Boston Celtics",
+        "abbreviation": "BOS"
+      }
+    },
+    {
+      "id": 874127,
+      "date": "1946-11-02",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 56,
+      "visitor_team_score": 51,
+      "datetime": null,
+      "home_team": {
+        "id": 38,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "St. Louis Bombers",
+        "full_name": "St. Louis Bombers",
+        "abbreviation": "BOM"
+      },
+      "visitor_team": {
+        "id": 44,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Pittsburgh Ironmen",
+        "full_name": "Pittsburgh Ironmen",
+        "abbreviation": "PIT"
+      }
+    },
+    {
+      "id": 874128,
+      "date": "1946-11-02",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 33,
+      "visitor_team_score": 50,
+      "datetime": null,
+      "home_team": {
+        "id": 40,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Detroit Falcons",
+        "full_name": "Detroit Falcons",
+        "abbreviation": "DEF"
+      },
+      "visitor_team": {
+        "id": 42,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Washington Capitols",
+        "full_name": "Washington Capitols",
+        "abbreviation": "WAS"
+      }
+    },
+    {
+      "id": 874124,
+      "date": "1946-11-03",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 71,
+      "visitor_team_score": 60,
+      "datetime": null,
+      "home_team": {
+        "id": 39,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Cleveland Rebels",
+        "full_name": "Cleveland Rebels",
+        "abbreviation": "CLR"
+      },
+      "visitor_team": {
+        "id": 41,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Toronto Huskies",
+        "full_name": "Toronto Huskies",
+        "abbreviation": "HUS"
+      }
+    },
+    {
+      "id": 874123,
+      "date": "1946-11-04",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 56,
+      "visitor_team_score": 71,
+      "datetime": null,
+      "home_team": {
+        "id": 44,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Pittsburgh Ironmen",
+        "full_name": "Pittsburgh Ironmen",
+        "abbreviation": "PIT"
+      },
+      "visitor_team": {
+        "id": 42,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Washington Capitols",
+        "full_name": "Washington Capitols",
+        "abbreviation": "WAS"
+      }
+    },
+    {
+      "id": 874121,
+      "date": "1946-11-05",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 55,
+      "visitor_team_score": 57,
+      "datetime": null,
+      "home_team": {
+        "id": 2,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "Boston",
+        "name": "Celtics",
+        "full_name": "Boston Celtics",
+        "abbreviation": "BOS"
+      },
+      "visitor_team": {
+        "id": 37,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Chicago Stags",
+        "full_name": "Chicago Stags",
+        "abbreviation": "CHS"
+      }
+    },
+    {
+      "id": 874122,
+      "date": "1946-11-05",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 49,
+      "visitor_team_score": 53,
+      "datetime": null,
+      "home_team": {
+        "id": 40,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Detroit Falcons",
+        "full_name": "Detroit Falcons",
+        "abbreviation": "DEF"
+      },
+      "visitor_team": {
+        "id": 38,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "St. Louis Bombers",
+        "full_name": "St. Louis Bombers",
+        "abbreviation": "BOM"
+      }
+    },
+    {
+      "id": 874118,
+      "date": "1946-11-07",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 73,
+      "visitor_team_score": 65,
+      "datetime": null,
+      "home_team": {
+        "id": 43,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Providence Steamrollers",
+        "full_name": "Providence Steamrollers",
+        "abbreviation": "PRO"
+      },
+      "visitor_team": {
+        "id": 37,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Chicago Stags",
+        "full_name": "Chicago Stags",
+        "abbreviation": "CHS"
+      }
+    },
+    {
+      "id": 874119,
+      "date": "1946-11-07",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 63,
+      "visitor_team_score": 70,
+      "datetime": null,
+      "home_team": {
+        "id": 38,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "St. Louis Bombers",
+        "full_name": "St. Louis Bombers",
+        "abbreviation": "BOM"
+      },
+      "visitor_team": {
+        "id": 20,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "New York",
+        "name": "Knicks",
+        "full_name": "New York Knicks",
+        "abbreviation": "NYK"
+      }
+    },
+    {
+      "id": 874120,
+      "date": "1946-11-07",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 81,
+      "visitor_team_score": 75,
+      "datetime": null,
+      "home_team": {
+        "id": 10,
+        "conference": "West",
+        "division": "Pacific",
+        "city": "Golden State",
+        "name": "Warriors",
+        "full_name": "Golden State Warriors",
+        "abbreviation": "GSW"
+      },
+      "visitor_team": {
+        "id": 44,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Pittsburgh Ironmen",
+        "full_name": "Pittsburgh Ironmen",
+        "abbreviation": "PIT"
+      }
+    },
+    {
+      "id": 874117,
+      "date": "1946-11-08",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 73,
+      "visitor_team_score": 71,
+      "datetime": null,
+      "home_team": {
+        "id": 41,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Toronto Huskies",
+        "full_name": "Toronto Huskies",
+        "abbreviation": "HUS"
+      },
+      "visitor_team": {
+        "id": 40,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Detroit Falcons",
+        "full_name": "Detroit Falcons",
+        "abbreviation": "DEF"
+      }
+    },
+    {
+      "id": 874113,
+      "date": "1946-11-09",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 70,
+      "visitor_team_score": 69,
+      "datetime": null,
+      "home_team": {
+        "id": 38,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "St. Louis Bombers",
+        "full_name": "St. Louis Bombers",
+        "abbreviation": "BOM"
+      },
+      "visitor_team": {
+        "id": 42,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Washington Capitols",
+        "full_name": "Washington Capitols",
+        "abbreviation": "WAS"
+      }
+    },
+    {
+      "id": 874114,
+      "date": "1946-11-09",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 69,
+      "visitor_team_score": 46,
+      "datetime": null,
+      "home_team": {
+        "id": 40,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Detroit Falcons",
+        "full_name": "Detroit Falcons",
+        "abbreviation": "DEF"
+      },
+      "visitor_team": {
+        "id": 2,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "Boston",
+        "name": "Celtics",
+        "full_name": "Boston Celtics",
+        "abbreviation": "BOS"
+      }
+    },
+    {
+      "id": 874115,
+      "date": "1946-11-09",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 76,
+      "visitor_team_score": 66,
+      "datetime": null,
+      "home_team": {
+        "id": 43,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Providence Steamrollers",
+        "full_name": "Providence Steamrollers",
+        "abbreviation": "PRO"
+      },
+      "visitor_team": {
+        "id": 44,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Pittsburgh Ironmen",
+        "full_name": "Pittsburgh Ironmen",
+        "abbreviation": "PIT"
+      }
+    },
+    {
+      "id": 874116,
+      "date": "1946-11-09",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 62,
+      "visitor_team_score": 50,
+      "datetime": null,
+      "home_team": {
+        "id": 37,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Chicago Stags",
+        "full_name": "Chicago Stags",
+        "abbreviation": "CHS"
+      },
+      "visitor_team": {
+        "id": 41,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Toronto Huskies",
+        "full_name": "Toronto Huskies",
+        "abbreviation": "HUS"
+      }
+    },
+    {
+      "id": 874112,
+      "date": "1946-11-10",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 92,
+      "visitor_team_score": 68,
+      "datetime": null,
+      "home_team": {
+        "id": 39,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Cleveland Rebels",
+        "full_name": "Cleveland Rebels",
+        "abbreviation": "CLR"
+      },
+      "visitor_team": {
+        "id": 42,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Washington Capitols",
+        "full_name": "Washington Capitols",
+        "abbreviation": "WAS"
+      }
+    },
+    {
+      "id": 874110,
+      "date": "1946-11-11",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 84,
+      "visitor_team_score": 71,
+      "datetime": null,
+      "home_team": {
+        "id": 44,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Pittsburgh Ironmen",
+        "full_name": "Pittsburgh Ironmen",
+        "abbreviation": "PIT"
+      },
+      "visitor_team": {
+        "id": 43,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Providence Steamrollers",
+        "full_name": "Providence Steamrollers",
+        "abbreviation": "PRO"
+      }
+    },
+    {
+      "id": 874111,
+      "date": "1946-11-11",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 73,
+      "visitor_team_score": 78,
+      "datetime": null,
+      "home_team": {
+        "id": 20,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "New York",
+        "name": "Knicks",
+        "full_name": "New York Knicks",
+        "abbreviation": "NYK"
+      },
+      "visitor_team": {
+        "id": 37,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Chicago Stags",
+        "full_name": "Chicago Stags",
+        "abbreviation": "CHS"
+      }
+    },
+    {
+      "id": 874108,
+      "date": "1946-11-13",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 71,
+      "visitor_team_score": 61,
+      "datetime": null,
+      "home_team": {
+        "id": 37,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Chicago Stags",
+        "full_name": "Chicago Stags",
+        "abbreviation": "CHS"
+      },
+      "visitor_team": {
+        "id": 2,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "Boston",
+        "name": "Celtics",
+        "full_name": "Boston Celtics",
+        "abbreviation": "BOS"
+      }
+    },
+    {
+      "id": 874109,
+      "date": "1946-11-13",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 68,
+      "visitor_team_score": 70,
+      "datetime": null,
+      "home_team": {
+        "id": 40,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Detroit Falcons",
+        "full_name": "Detroit Falcons",
+        "abbreviation": "DEF"
+      },
+      "visitor_team": {
+        "id": 43,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Providence Steamrollers",
+        "full_name": "Providence Steamrollers",
+        "abbreviation": "PRO"
+      }
+    },
+    {
+      "id": 874106,
+      "date": "1946-11-14",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 64,
+      "visitor_team_score": 62,
+      "datetime": null,
+      "home_team": {
+        "id": 38,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "St. Louis Bombers",
+        "full_name": "St. Louis Bombers",
+        "abbreviation": "BOM"
+      },
+      "visitor_team": {
+        "id": 2,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "Boston",
+        "name": "Celtics",
+        "full_name": "Boston Celtics",
+        "abbreviation": "BOS"
+      }
+    },
+    {
+      "id": 874107,
+      "date": "1946-11-14",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 68,
+      "visitor_team_score": 65,
+      "datetime": null,
+      "home_team": {
+        "id": 10,
+        "conference": "West",
+        "division": "Pacific",
+        "city": "Golden State",
+        "name": "Warriors",
+        "full_name": "Golden State Warriors",
+        "abbreviation": "GSW"
+      },
+      "visitor_team": {
+        "id": 42,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Washington Capitols",
+        "full_name": "Washington Capitols",
+        "abbreviation": "WAS"
+      }
+    },
+    {
+      "id": 874105,
+      "date": "1946-11-15",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 85,
+      "visitor_team_score": 68,
+      "datetime": null,
+      "home_team": {
+        "id": 41,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Toronto Huskies",
+        "full_name": "Toronto Huskies",
+        "abbreviation": "HUS"
+      },
+      "visitor_team": {
+        "id": 43,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Providence Steamrollers",
+        "full_name": "Providence Steamrollers",
+        "abbreviation": "PRO"
+      }
+    },
+    {
+      "id": 874100,
+      "date": "1946-11-16",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 53,
+      "visitor_team_score": 49,
+      "datetime": null,
+      "home_team": {
+        "id": 2,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "Boston",
+        "name": "Celtics",
+        "full_name": "Boston Celtics",
+        "abbreviation": "BOS"
+      },
+      "visitor_team": {
+        "id": 41,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Toronto Huskies",
+        "full_name": "Toronto Huskies",
+        "abbreviation": "HUS"
+      }
+    },
+    {
+      "id": 874101,
+      "date": "1946-11-16",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 65,
+      "visitor_team_score": 73,
+      "datetime": null,
+      "home_team": {
+        "id": 37,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Chicago Stags",
+        "full_name": "Chicago Stags",
+        "abbreviation": "CHS"
+      },
+      "visitor_team": {
+        "id": 42,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Washington Capitols",
+        "full_name": "Washington Capitols",
+        "abbreviation": "WAS"
+      }
+    },
+    {
+      "id": 874102,
+      "date": "1946-11-16",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 83,
+      "visitor_team_score": 74,
+      "datetime": null,
+      "home_team": {
+        "id": 38,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "St. Louis Bombers",
+        "full_name": "St. Louis Bombers",
+        "abbreviation": "BOM"
+      },
+      "visitor_team": {
+        "id": 39,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Cleveland Rebels",
+        "full_name": "Cleveland Rebels",
+        "abbreviation": "CLR"
+      }
+    },
+    {
+      "id": 874103,
+      "date": "1946-11-16",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 65,
+      "visitor_team_score": 62,
+      "datetime": null,
+      "home_team": {
+        "id": 20,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "New York",
+        "name": "Knicks",
+        "full_name": "New York Knicks",
+        "abbreviation": "NYK"
+      },
+      "visitor_team": {
+        "id": 44,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Pittsburgh Ironmen",
+        "full_name": "Pittsburgh Ironmen",
+        "abbreviation": "PIT"
+      }
+    },
+    {
+      "id": 874104,
+      "date": "1946-11-16",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 59,
+      "visitor_team_score": 70,
+      "datetime": null,
+      "home_team": {
+        "id": 43,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Providence Steamrollers",
+        "full_name": "Providence Steamrollers",
+        "abbreviation": "PRO"
+      },
+      "visitor_team": {
+        "id": 40,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Detroit Falcons",
+        "full_name": "Detroit Falcons",
+        "abbreviation": "DEF"
+      }
+    },
+    {
+      "id": 874099,
+      "date": "1946-11-17",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 76,
+      "visitor_team_score": 78,
+      "datetime": null,
+      "home_team": {
+        "id": 39,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Cleveland Rebels",
+        "full_name": "Cleveland Rebels",
+        "abbreviation": "CLR"
+      },
+      "visitor_team": {
+        "id": 37,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Chicago Stags",
+        "full_name": "Chicago Stags",
+        "abbreviation": "CHS"
+      }
+    },
+    {
+      "id": 874097,
+      "date": "1946-11-18",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 61,
+      "visitor_team_score": 57,
+      "datetime": null,
+      "home_team": {
+        "id": 20,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "New York",
+        "name": "Knicks",
+        "full_name": "New York Knicks",
+        "abbreviation": "NYK"
+      },
+      "visitor_team": {
+        "id": 40,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Detroit Falcons",
+        "full_name": "Detroit Falcons",
+        "abbreviation": "DEF"
+      }
+    },
+    {
+      "id": 874098,
+      "date": "1946-11-18",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 54,
+      "visitor_team_score": 48,
+      "datetime": null,
+      "home_team": {
+        "id": 44,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Pittsburgh Ironmen",
+        "full_name": "Pittsburgh Ironmen",
+        "abbreviation": "PIT"
+      },
+      "visitor_team": {
+        "id": 41,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Toronto Huskies",
+        "full_name": "Toronto Huskies",
+        "abbreviation": "HUS"
+      }
+    },
+    {
+      "id": 874095,
+      "date": "1946-11-19",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 72,
+      "visitor_team_score": 74,
+      "datetime": null,
+      "home_team": {
+        "id": 41,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Toronto Huskies",
+        "full_name": "Toronto Huskies",
+        "abbreviation": "HUS"
+      },
+      "visitor_team": {
+        "id": 39,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Cleveland Rebels",
+        "full_name": "Cleveland Rebels",
+        "abbreviation": "CLR"
+      }
+    },
+    {
+      "id": 874096,
+      "date": "1946-11-19",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 63,
+      "visitor_team_score": 66,
+      "datetime": null,
+      "home_team": {
+        "id": 10,
+        "conference": "West",
+        "division": "Pacific",
+        "city": "Golden State",
+        "name": "Warriors",
+        "full_name": "Golden State Warriors",
+        "abbreviation": "GSW"
+      },
+      "visitor_team": {
+        "id": 38,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "St. Louis Bombers",
+        "full_name": "St. Louis Bombers",
+        "abbreviation": "BOM"
+      }
+    },
+    {
+      "id": 874092,
+      "date": "1946-11-20",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 72,
+      "visitor_team_score": 69,
+      "datetime": null,
+      "home_team": {
+        "id": 20,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "New York",
+        "name": "Knicks",
+        "full_name": "New York Knicks",
+        "abbreviation": "NYK"
+      },
+      "visitor_team": {
+        "id": 37,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Chicago Stags",
+        "full_name": "Chicago Stags",
+        "abbreviation": "CHS"
+      }
+    },
+    {
+      "id": 874093,
+      "date": "1946-11-20",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 53,
+      "visitor_team_score": 54,
+      "datetime": null,
+      "home_team": {
+        "id": 40,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Detroit Falcons",
+        "full_name": "Detroit Falcons",
+        "abbreviation": "DEF"
+      },
+      "visitor_team": {
+        "id": 44,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Pittsburgh Ironmen",
+        "full_name": "Pittsburgh Ironmen",
+        "abbreviation": "PIT"
+      }
+    },
+    {
+      "id": 874094,
+      "date": "1946-11-20",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 54,
+      "visitor_team_score": 51,
+      "datetime": null,
+      "home_team": {
+        "id": 42,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Washington Capitols",
+        "full_name": "Washington Capitols",
+        "abbreviation": "WAS"
+      },
+      "visitor_team": {
+        "id": 38,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "St. Louis Bombers",
+        "full_name": "St. Louis Bombers",
+        "abbreviation": "BOM"
+      }
+    },
+    {
+      "id": 874089,
+      "date": "1946-11-21",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 63,
+      "visitor_team_score": 65,
+      "datetime": null,
+      "home_team": {
+        "id": 10,
+        "conference": "West",
+        "division": "Pacific",
+        "city": "Golden State",
+        "name": "Warriors",
+        "full_name": "Golden State Warriors",
+        "abbreviation": "GSW"
+      },
+      "visitor_team": {
+        "id": 37,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Chicago Stags",
+        "full_name": "Chicago Stags",
+        "abbreviation": "CHS"
+      }
+    },
+    {
+      "id": 874090,
+      "date": "1946-11-21",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 58,
+      "visitor_team_score": 66,
+      "datetime": null,
+      "home_team": {
+        "id": 43,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Providence Steamrollers",
+        "full_name": "Providence Steamrollers",
+        "abbreviation": "PRO"
+      },
+      "visitor_team": {
+        "id": 42,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Washington Capitols",
+        "full_name": "Washington Capitols",
+        "abbreviation": "WAS"
+      }
+    },
+    {
+      "id": 874091,
+      "date": "1946-11-21",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 53,
+      "visitor_team_score": 65,
+      "datetime": null,
+      "home_team": {
+        "id": 2,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "Boston",
+        "name": "Celtics",
+        "full_name": "Boston Celtics",
+        "abbreviation": "BOS"
+      },
+      "visitor_team": {
+        "id": 38,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "St. Louis Bombers",
+        "full_name": "St. Louis Bombers",
+        "abbreviation": "BOM"
+      }
+    },
+    {
+      "id": 874088,
+      "date": "1946-11-22",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 83,
+      "visitor_team_score": 82,
+      "datetime": null,
+      "home_team": {
+        "id": 41,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Toronto Huskies",
+        "full_name": "Toronto Huskies",
+        "abbreviation": "HUS"
+      },
+      "visitor_team": {
+        "id": 2,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "Boston",
+        "name": "Celtics",
+        "full_name": "Boston Celtics",
+        "abbreviation": "BOS"
+      }
+    },
+    {
+      "id": 874084,
+      "date": "1946-11-23",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 54,
+      "visitor_team_score": 46,
+      "datetime": null,
+      "home_team": {
+        "id": 40,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Detroit Falcons",
+        "full_name": "Detroit Falcons",
+        "abbreviation": "DEF"
+      },
+      "visitor_team": {
+        "id": 2,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "Boston",
+        "name": "Celtics",
+        "full_name": "Boston Celtics",
+        "abbreviation": "BOS"
+      }
+    },
+    {
+      "id": 874085,
+      "date": "1946-11-23",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 59,
+      "visitor_team_score": 65,
+      "datetime": null,
+      "home_team": {
+        "id": 43,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Providence Steamrollers",
+        "full_name": "Providence Steamrollers",
+        "abbreviation": "PRO"
+      },
+      "visitor_team": {
+        "id": 38,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "St. Louis Bombers",
+        "full_name": "St. Louis Bombers",
+        "abbreviation": "BOM"
+      }
+    },
+    {
+      "id": 874086,
+      "date": "1946-11-23",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 74,
+      "visitor_team_score": 50,
+      "datetime": null,
+      "home_team": {
+        "id": 42,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Washington Capitols",
+        "full_name": "Washington Capitols",
+        "abbreviation": "WAS"
+      },
+      "visitor_team": {
+        "id": 41,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Toronto Huskies",
+        "full_name": "Toronto Huskies",
+        "abbreviation": "HUS"
+      }
+    },
+    {
+      "id": 874087,
+      "date": "1946-11-23",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 82,
+      "visitor_team_score": 76,
+      "datetime": null,
+      "home_team": {
+        "id": 20,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "New York",
+        "name": "Knicks",
+        "full_name": "New York Knicks",
+        "abbreviation": "NYK"
+      },
+      "visitor_team": {
+        "id": 39,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Cleveland Rebels",
+        "full_name": "Cleveland Rebels",
+        "abbreviation": "CLR"
+      }
+    },
+    {
+      "id": 874082,
+      "date": "1946-11-24",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 55,
+      "visitor_team_score": 68,
+      "datetime": null,
+      "home_team": {
+        "id": 37,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Chicago Stags",
+        "full_name": "Chicago Stags",
+        "abbreviation": "CHS"
+      },
+      "visitor_team": {
+        "id": 40,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Detroit Falcons",
+        "full_name": "Detroit Falcons",
+        "abbreviation": "DEF"
+      }
+    },
+    {
+      "id": 874083,
+      "date": "1946-11-24",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 62,
+      "visitor_team_score": 60,
+      "datetime": null,
+      "home_team": {
+        "id": 39,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Cleveland Rebels",
+        "full_name": "Cleveland Rebels",
+        "abbreviation": "CLR"
+      },
+      "visitor_team": {
+        "id": 44,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Pittsburgh Ironmen",
+        "full_name": "Pittsburgh Ironmen",
+        "abbreviation": "PIT"
+      }
+    },
+    {
+      "id": 874080,
+      "date": "1946-11-25",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 59,
+      "visitor_team_score": 71,
+      "datetime": null,
+      "home_team": {
+        "id": 2,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "Boston",
+        "name": "Celtics",
+        "full_name": "Boston Celtics",
+        "abbreviation": "BOS"
+      },
+      "visitor_team": {
+        "id": 43,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Providence Steamrollers",
+        "full_name": "Providence Steamrollers",
+        "abbreviation": "PRO"
+      }
+    },
+    {
+      "id": 874081,
+      "date": "1946-11-25",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 46,
+      "visitor_team_score": 67,
+      "datetime": null,
+      "home_team": {
+        "id": 44,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Pittsburgh Ironmen",
+        "full_name": "Pittsburgh Ironmen",
+        "abbreviation": "PIT"
+      },
+      "visitor_team": {
+        "id": 20,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "New York",
+        "name": "Knicks",
+        "full_name": "New York Knicks",
+        "abbreviation": "NYK"
+      }
+    },
+    {
+      "id": 874077,
+      "date": "1946-11-26",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 66,
+      "visitor_team_score": 66,
+      "datetime": null,
+      "home_team": {
+        "id": 10,
+        "conference": "West",
+        "division": "Pacific",
+        "city": "Golden State",
+        "name": "Warriors",
+        "full_name": "Golden State Warriors",
+        "abbreviation": "GSW"
+      },
+      "visitor_team": {
+        "id": 2,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "Boston",
+        "name": "Celtics",
+        "full_name": "Boston Celtics",
+        "abbreviation": "BOS"
+      }
+    },
+    {
+      "id": 874078,
+      "date": "1946-11-26",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 66,
+      "visitor_team_score": 46,
+      "datetime": null,
+      "home_team": {
+        "id": 40,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Detroit Falcons",
+        "full_name": "Detroit Falcons",
+        "abbreviation": "DEF"
+      },
+      "visitor_team": {
+        "id": 39,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Cleveland Rebels",
+        "full_name": "Cleveland Rebels",
+        "abbreviation": "CLR"
+      }
+    },
+    {
+      "id": 874079,
+      "date": "1946-11-26",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 68,
+      "visitor_team_score": 78,
+      "datetime": null,
+      "home_team": {
+        "id": 41,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Toronto Huskies",
+        "full_name": "Toronto Huskies",
+        "abbreviation": "HUS"
+      },
+      "visitor_team": {
+        "id": 42,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Washington Capitols",
+        "full_name": "Washington Capitols",
+        "abbreviation": "WAS"
+      }
+    },
+    {
+      "id": 874074,
+      "date": "1946-11-27",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 75,
+      "visitor_team_score": 67,
+      "datetime": null,
+      "home_team": {
+        "id": 42,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Washington Capitols",
+        "full_name": "Washington Capitols",
+        "abbreviation": "WAS"
+      },
+      "visitor_team": {
+        "id": 37,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Chicago Stags",
+        "full_name": "Chicago Stags",
+        "abbreviation": "CHS"
+      }
+    },
+    {
+      "id": 874075,
+      "date": "1946-11-27",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 62,
+      "visitor_team_score": 60,
+      "datetime": null,
+      "home_team": {
+        "id": 44,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Pittsburgh Ironmen",
+        "full_name": "Pittsburgh Ironmen",
+        "abbreviation": "PIT"
+      },
+      "visitor_team": {
+        "id": 39,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Cleveland Rebels",
+        "full_name": "Cleveland Rebels",
+        "abbreviation": "CLR"
+      }
+    },
+    {
+      "id": 874076,
+      "date": "1946-11-27",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 67,
+      "visitor_team_score": 60,
+      "datetime": null,
+      "home_team": {
+        "id": 20,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "New York",
+        "name": "Knicks",
+        "full_name": "New York Knicks",
+        "abbreviation": "NYK"
+      },
+      "visitor_team": {
+        "id": 38,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "St. Louis Bombers",
+        "full_name": "St. Louis Bombers",
+        "abbreviation": "BOM"
+      }
+    },
+    {
+      "id": 874070,
+      "date": "1946-11-28",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 58,
+      "visitor_team_score": 62,
+      "datetime": null,
+      "home_team": {
+        "id": 43,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Providence Steamrollers",
+        "full_name": "Providence Steamrollers",
+        "abbreviation": "PRO"
+      },
+      "visitor_team": {
+        "id": 20,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "New York",
+        "name": "Knicks",
+        "full_name": "New York Knicks",
+        "abbreviation": "NYK"
+      }
+    },
+    {
+      "id": 874071,
+      "date": "1946-11-28",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 72,
+      "visitor_team_score": 75,
+      "datetime": null,
+      "home_team": {
+        "id": 37,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Chicago Stags",
+        "full_name": "Chicago Stags",
+        "abbreviation": "CHS"
+      },
+      "visitor_team": {
+        "id": 38,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "St. Louis Bombers",
+        "full_name": "St. Louis Bombers",
+        "abbreviation": "BOM"
+      }
+    },
+    {
+      "id": 874072,
+      "date": "1946-11-28",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 59,
+      "visitor_team_score": 55,
+      "datetime": null,
+      "home_team": {
+        "id": 2,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "Boston",
+        "name": "Celtics",
+        "full_name": "Boston Celtics",
+        "abbreviation": "BOS"
+      },
+      "visitor_team": {
+        "id": 44,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Pittsburgh Ironmen",
+        "full_name": "Pittsburgh Ironmen",
+        "abbreviation": "PIT"
+      }
+    },
+    {
+      "id": 874073,
+      "date": "1946-11-28",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 55,
+      "visitor_team_score": 68,
+      "datetime": null,
+      "home_team": {
+        "id": 10,
+        "conference": "West",
+        "division": "Pacific",
+        "city": "Golden State",
+        "name": "Warriors",
+        "full_name": "Golden State Warriors",
+        "abbreviation": "GSW"
+      },
+      "visitor_team": {
+        "id": 40,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Detroit Falcons",
+        "full_name": "Detroit Falcons",
+        "abbreviation": "DEF"
+      }
+    },
+    {
+      "id": 874069,
+      "date": "1946-11-29",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 72,
+      "visitor_team_score": 87,
+      "datetime": null,
+      "home_team": {
+        "id": 41,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Toronto Huskies",
+        "full_name": "Toronto Huskies",
+        "abbreviation": "HUS"
+      },
+      "visitor_team": {
+        "id": 39,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Cleveland Rebels",
+        "full_name": "Cleveland Rebels",
+        "abbreviation": "CLR"
+      }
+    },
+    {
+      "id": 874065,
+      "date": "1946-11-30",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 49,
+      "visitor_team_score": 40,
+      "datetime": null,
+      "home_team": {
+        "id": 42,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Washington Capitols",
+        "full_name": "Washington Capitols",
+        "abbreviation": "WAS"
+      },
+      "visitor_team": {
+        "id": 44,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Pittsburgh Ironmen",
+        "full_name": "Pittsburgh Ironmen",
+        "abbreviation": "PIT"
+      }
+    },
+    {
+      "id": 874066,
+      "date": "1946-11-30",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 79,
+      "visitor_team_score": 65,
+      "datetime": null,
+      "home_team": {
+        "id": 43,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Providence Steamrollers",
+        "full_name": "Providence Steamrollers",
+        "abbreviation": "PRO"
+      },
+      "visitor_team": {
+        "id": 41,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Toronto Huskies",
+        "full_name": "Toronto Huskies",
+        "abbreviation": "HUS"
+      }
+    },
+    {
+      "id": 874067,
+      "date": "1946-11-30",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 60,
+      "visitor_team_score": 57,
+      "datetime": null,
+      "home_team": {
+        "id": 38,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "St. Louis Bombers",
+        "full_name": "St. Louis Bombers",
+        "abbreviation": "BOM"
+      },
+      "visitor_team": {
+        "id": 40,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Detroit Falcons",
+        "full_name": "Detroit Falcons",
+        "abbreviation": "DEF"
+      }
+    },
+    {
+      "id": 874068,
+      "date": "1946-11-30",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 64,
+      "visitor_team_score": 60,
+      "datetime": null,
+      "home_team": {
+        "id": 20,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "New York",
+        "name": "Knicks",
+        "full_name": "New York Knicks",
+        "abbreviation": "NYK"
+      },
+      "visitor_team": {
+        "id": 10,
+        "conference": "West",
+        "division": "Pacific",
+        "city": "Golden State",
+        "name": "Warriors",
+        "full_name": "Golden State Warriors",
+        "abbreviation": "GSW"
+      }
+    },
+    {
+      "id": 874063,
+      "date": "1946-12-01",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 49,
+      "visitor_team_score": 47,
+      "datetime": null,
+      "home_team": {
+        "id": 39,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Cleveland Rebels",
+        "full_name": "Cleveland Rebels",
+        "abbreviation": "CLR"
+      },
+      "visitor_team": {
+        "id": 40,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Detroit Falcons",
+        "full_name": "Detroit Falcons",
+        "abbreviation": "DEF"
+      }
+    },
+    {
+      "id": 874064,
+      "date": "1946-12-01",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 66,
+      "visitor_team_score": 56,
+      "datetime": null,
+      "home_team": {
+        "id": 37,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Chicago Stags",
+        "full_name": "Chicago Stags",
+        "abbreviation": "CHS"
+      },
+      "visitor_team": {
+        "id": 2,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "Boston",
+        "name": "Celtics",
+        "full_name": "Boston Celtics",
+        "abbreviation": "BOS"
+      }
+    },
+    {
+      "id": 874062,
+      "date": "1946-12-02",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 44,
+      "visitor_team_score": 46,
+      "datetime": null,
+      "home_team": {
+        "id": 44,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Pittsburgh Ironmen",
+        "full_name": "Pittsburgh Ironmen",
+        "abbreviation": "PIT"
+      },
+      "visitor_team": {
+        "id": 2,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "Boston",
+        "name": "Celtics",
+        "full_name": "Boston Celtics",
+        "abbreviation": "BOS"
+      }
+    },
+    {
+      "id": 874061,
+      "date": "1946-12-03",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 76,
+      "visitor_team_score": 68,
+      "datetime": null,
+      "home_team": {
+        "id": 10,
+        "conference": "West",
+        "division": "Pacific",
+        "city": "Golden State",
+        "name": "Warriors",
+        "full_name": "Golden State Warriors",
+        "abbreviation": "GSW"
+      },
+      "visitor_team": {
+        "id": 43,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Providence Steamrollers",
+        "full_name": "Providence Steamrollers",
+        "abbreviation": "PRO"
+      }
+    },
+    {
+      "id": 874058,
+      "date": "1946-12-04",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 74,
+      "visitor_team_score": 57,
+      "datetime": null,
+      "home_team": {
+        "id": 20,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "New York",
+        "name": "Knicks",
+        "full_name": "New York Knicks",
+        "abbreviation": "NYK"
+      },
+      "visitor_team": {
+        "id": 40,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Detroit Falcons",
+        "full_name": "Detroit Falcons",
+        "abbreviation": "DEF"
+      }
+    },
+    {
+      "id": 874059,
+      "date": "1946-12-04",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 80,
+      "visitor_team_score": 62,
+      "datetime": null,
+      "home_team": {
+        "id": 42,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Washington Capitols",
+        "full_name": "Washington Capitols",
+        "abbreviation": "WAS"
+      },
+      "visitor_team": {
+        "id": 43,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Providence Steamrollers",
+        "full_name": "Providence Steamrollers",
+        "abbreviation": "PRO"
+      }
+    },
+    {
+      "id": 874060,
+      "date": "1946-12-04",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 46,
+      "visitor_team_score": 67,
+      "datetime": null,
+      "home_team": {
+        "id": 44,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Pittsburgh Ironmen",
+        "full_name": "Pittsburgh Ironmen",
+        "abbreviation": "PIT"
+      },
+      "visitor_team": {
+        "id": 37,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Chicago Stags",
+        "full_name": "Chicago Stags",
+        "abbreviation": "CHS"
+      }
+    },
+    {
+      "id": 874054,
+      "date": "1946-12-05",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 66,
+      "visitor_team_score": 55,
+      "datetime": null,
+      "home_team": {
+        "id": 38,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "St. Louis Bombers",
+        "full_name": "St. Louis Bombers",
+        "abbreviation": "BOM"
+      },
+      "visitor_team": {
+        "id": 44,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Pittsburgh Ironmen",
+        "full_name": "Pittsburgh Ironmen",
+        "abbreviation": "PIT"
+      }
+    },
+    {
+      "id": 874055,
+      "date": "1946-12-05",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 61,
+      "visitor_team_score": 65,
+      "datetime": null,
+      "home_team": {
+        "id": 2,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "Boston",
+        "name": "Celtics",
+        "full_name": "Boston Celtics",
+        "abbreviation": "BOS"
+      },
+      "visitor_team": {
+        "id": 40,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Detroit Falcons",
+        "full_name": "Detroit Falcons",
+        "abbreviation": "DEF"
+      }
+    },
+    {
+      "id": 874056,
+      "date": "1946-12-05",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 62,
+      "visitor_team_score": 51,
+      "datetime": null,
+      "home_team": {
+        "id": 10,
+        "conference": "West",
+        "division": "Pacific",
+        "city": "Golden State",
+        "name": "Warriors",
+        "full_name": "Golden State Warriors",
+        "abbreviation": "GSW"
+      },
+      "visitor_team": {
+        "id": 20,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "New York",
+        "name": "Knicks",
+        "full_name": "New York Knicks",
+        "abbreviation": "NYK"
+      }
+    },
+    {
+      "id": 874057,
+      "date": "1946-12-05",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 61,
+      "visitor_team_score": 65,
+      "datetime": null,
+      "home_team": {
+        "id": 37,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Chicago Stags",
+        "full_name": "Chicago Stags",
+        "abbreviation": "CHS"
+      },
+      "visitor_team": {
+        "id": 41,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Toronto Huskies",
+        "full_name": "Toronto Huskies",
+        "abbreviation": "HUS"
+      }
+    },
+    {
+      "id": 874049,
+      "date": "1946-12-07",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 65,
+      "visitor_team_score": 94,
+      "datetime": null,
+      "home_team": {
+        "id": 2,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "Boston",
+        "name": "Celtics",
+        "full_name": "Boston Celtics",
+        "abbreviation": "BOS"
+      },
+      "visitor_team": {
+        "id": 20,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "New York",
+        "name": "Knicks",
+        "full_name": "New York Knicks",
+        "abbreviation": "NYK"
+      }
+    },
+    {
+      "id": 874050,
+      "date": "1946-12-07",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 75,
+      "visitor_team_score": 64,
+      "datetime": null,
+      "home_team": {
+        "id": 42,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Washington Capitols",
+        "full_name": "Washington Capitols",
+        "abbreviation": "WAS"
+      },
+      "visitor_team": {
+        "id": 40,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Detroit Falcons",
+        "full_name": "Detroit Falcons",
+        "abbreviation": "DEF"
+      }
+    },
+    {
+      "id": 874051,
+      "date": "1946-12-07",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 94,
+      "visitor_team_score": 78,
+      "datetime": null,
+      "home_team": {
+        "id": 37,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Chicago Stags",
+        "full_name": "Chicago Stags",
+        "abbreviation": "CHS"
+      },
+      "visitor_team": {
+        "id": 39,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Cleveland Rebels",
+        "full_name": "Cleveland Rebels",
+        "abbreviation": "CLR"
+      }
+    },
+    {
+      "id": 874052,
+      "date": "1946-12-07",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 47,
+      "visitor_team_score": 57,
+      "datetime": null,
+      "home_team": {
+        "id": 38,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "St. Louis Bombers",
+        "full_name": "St. Louis Bombers",
+        "abbreviation": "BOM"
+      },
+      "visitor_team": {
+        "id": 10,
+        "conference": "West",
+        "division": "Pacific",
+        "city": "Golden State",
+        "name": "Warriors",
+        "full_name": "Golden State Warriors",
+        "abbreviation": "GSW"
+      }
+    },
+    {
+      "id": 874053,
+      "date": "1946-12-07",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 59,
+      "visitor_team_score": 68,
+      "datetime": null,
+      "home_team": {
+        "id": 43,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Providence Steamrollers",
+        "full_name": "Providence Steamrollers",
+        "abbreviation": "PRO"
+      },
+      "visitor_team": {
+        "id": 41,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Toronto Huskies",
+        "full_name": "Toronto Huskies",
+        "abbreviation": "HUS"
+      }
+    },
+    {
+      "id": 874047,
+      "date": "1946-12-08",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 62,
+      "visitor_team_score": 44,
+      "datetime": null,
+      "home_team": {
+        "id": 20,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "New York",
+        "name": "Knicks",
+        "full_name": "New York Knicks",
+        "abbreviation": "NYK"
+      },
+      "visitor_team": {
+        "id": 2,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "Boston",
+        "name": "Celtics",
+        "full_name": "Boston Celtics",
+        "abbreviation": "BOS"
+      }
+    },
+    {
+      "id": 874048,
+      "date": "1946-12-08",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 72,
+      "visitor_team_score": 66,
+      "datetime": null,
+      "home_team": {
+        "id": 39,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Cleveland Rebels",
+        "full_name": "Cleveland Rebels",
+        "abbreviation": "CLR"
+      },
+      "visitor_team": {
+        "id": 10,
+        "conference": "West",
+        "division": "Pacific",
+        "city": "Golden State",
+        "name": "Warriors",
+        "full_name": "Golden State Warriors",
+        "abbreviation": "GSW"
+      }
+    },
+    {
+      "id": 874046,
+      "date": "1946-12-09",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 58,
+      "visitor_team_score": 66,
+      "datetime": null,
+      "home_team": {
+        "id": 44,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Pittsburgh Ironmen",
+        "full_name": "Pittsburgh Ironmen",
+        "abbreviation": "PIT"
+      },
+      "visitor_team": {
+        "id": 40,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Detroit Falcons",
+        "full_name": "Detroit Falcons",
+        "abbreviation": "DEF"
+      }
+    },
+    {
+      "id": 874044,
+      "date": "1946-12-10",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 73,
+      "visitor_team_score": 85,
+      "datetime": null,
+      "home_team": {
+        "id": 41,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Toronto Huskies",
+        "full_name": "Toronto Huskies",
+        "abbreviation": "HUS"
+      },
+      "visitor_team": {
+        "id": 10,
+        "conference": "West",
+        "division": "Pacific",
+        "city": "Golden State",
+        "name": "Warriors",
+        "full_name": "Golden State Warriors",
+        "abbreviation": "GSW"
+      }
+    },
+    {
+      "id": 874045,
+      "date": "1946-12-10",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 61,
+      "visitor_team_score": 62,
+      "datetime": null,
+      "home_team": {
+        "id": 39,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Cleveland Rebels",
+        "full_name": "Cleveland Rebels",
+        "abbreviation": "CLR"
+      },
+      "visitor_team": {
+        "id": 38,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "St. Louis Bombers",
+        "full_name": "St. Louis Bombers",
+        "abbreviation": "BOM"
+      }
+    },
+    {
+      "id": 874041,
+      "date": "1946-12-11",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 81,
+      "visitor_team_score": 66,
+      "datetime": null,
+      "home_team": {
+        "id": 42,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Washington Capitols",
+        "full_name": "Washington Capitols",
+        "abbreviation": "WAS"
+      },
+      "visitor_team": {
+        "id": 40,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Detroit Falcons",
+        "full_name": "Detroit Falcons",
+        "abbreviation": "DEF"
+      }
+    },
+    {
+      "id": 874042,
+      "date": "1946-12-11",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 83,
+      "visitor_team_score": 68,
+      "datetime": null,
+      "home_team": {
+        "id": 20,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "New York",
+        "name": "Knicks",
+        "full_name": "New York Knicks",
+        "abbreviation": "NYK"
+      },
+      "visitor_team": {
+        "id": 43,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Providence Steamrollers",
+        "full_name": "Providence Steamrollers",
+        "abbreviation": "PRO"
+      }
+    },
+    {
+      "id": 874043,
+      "date": "1946-12-11",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 88,
+      "visitor_team_score": 79,
+      "datetime": null,
+      "home_team": {
+        "id": 37,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Chicago Stags",
+        "full_name": "Chicago Stags",
+        "abbreviation": "CHS"
+      },
+      "visitor_team": {
+        "id": 39,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Cleveland Rebels",
+        "full_name": "Cleveland Rebels",
+        "abbreviation": "CLR"
+      }
+    },
+    {
+      "id": 874038,
+      "date": "1946-12-12",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 73,
+      "visitor_team_score": 66,
+      "datetime": null,
+      "home_team": {
+        "id": 2,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "Boston",
+        "name": "Celtics",
+        "full_name": "Boston Celtics",
+        "abbreviation": "BOS"
+      },
+      "visitor_team": {
+        "id": 40,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Detroit Falcons",
+        "full_name": "Detroit Falcons",
+        "abbreviation": "DEF"
+      }
+    },
+    {
+      "id": 874039,
+      "date": "1946-12-12",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 49,
+      "visitor_team_score": 64,
+      "datetime": null,
+      "home_team": {
+        "id": 10,
+        "conference": "West",
+        "division": "Pacific",
+        "city": "Golden State",
+        "name": "Warriors",
+        "full_name": "Golden State Warriors",
+        "abbreviation": "GSW"
+      },
+      "visitor_team": {
+        "id": 42,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Washington Capitols",
+        "full_name": "Washington Capitols",
+        "abbreviation": "WAS"
+      }
+    },
+    {
+      "id": 874040,
+      "date": "1946-12-12",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 68,
+      "visitor_team_score": 88,
+      "datetime": null,
+      "home_team": {
+        "id": 38,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "St. Louis Bombers",
+        "full_name": "St. Louis Bombers",
+        "abbreviation": "BOM"
+      },
+      "visitor_team": {
+        "id": 37,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Chicago Stags",
+        "full_name": "Chicago Stags",
+        "abbreviation": "CHS"
+      }
+    },
+    {
+      "id": 874037,
+      "date": "1946-12-13",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 52,
+      "visitor_team_score": 62,
+      "datetime": null,
+      "home_team": {
+        "id": 41,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Toronto Huskies",
+        "full_name": "Toronto Huskies",
+        "abbreviation": "HUS"
+      },
+      "visitor_team": {
+        "id": 44,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Pittsburgh Ironmen",
+        "full_name": "Pittsburgh Ironmen",
+        "abbreviation": "PIT"
+      }
+    },
+    {
+      "id": 874034,
+      "date": "1946-12-14",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 77,
+      "visitor_team_score": 65,
+      "datetime": null,
+      "home_team": {
+        "id": 2,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "Boston",
+        "name": "Celtics",
+        "full_name": "Boston Celtics",
+        "abbreviation": "BOS"
+      },
+      "visitor_team": {
+        "id": 10,
+        "conference": "West",
+        "division": "Pacific",
+        "city": "Golden State",
+        "name": "Warriors",
+        "full_name": "Golden State Warriors",
+        "abbreviation": "GSW"
+      }
+    },
+    {
+      "id": 874035,
+      "date": "1946-12-14",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 72,
+      "visitor_team_score": 52,
+      "datetime": null,
+      "home_team": {
+        "id": 42,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Washington Capitols",
+        "full_name": "Washington Capitols",
+        "abbreviation": "WAS"
+      },
+      "visitor_team": {
+        "id": 39,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Cleveland Rebels",
+        "full_name": "Cleveland Rebels",
+        "abbreviation": "CLR"
+      }
+    },
+    {
+      "id": 874036,
+      "date": "1946-12-14",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 81,
+      "visitor_team_score": 66,
+      "datetime": null,
+      "home_team": {
+        "id": 43,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Providence Steamrollers",
+        "full_name": "Providence Steamrollers",
+        "abbreviation": "PRO"
+      },
+      "visitor_team": {
+        "id": 40,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Detroit Falcons",
+        "full_name": "Detroit Falcons",
+        "abbreviation": "DEF"
+      }
+    },
+    {
+      "id": 874031,
+      "date": "1946-12-15",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 70,
+      "visitor_team_score": 52,
+      "datetime": null,
+      "home_team": {
+        "id": 39,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Cleveland Rebels",
+        "full_name": "Cleveland Rebels",
+        "abbreviation": "CLR"
+      },
+      "visitor_team": {
+        "id": 20,
+        "conference": "East",
+        "division": "Atlantic",
+        "city": "New York",
+        "name": "Knicks",
+        "full_name": "New York Knicks",
+        "abbreviation": "NYK"
+      }
+    },
+    {
+      "id": 874032,
+      "date": "1946-12-15",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 84,
+      "visitor_team_score": 75,
+      "datetime": null,
+      "home_team": {
+        "id": 37,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Chicago Stags",
+        "full_name": "Chicago Stags",
+        "abbreviation": "CHS"
+      },
+      "visitor_team": {
+        "id": 44,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Pittsburgh Ironmen",
+        "full_name": "Pittsburgh Ironmen",
+        "abbreviation": "PIT"
+      }
+    },
+    {
+      "id": 874033,
+      "date": "1946-12-15",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 46,
+      "visitor_team_score": 50,
+      "datetime": null,
+      "home_team": {
+        "id": 38,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "St. Louis Bombers",
+        "full_name": "St. Louis Bombers",
+        "abbreviation": "BOM"
+      },
+      "visitor_team": {
+        "id": 41,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Toronto Huskies",
+        "full_name": "Toronto Huskies",
+        "abbreviation": "HUS"
+      }
+    },
+    {
+      "id": 874030,
+      "date": "1946-12-16",
+      "season": 1946,
+      "status": "Final",
+      "period": 4,
+      "time": null,
+      "postseason": false,
+      "home_team_score": 55,
+      "visitor_team_score": 66,
+      "datetime": null,
+      "home_team": {
+        "id": 44,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "Pittsburgh Ironmen",
+        "full_name": "Pittsburgh Ironmen",
+        "abbreviation": "PIT"
+      },
+      "visitor_team": {
+        "id": 38,
+        "conference": "    ",
+        "division": "",
+        "city": "",
+        "name": "St. Louis Bombers",
+        "full_name": "St. Louis Bombers",
+        "abbreviation": "BOM"
+      }
+    }
+  ],
+  "meta": {
+    "next_cursor": 874030,
+    "per_page": 100
+  }
+}

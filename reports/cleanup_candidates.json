@@ -1,0 +1,59 @@
+{
+  "timestamp": "2025-08-25T10:12:09.010582",
+  "candidates": [
+    {
+      "path": "demo_enhanced_system.py",
+      "size": 19599,
+      "sha256": "6a03c42d42f9e4b9fd35db8e58747dd51c3c76221a09a9e4a9ac21a8c106eb61",
+      "reason": "demo_or_example"
+    },
+    {
+      "path": "demo_nba_prediction_system.py",
+      "size": 10884,
+      "sha256": "f82e47a3249042d4700aae9ab4297b22283a5bdd287fa9f18ca1a164dfadc6f5",
+      "reason": "demo_or_example"
+    },
+    {
+      "path": "demo_nba_system.py",
+      "size": 5601,
+      "sha256": "5c4ffc6be8a2b2cbc1f7a306462f327bd5d2b5b7ac2eca29c4b6017f15635e32",
+      "reason": "demo_or_example"
+    },
+    {
+      "path": "demo_wnba_v2.py",
+      "size": 14774,
+      "sha256": "2b0e72f4b1a9e8e7f981ab6e5d026320358a5b8426586ff30570d8ced550f5b0",
+      "reason": "demo_or_example"
+    },
+    {
+      "path": "system_demo_summary.md",
+      "size": 5180,
+      "sha256": "ea6d5bf1a326f688e6dee68112546de2044990175ce9450ddbda3f7814108a60",
+      "reason": "demo_or_example"
+    },
+    {
+      "path": "data\\processed\\demo_ai_predictions_20250823_161923.csv",
+      "size": 661,
+      "sha256": "359a7344f0cc17afcdfe97e357f312ba681ce08f8f9273858baee81f9d9b72d5",
+      "reason": "demo_or_example"
+    },
+    {
+      "path": "data\\processed\\demo_enhanced_predictions_20250823_175040.csv",
+      "size": 981,
+      "sha256": "f47e100e084f6a19864f8b19ee2cc8af1de26f0db66b9a07663056a53c56febe",
+      "reason": "demo_or_example"
+    },
+    {
+      "path": "reports\\demo_ai_report_20250823_161924.md",
+      "size": 930,
+      "sha256": "e6ac52f51f515ea41bf45d8623198df601bd27683199737d6fb9c23d2101fc93",
+      "reason": "demo_or_example"
+    },
+    {
+      "path": "reports\\demo_enhanced_predictions_20250823_175040_report.md",
+      "size": 2727,
+      "sha256": "7d698118c9298330222a4e95e94084f7e03a94d5c3289d54924b376200279660",
+      "reason": "demo_or_example"
+    }
+  ]
+}

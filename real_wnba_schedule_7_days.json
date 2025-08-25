@@ -1,0 +1,240 @@
+{
+  "period": "20250825-20250831",
+  "total_matches": 17,
+  "schedule": {
+    "2025-08-26": [
+      {
+        "time": "04:00",
+        "away_team": "Sun",
+        "home_team": "Liberty",
+        "away_score": "0",
+        "home_score": "0",
+        "status": "STATUS_SCHEDULED",
+        "status_desc": "Scheduled",
+        "venue": "Barclays Center",
+        "game_id": "401736352",
+        "raw_time": "2025-08-25T23:00Z"
+      },
+      {
+        "time": "05:00",
+        "away_team": "Aces",
+        "home_team": "Sky",
+        "away_score": "0",
+        "home_score": "0",
+        "status": "STATUS_SCHEDULED",
+        "status_desc": "Scheduled",
+        "venue": "Wintrust Arena",
+        "game_id": "401736353",
+        "raw_time": "2025-08-26T00:00Z"
+      }
+    ],
+    "2025-08-27": [
+      {
+        "time": "04:00",
+        "away_team": "Storm",
+        "home_team": "Fever",
+        "away_score": "0",
+        "home_score": "0",
+        "status": "STATUS_SCHEDULED",
+        "status_desc": "Scheduled",
+        "venue": "Gainbridge Fieldhouse",
+        "game_id": "401736354",
+        "raw_time": "2025-08-26T23:00Z"
+      },
+      {
+        "time": "07:00",
+        "away_team": "Mercury",
+        "home_team": "Sparks",
+        "away_score": "0",
+        "home_score": "0",
+        "status": "STATUS_SCHEDULED",
+        "status_desc": "Scheduled",
+        "venue": "crypto.com Arena",
+        "game_id": "401736355",
+        "raw_time": "2025-08-27T02:00Z"
+      }
+    ],
+    "2025-08-28": [
+      {
+        "time": "04:30",
+        "away_team": "Aces",
+        "home_team": "Dream",
+        "away_score": "0",
+        "home_score": "0",
+        "status": "STATUS_SCHEDULED",
+        "status_desc": "Scheduled",
+        "venue": "Gateway Center",
+        "game_id": "401736356",
+        "raw_time": "2025-08-27T23:30Z"
+      },
+      {
+        "time": "05:00",
+        "away_team": "Sun",
+        "home_team": "Wings",
+        "away_score": "0",
+        "home_score": "0",
+        "status": "STATUS_SCHEDULED",
+        "status_desc": "Scheduled",
+        "venue": "College Park Center",
+        "game_id": "401736357",
+        "raw_time": "2025-08-28T00:00Z"
+      }
+    ],
+    "2025-08-29": [
+      {
+        "time": "04:00",
+        "away_team": "Mystics",
+        "home_team": "Liberty",
+        "away_score": "0",
+        "home_score": "0",
+        "status": "STATUS_SCHEDULED",
+        "status_desc": "Scheduled",
+        "venue": "Barclays Center",
+        "game_id": "401736358",
+        "raw_time": "2025-08-28T23:00Z"
+      },
+      {
+        "time": "05:00",
+        "away_team": "Storm",
+        "home_team": "Lynx",
+        "away_score": "0",
+        "home_score": "0",
+        "status": "STATUS_SCHEDULED",
+        "status_desc": "Scheduled",
+        "venue": "Target Center",
+        "game_id": "401736359",
+        "raw_time": "2025-08-29T00:00Z"
+      },
+      {
+        "time": "07:00",
+        "away_team": "Sky",
+        "home_team": "Mercury",
+        "away_score": "0",
+        "home_score": "0",
+        "status": "STATUS_SCHEDULED",
+        "status_desc": "Scheduled",
+        "venue": "PHX Arena",
+        "game_id": "401736360",
+        "raw_time": "2025-08-29T02:00Z"
+      }
+    ],
+    "2025-08-30": [
+      {
+        "time": "04:30",
+        "away_team": "Wings",
+        "home_team": "Dream",
+        "away_score": "0",
+        "home_score": "0",
+        "status": "STATUS_SCHEDULED",
+        "status_desc": "Scheduled",
+        "venue": "Gateway Center",
+        "game_id": "401736361",
+        "raw_time": "2025-08-29T23:30Z"
+      },
+      {
+        "time": "07:00",
+        "away_team": "Fever",
+        "home_team": "Sparks",
+        "away_score": "0",
+        "home_score": "0",
+        "status": "STATUS_SCHEDULED",
+        "status_desc": "Scheduled",
+        "venue": "crypto.com Arena",
+        "game_id": "401736362",
+        "raw_time": "2025-08-30T02:00Z"
+      }
+    ],
+    "2025-08-31": [
+      {
+        "time": "04:00",
+        "away_team": "Lynx",
+        "home_team": "Sun",
+        "away_score": "0",
+        "home_score": "0",
+        "status": "STATUS_SCHEDULED",
+        "status_desc": "Scheduled",
+        "venue": "Mohegan Sun Arena",
+        "game_id": "401736363",
+        "raw_time": "2025-08-30T23:00Z"
+      },
+      {
+        "time": "05:30",
+        "away_team": "Mystics",
+        "home_team": "Valkyries",
+        "away_score": "0",
+        "home_score": "0",
+        "status": "STATUS_SCHEDULED",
+        "status_desc": "Scheduled",
+        "venue": "Chase Center",
+        "game_id": "401736364",
+        "raw_time": "2025-08-31T00:30Z"
+      },
+      {
+        "time": "06:00",
+        "away_team": "Sky",
+        "home_team": "Storm",
+        "away_score": "0",
+        "home_score": "0",
+        "status": "STATUS_SCHEDULED",
+        "status_desc": "Scheduled",
+        "venue": "Climate Pledge Arena",
+        "game_id": "401736365",
+        "raw_time": "2025-08-31T01:00Z"
+      },
+      {
+        "time": "07:00",
+        "away_team": "Liberty",
+        "home_team": "Mercury",
+        "away_score": "0",
+        "home_score": "0",
+        "status": "STATUS_SCHEDULED",
+        "status_desc": "Scheduled",
+        "venue": "PHX Arena",
+        "game_id": "401736366",
+        "raw_time": "2025-08-31T02:00Z"
+      }
+    ],
+    "2025-09-01": [
+      {
+        "time": "05:00",
+        "away_team": "Mystics",
+        "home_team": "Sparks",
+        "away_score": "0",
+        "home_score": "0",
+        "status": "STATUS_SCHEDULED",
+        "status_desc": "Scheduled",
+        "venue": "crypto.com Arena",
+        "game_id": "401736367",
+        "raw_time": "2025-09-01T00:00Z"
+      },
+      {
+        "time": "05:30",
+        "away_team": "Fever",
+        "home_team": "Valkyries",
+        "away_score": "0",
+        "home_score": "0",
+        "status": "STATUS_SCHEDULED",
+        "status_desc": "Scheduled",
+        "venue": "Chase Center",
+        "game_id": "401736368",
+        "raw_time": "2025-09-01T00:30Z"
+      }
+    ]
+  },
+  "teams": [
+    "Aces",
+    "Dream",
+    "Fever",
+    "Liberty",
+    "Lynx",
+    "Mercury",
+    "Mystics",
+    "Sky",
+    "Sparks",
+    "Storm",
+    "Sun",
+    "Valkyries",
+    "Wings"
+  ],
+  "timestamp": "2025-08-25T11:31:46.303272"
+}

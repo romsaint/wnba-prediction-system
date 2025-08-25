@@ -1,0 +1,11 @@
+{
+  "start_date": "20250825",
+  "end_date": "20250901",
+  "generated_at": "2025-08-25T16:01:48.124622",
+  "filter": {
+    "op": "gte",
+    "threshold": 0.6
+  },
+  "count": 0,
+  "predictions": []
+}
