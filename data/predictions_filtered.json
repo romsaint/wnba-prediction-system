@@ -1,0 +1,28 @@
+[
+  {
+    "date": "2025-08-28",
+    "day": "Thursday",
+    "time": "04:00",
+    "match": "Aces @ Dream",
+    "favorite": "Aces",
+    "confidence": "70.0%",
+    "odds": "1.43",
+    "expected_return": "30.1%",
+    "kelly": "0.2%",
+    "recommendation": "⚡ ХОРОШАЯ СТАВКА",
+    "reason": "Aces значительно сильнее Dream. Aces доминирует в личных встречах (80% побед). Dream ухудшает результаты в сезоне."
+  },
+  {
+    "date": "2025-08-28",
+    "day": "Thursday",
+    "time": "04:00",
+    "match": "Sun @ Wings",
+    "favorite": "Sun",
+    "confidence": "70.0%",
+    "odds": "1.43",
+    "expected_return": "30.1%",
+    "kelly": "0.2%",
+    "recommendation": "⚡ ХОРОШАЯ СТАВКА",
+    "reason": "Sun сильнее Wings. Sun улучшает результаты в сезоне."
+  }
+]

@@ -1,0 +1,132 @@
+import os
+import json
+import time
+from datetime import datetime, timedelta
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+import requests
+try:
+    # Optional: load .env if present to align with my.py behavior
+    from dotenv import load_dotenv  # type: ignore
+    load_dotenv(override=True)
+except Exception:
+    pass
+
+
+class TheOddsApiClient:
+    """Thin client for The Odds API v4 endpoints we use.
+
+    Implemented endpoints (per docs in theoddsapi/docs.txt):
+    - GET /v4/sports
+    - GET /v4/sports/{sport}/events
+    - GET /v4/sports/{sport}/odds
+    - GET /v4/sports/{sport}/scores
+    - GET /v4/sports/{sport}/events/{eventId}/odds
+    """
+
+    BASE_URL = "https://api.the-odds-api.com/v4"
+
+    def __init__(self, api_key: Optional[str] = None, cache_dir: str = "data/cache/theoddsapi", cache_ttl_seconds: int = 300):
+        # Prefer THEODDS_API_KEY to mirror working my.py; fallback to ODDS_API_KEY
+        env_key = os.getenv("THEODDS_API_KEY") or os.getenv("ODDS_API_KEY") or ""
+        self.api_key = (api_key or env_key).strip()
+        self.cache_dir = Path(cache_dir)
+        self.cache_dir.mkdir(parents=True, exist_ok=True)
+        self.cache_ttl = timedelta(seconds=cache_ttl_seconds)
+        self.session = requests.Session()
+        self.session.headers.update({"User-Agent": "wnba-betting/1.0"})
+
+    # --------------- Internal cache helpers ---------------
+    def _cache_path(self, key: str) -> Path:
+        return self.cache_dir / f"{key}.json"
+
+    def _read_cache(self, key: str) -> Optional[Any]:
+        fp = self._cache_path(key)
+        if not fp.exists():
+            return None
+        try:
+            with fp.open("r", encoding="utf-8") as f:
+                payload = json.load(f)
+            ts = datetime.fromisoformat(payload.get("timestamp"))
+            if datetime.now() - ts <= self.cache_ttl:
+                return payload.get("data")
+        except Exception:
+            return None
+        return None
+
+    def _write_cache(self, key: str, data: Any) -> None:
+        try:
+            with self._cache_path(key).open("w", encoding="utf-8") as f:
+                json.dump({"timestamp": datetime.now().isoformat(), "data": data}, f, ensure_ascii=False)
+        except Exception:
+            pass
+
+    def _request(self, path: str, params: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[str, str]]:
+        if not self.api_key:
+            raise RuntimeError("ODDS_API_KEY missing")
+        p = {"apiKey": self.api_key}
+        p.update(params or {})
+        url = f"{self.BASE_URL}{path}"
+        resp = self.session.get(url, params=p, timeout=20)
+        resp.raise_for_status()
+        headers = {
+            "x-requests-remaining": resp.headers.get("x-requests-remaining", ""),
+            "x-requests-used": resp.headers.get("x-requests-used", ""),
+            "x-requests-last": resp.headers.get("x-requests-last", ""),
+        }
+        return resp.json(), headers
+
+    # --------------- Public endpoints ---------------
+    def get_sports(self, use_cache: bool = True) -> List[Dict[str, Any]]:
+        key = "sports"
+        if use_cache:
+            cached = self._read_cache(key)
+            if cached is not None:
+                return cached
+        data, _ = self._request("/sports", {})
+        self._write_cache(key, data)
+        return data
+
+    def get_events(self, sport_key: str, params: Optional[Dict[str, Any]] = None, use_cache: bool = True) -> List[Dict[str, Any]]:
+        key = f"events_{sport_key}_{json.dumps(params or {}, sort_keys=True)}"
+        if use_cache:
+            cached = self._read_cache(key)
+            if cached is not None:
+                return cached
+        data, _ = self._request(f"/sports/{sport_key}/events", params or {})
+        self._write_cache(key, data)
+        return data
+
+    def get_odds(self, sport_key: str, params: Optional[Dict[str, Any]] = None, use_cache: bool = True) -> List[Dict[str, Any]]:
+        key = f"odds_{sport_key}_{json.dumps(params or {}, sort_keys=True)}"
+        if use_cache:
+            cached = self._read_cache(key)
+            if cached is not None:
+                return cached
+        data, headers = self._request(f"/sports/{sport_key}/odds", params or {})
+        # Save headers alongside data to monitor quota (optional)
+        self._write_cache(key, {"data": data, "headers": headers})
+        return data
+
+    def get_scores(self, sport_key: str, params: Optional[Dict[str, Any]] = None, use_cache: bool = True) -> List[Dict[str, Any]]:
+        key = f"scores_{sport_key}_{json.dumps(params or {}, sort_keys=True)}"
+        if use_cache:
+            cached = self._read_cache(key)
+            if cached is not None:
+                return cached
+        data, _ = self._request(f"/sports/{sport_key}/scores", params or {})
+        self._write_cache(key, data)
+        return data
+
+    def get_event_odds(self, sport_key: str, event_id: str, params: Optional[Dict[str, Any]] = None, use_cache: bool = True) -> Dict[str, Any]:
+        key = f"event_odds_{sport_key}_{event_id}_{json.dumps(params or {}, sort_keys=True)}"
+        if use_cache:
+            cached = self._read_cache(key)
+            if cached is not None:
+                return cached
+        data, headers = self._request(f"/sports/{sport_key}/events/{event_id}/odds", params or {})
+        self._write_cache(key, {"data": data, "headers": headers})
+        return data
+
+

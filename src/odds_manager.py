@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-Advanced Odds Management System for WNBA
-Features: Multiple API support, Rate limiting, Fallback mechanisms
+Advanced Odds Management System for WNBA (Live-only, no caching)
+Features: Multiple API support, Rate limiting, Fallback mechanisms (live only)
 """
 
+import os
 import requests
 import pandas as pd
 import numpy as np
@@ -11,11 +12,14 @@ from datetime import datetime, timedelta
 import logging
 import time
 from typing import Dict, List, Optional, Any
-from pathlib import Path
 import json
-import hashlib
 
 logger = logging.getLogger(__name__)
+
+try:
+    from providers.theoddsapi_client import TheOddsApiClient
+except Exception:
+    TheOddsApiClient = None  # fallback if path missing
 
 class AdvancedOddsManager:
     """Advanced odds management system with multiple APIs and fallback mechanisms"""
@@ -26,7 +30,7 @@ class AdvancedOddsManager:
         # API Configuration
         self.primary_api = {
             "name": "The Odds API",
-            "key": self.config.get("ODDS_API_KEY", "26aba56f074d2364a9bc74a58d403e03"),
+            "key": os.getenv("THEODDS_API_KEY") or os.getenv("ODDS_API_KEY") or self.config.get("ODDS_API_KEY", ""),
             "base_url": "https://api.the-odds-api.com/v4",
             "rate_limit": 1.0,  # requests per second
             "last_request": 0
@@ -47,11 +51,6 @@ class AdvancedOddsManager:
                 "last_request": 0
             }
         ]
-        
-        # Cache Configuration
-        self.cache_dir = Path(self.config.get("CACHE_DIR", "data/cache"))
-        self.cache_dir.mkdir(parents=True, exist_ok=True)
-        self.cache_ttl = self.config.get("CACHE_TTL_HOURS", 1)  # 1 hour
         
         # Rate Limiting
         self.request_history = []
@@ -104,51 +103,7 @@ class AdvancedOddsManager:
         # Clean old requests
         self.request_history = [req for req in self.request_history if current_time - req < 60]
     
-    def _get_cache_key(self, api_name: str, params: Dict[str, Any]) -> str:
-        """Generate cache key for API request"""
-        cache_string = f"{api_name}_{json.dumps(params, sort_keys=True)}"
-        return hashlib.md5(cache_string.encode()).hexdigest()
-    
-    def _get_cached_data(self, cache_key: str) -> Optional[Dict[str, Any]]:
-        """Get cached data if available and fresh"""
-        cache_file = self.cache_dir / f"{cache_key}.json"
-        
-        if not cache_file.exists():
-            return None
-        
-        try:
-            with open(cache_file, 'r', encoding='utf-8') as f:
-                cached_data = json.load(f)
-            
-            # Check if cache is still valid
-            cache_time = datetime.fromisoformat(cached_data["timestamp"])
-            if datetime.now() - cache_time < timedelta(hours=self.cache_ttl):
-                logger.info(f"Using cached data for {cache_key}")
-                return cached_data["data"]
-            else:
-                logger.info(f"Cache expired for {cache_key}")
-                return None
-                
-        except Exception as e:
-            logger.warning(f"Failed to read cache: {e}")
-            return None
-    
-    def _save_to_cache(self, cache_key: str, data: Any):
-        """Save data to cache"""
-        try:
-            cache_file = self.cache_dir / f"{cache_key}.json"
-            cache_data = {
-                "timestamp": datetime.now().isoformat(),
-                "data": data
-            }
-            
-            with open(cache_file, 'w', encoding='utf-8') as f:
-                json.dump(cache_data, f, indent=2, ensure_ascii=False)
-            
-            logger.debug(f"Data cached: {cache_key}")
-            
-        except Exception as e:
-            logger.warning(f"Failed to save cache: {e}")
+    # All caching removed by design
     
     def fetch_odds_comprehensive(self) -> pd.DataFrame:
         """Fetch odds from multiple sources with comprehensive data"""
@@ -185,29 +140,27 @@ class AdvancedOddsManager:
             logger.warning("Rate limit exceeded for The Odds API")
             return pd.DataFrame()
         
-        cache_key = self._get_cache_key("The Odds API", {"endpoint": "odds"})
-        cached_data = self._get_cached_data(cache_key)
-        
-        if cached_data is not None:
-            return pd.DataFrame(cached_data)
-        
         try:
-            url = f"{self.primary_api['base_url']}/sports/basketball_wnba/odds"
+            sport_key = "basketball_wnba"
             params = {
-                "apiKey": self.primary_api["key"],
                 "regions": "us",
                 "markets": "h2h,spreads,totals",
                 "oddsFormat": "decimal",
                 "dateFormat": "iso"
             }
+            api_key = os.getenv("THEODDS_API_KEY") or os.getenv("ODDS_API_KEY") or self.primary_api.get("key")
+            if not api_key:
+                logger.error("TheOddsAPI key missing. Set ODDS_API_KEY in environment.")
+                return pd.DataFrame()
+            url = f"{self.primary_api['base_url']}/sports/{sport_key}/odds"
+            q = {"apiKey": api_key, **params}
+            logger.info(f"TheOddsAPI GET {url} params={q}")
+            data = self._request_with_retry(url, params=q)
+            if data is None:
+                return pd.DataFrame()
             
-            response = requests.get(url, params=params, timeout=30)
-            response.raise_for_status()
-            data = response.json()
-            
-            # Process and cache data
+            # Process data
             processed_data = self._process_odds_data(data)
-            self._save_to_cache(cache_key, processed_data)
             
             self._update_rate_limit("The Odds API")
             return pd.DataFrame(processed_data)
@@ -221,17 +174,11 @@ class AdvancedOddsManager:
         if not self._rate_limit_check(api_config["name"]):
             return pd.DataFrame()
         
-        cache_key = self._get_cache_key(api_config["name"], {"endpoint": "odds"})
-        cached_data = self._get_cached_data(cache_key)
-        
-        if cached_data is not None:
-            return pd.DataFrame(cached_data)
-        
         try:
             if api_config["name"] == "ESPN API":
-                return self._fetch_from_espn_api(api_config, cache_key)
+                return self._fetch_from_espn_api(api_config)
             elif api_config["name"] == "SportsData.io":
-                return self._fetch_from_sportsdata_api(api_config, cache_key)
+                return self._fetch_from_sportsdata_api(api_config)
             else:
                 return pd.DataFrame()
                 
@@ -239,7 +186,7 @@ class AdvancedOddsManager:
             logger.error(f"Fallback API {api_config['name']} failed: {e}")
             return pd.DataFrame()
     
-    def _fetch_from_espn_api(self, api_config: Dict[str, Any], cache_key: str) -> pd.DataFrame:
+    def _fetch_from_espn_api(self, api_config: Dict[str, Any]) -> pd.DataFrame:
         """Fetch odds from ESPN API"""
         try:
             url = api_config["base_url"]
@@ -247,23 +194,25 @@ class AdvancedOddsManager:
                 "dates": datetime.now().strftime("%Y%m%d"),
                 "limit": 50
             }
-            
+            logger.info(f"ESPN GET {url} params={params}")
             response = requests.get(url, params=params, timeout=30)
             response.raise_for_status()
             data = response.json()
             
             # Process ESPN data format
             processed_data = self._process_espn_data(data)
-            self._save_to_cache(cache_key, processed_data)
             
             self._update_rate_limit(api_config["name"])
             return pd.DataFrame(processed_data)
             
         except Exception as e:
-            logger.error(f"ESPN API failed: {e}")
+            try:
+                logger.error(f"ESPN API failed: {e}, status={getattr(e.response,'status_code',None)}, body={getattr(e.response,'text',None)}")
+            except Exception:
+                logger.error(f"ESPN API failed: {e}")
             return pd.DataFrame()
     
-    def _fetch_from_sportsdata_api(self, api_config: Dict[str, Any], cache_key: str) -> pd.DataFrame:
+    def _fetch_from_sportsdata_api(self, api_config: Dict[str, Any]) -> pd.DataFrame:
         """Fetch odds from SportsData.io API"""
         try:
             if not api_config.get("key"):
@@ -272,20 +221,22 @@ class AdvancedOddsManager:
             
             url = f"{api_config['base_url']}/{datetime.now().strftime('%Y-%m-%d')}"
             headers = {"Ocp-Apim-Subscription-Key": api_config["key"]}
-            
+            logger.info(f"SportsData GET {url} headers={headers}")
             response = requests.get(url, headers=headers, timeout=30)
             response.raise_for_status()
             data = response.json()
             
             # Process SportsData.io format
             processed_data = self._process_sportsdata_data(data)
-            self._save_to_cache(cache_key, processed_data)
             
             self._update_rate_limit(api_config["name"])
             return pd.DataFrame(processed_data)
             
         except Exception as e:
-            logger.error(f"SportsData.io API failed: {e}")
+            try:
+                logger.error(f"SportsData.io API failed: {e}, status={getattr(e.response,'status_code',None)}, body={getattr(e.response,'text',None)}")
+            except Exception:
+                logger.error(f"SportsData.io API failed: {e}")
             return pd.DataFrame()
     
     def _process_odds_data(self, data: List[Dict]) -> List[Dict]:
@@ -367,7 +318,7 @@ class AdvancedOddsManager:
                         elif outcome.get("name") == "Under":
                             under_odds.append(float(outcome.get("price", 0)))
         
-        # Calculate statistics
+        # Calculate statistics from raw API data (no placeholders)
         home_odds_avg = np.mean(home_odds) if home_odds else None
         away_odds_avg = np.mean(away_odds) if away_odds else None
         home_odds_std = np.std(home_odds) if len(home_odds) > 1 else 0
@@ -511,36 +462,10 @@ class AdvancedOddsManager:
         # Sort by data quality score (highest first)
         combined_df = combined_df.sort_values('data_quality_score', ascending=False)
         
-        # Fill missing odds with best available data
-        combined_df = self._fill_missing_odds(combined_df)
-        
         logger.info(f"Combined {len(combined_df)} unique events from {len(odds_dataframes)} sources")
         return combined_df
     
-    def _fill_missing_odds(self, df: pd.DataFrame) -> pd.DataFrame:
-        """Fill missing odds data using best available information"""
-        # For events without odds, try to estimate based on similar teams
-        # This is a simplified approach - in production you might use more sophisticated methods
-        
-        for idx, row in df.iterrows():
-            if pd.isna(row['home_odds']) or pd.isna(row['away_odds']):
-                # Try to find similar team matchups with odds
-                similar_games = df[
-                    (df['home_team'] == row['home_team']) | 
-                    (df['away_team'] == row['away_team'])
-                ]
-                
-                if not similar_games.empty:
-                    # Use average odds from similar games
-                    avg_home_odds = similar_games['home_odds'].dropna().mean()
-                    avg_away_odds = similar_games['away_odds'].dropna().mean()
-                    
-                    if not pd.isna(avg_home_odds) and not pd.isna(avg_away_odds):
-                        df.at[idx, 'home_odds'] = avg_home_odds
-                        df.at[idx, 'away_odds'] = avg_away_odds
-                        df.at[idx, 'data_quality_score'] = 0.5  # Medium quality for estimated odds
-        
-        return df
+    # Removed estimation to avoid dummy values; we only return real API odds
     
     def _update_data_quality_metrics(self, odds_df: pd.DataFrame):
         """Update data quality metrics"""
@@ -625,69 +550,93 @@ class AdvancedOddsManager:
     
     def get_data_quality_report(self) -> Dict[str, Any]:
         """Get comprehensive data quality report"""
-        return {
+        report = {
             "metrics": self.data_quality_metrics,
             "overall_score": np.mean(list(self.data_quality_metrics.values())),
             "last_update": datetime.now().isoformat(),
-            "cache_status": {
-                "cache_dir": str(self.cache_dir),
-                "cache_files": len(list(self.cache_dir.glob("*.json")))
-            },
             "rate_limit_status": {
                 "requests_last_minute": len(self.request_history),
                 "max_requests_per_minute": self.max_requests_per_minute
             }
         }
+        return report
     
-    def clear_cache(self):
-        """Clear all cached data"""
-        try:
-            cache_files = list(self.cache_dir.glob("*.json"))
-            for cache_file in cache_files:
-                cache_file.unlink()
-            
-            logger.info(f"Cleared {len(cache_files)} cache files")
-            
-        except Exception as e:
-            logger.error(f"Failed to clear cache: {e}")
+    # Cache clearing removed (no cache by design)
+
+    def _request_with_retry(self, url: str, params: Optional[Dict[str, Any]] = None, headers: Optional[Dict[str, str]] = None, max_retries: int = 3) -> Optional[Any]:
+        attempt = 0
+        while attempt < max_retries:
+            try:
+                resp = requests.get(url, params=params, headers=headers, timeout=30)
+                if resp.status_code == 401:
+                    logger.error(f"401 Unauthorized: url={url} params={params} headers={headers} body={resp.text}")
+                    return None
+                if resp.status_code == 429:
+                    wait = min(2 ** attempt, 10)
+                    logger.warning(f"429 Rate limited: waiting {wait}s then retry. url={url}")
+                    time.sleep(wait)
+                    attempt += 1
+                    continue
+                resp.raise_for_status()
+                try:
+                    return resp.json()
+                except Exception:
+                    logger.error(f"Failed to parse JSON: {resp.text[:500]}")
+                    return None
+            except requests.RequestException as e:
+                status = getattr(e.response, 'status_code', None)
+                body = getattr(e.response, 'text', None)
+                logger.error(f"Request failed: {e}, status={status}, body={body}")
+                attempt += 1
+                time.sleep(min(2 ** attempt, 10))
+        return None
+
+def test_api_connection() -> bool:
+    """Test TheOddsAPI key by calling /sports endpoint"""
+    mgr = AdvancedOddsManager()
+    url = f"{mgr.primary_api['base_url']}/sports"
+    params = {"apiKey": os.getenv("ODDS_API_KEY") or mgr.primary_api.get("key")}
+    logger.info(f"Testing TheOddsAPI connection: {url} params={params}")
+    data = mgr._request_with_retry(url, params=params, max_retries=1)
+    ok = bool(data)
+    if not ok:
+        logger.error("TheOddsAPI connection failed. Check ODDS_API_KEY or rate limits.")
+    return ok
+
+def _kelly(prob: float, decimal_odds: float) -> float:
+    """Kelly fraction in percent given estimated win prob and decimal odds."""
+    if decimal_odds <= 1.0 or prob <= 0 or prob >= 1:
+        return 0.0
+    b = decimal_odds - 1.0
+    q = 1.0 - prob
+    k = (b * prob - q) / b
+    return max(0.0, k) * 100.0
 
 def main():
-    """Main function for testing"""
-    # Configuration
-    config = {
-        "ODDS_API_KEY": "26aba56f074d2364a9bc74a58d403e03",
-        "SPORTSDATA_API_KEY": "",  # Add your key if available
-        "CACHE_TTL_HOURS": 1,
-        "CACHE_DIR": "data/cache"
-    }
-    
-    # Initialize odds manager
-    odds_manager = AdvancedOddsManager(config)
-    
-    print("🚀 Advanced Odds Management System Initialized!")
-    print(f"📁 Cache directory: {odds_manager.cache_dir}")
-    print(f"🔑 Primary API: {odds_manager.primary_api['name']}")
-    print(f"🔄 Fallback APIs: {len(odds_manager.fallback_apis)}")
-    
-    # Fetch odds
-    print("\n📊 Fetching odds data...")
-    odds_df = odds_manager.fetch_odds_comprehensive()
-    
-    if not odds_df.empty:
-        print(f"✅ Retrieved {len(odds_df)} events")
-        print(f"📈 Data quality: {odds_manager.data_quality_metrics}")
-        
-        # Show sample data
-        print("\n📋 Sample odds data:")
-        print(odds_df[['home_team', 'away_team', 'home_odds', 'away_odds', 'data_quality_score']].head())
-    else:
-        print("❌ Failed to retrieve odds data")
-    
-    # Show quality report
-    print("\n📊 Data Quality Report:")
-    quality_report = odds_manager.get_data_quality_report()
-    for key, value in quality_report.items():
-        print(f"  {key}: {value}")
+    """Live fetch odds for a sample WNBA matchup and print details."""
+    logging.basicConfig(level=logging.INFO)
+    if not test_api_connection():
+        print("❌ TheOddsAPI connection failed (see logs).")
+        return
+    mgr = AdvancedOddsManager()
+    df = mgr.fetch_odds_comprehensive()
+    if df.empty:
+        print("❌ No odds returned.")
+        return
+    # Print first event with complete odds
+    row = df.dropna(subset=["home_odds", "away_odds"]).head(1)
+    if row.empty:
+        print("⚠️ No events with complete odds.")
+        print(df.head(3))
+        return
+    r = row.iloc[0]
+    print(f"Match: {r['away_team']} @ {r['home_team']} at {r['commence_time']}")
+    print(f"home_odds={r['home_odds']}, away_odds={r['away_odds']}, spread={r['spread']}, total={r['total']}, over_odds={r['over_odds']}, under_odds={r['under_odds']}")
+    # Example Kelly using a hypothetical model prob
+    p = 0.55
+    fav_odds = min(r['home_odds'], r['away_odds']) if (r['home_odds'] and r['away_odds']) else None
+    if fav_odds:
+        print(f"Kelly (p=0.55, odds={fav_odds}) = {_kelly(p, fav_odds):.2f}%")
 
 if __name__ == "__main__":
     main()

@@ -296,3 +296,185 @@ class ESPNManager:
         """Get player statistics (placeholder for future implementation)"""
         # This could be implemented if ESPN provides player detail endpoints
         return None
+
+    def get_wnba_teams(self) -> pd.DataFrame:
+        """Получение списка всех команд WNBA"""
+        url = "https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/teams"
+        
+        try:
+            self._rate_limit()
+            response = self.session.get(url, timeout=30)
+            response.raise_for_status()
+            data = response.json()
+            
+            teams = []
+            for team in data.get('sports', [{}])[0].get('leagues', [{}])[0].get('teams', []):
+                team_info = team.get('team', {})
+                record = team.get('record', [{}])[0] if team.get('record') else {}
+                
+                teams.append({
+                    'team_id': team_info.get('id'),
+                    'name': team_info.get('displayName'),
+                    'abbreviation': team_info.get('abbreviation'),
+                    'wins': record.get('wins', 0),
+                    'losses': record.get('losses', 0),
+                    'win_pct': record.get('percentage', 0.0)
+                })
+            
+            return pd.DataFrame(teams)
+            
+        except Exception as e:
+            self.logger.error(f"Failed to fetch WNBA teams: {e}")
+            return pd.DataFrame()
+
+    def get_team_roster(self, team_id: str) -> pd.DataFrame:
+        """Получение ростера команды"""
+        url = f"https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/teams/{team_id}/roster"
+        
+        try:
+            self._rate_limit()
+            response = self.session.get(url, timeout=30)
+            response.raise_for_status()
+            data = response.json()
+            
+            players = []
+            for athlete in data.get('athletes', []):
+                player_info = athlete.get('athlete', {})
+                stats = athlete.get('statistics', {})
+                
+                players.append({
+                    'player_id': player_info.get('id'),
+                    'name': player_info.get('displayName'),
+                    'position': player_info.get('position', {}).get('abbreviation'),
+                    'jersey': player_info.get('jersey'),
+                    'height': player_info.get('height'),
+                    'weight': player_info.get('weight'),
+                    'age': player_info.get('age'),
+                    'injured': athlete.get('injuries', []) != [],
+                    'injury_status': athlete.get('injuries', [{}])[0].get('status') if athlete.get('injuries') else None
+                })
+            
+            return pd.DataFrame(players)
+            
+        except Exception as e:
+            self.logger.error(f"Failed to fetch roster for team {team_id}: {e}")
+            return pd.DataFrame()
+
+    def get_game_summary(self, game_id: str) -> Optional[Dict]:
+        """Получение детальной информации о матче (boxscore + odds + injuries)"""
+        url = f"https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/summary?event={game_id}"
+        
+        try:
+            self._rate_limit()
+            response = self.session.get(url, timeout=30)
+            response.raise_for_status()
+            data = response.json()
+            
+            # Извлекаем odds
+            odds = []
+            for pick in data.get('picks', []):
+                if pick.get('provider', {}).get('name') in ['DraftKings', 'Caesars', 'FanDuel']:
+                    odds.append({
+                        'provider': pick['provider']['name'],
+                        'home_odds': pick.get('details', {}).get('homeOdds'),
+                        'away_odds': pick.get('details', {}).get('awayOdds'),
+                        'over_under': pick.get('details', {}).get('overUnder')
+                    })
+            
+            # Извлекаем статистику игроков
+            player_stats = []
+            for team in data.get('boxscore', {}).get('teams', []):
+                team_id = team.get('team', {}).get('id')
+                for player in team.get('statistics', []):
+                    for stat in player.get('stats', []):
+                        player_stats.append({
+                            'player_id': player.get('athlete', {}).get('id'),
+                            'team_id': team_id,
+                            'stat_name': stat.get('name'),
+                            'stat_value': stat.get('value')
+                        })
+            
+            return {
+                'odds': odds,
+                'player_stats': player_stats,
+                'game_data': data
+            }
+            
+        except Exception as e:
+            self.logger.error(f"Failed to fetch game summary for {game_id}: {e}")
+            return None
+
+    def get_player_statistics(self, player_id: str) -> Optional[Dict]:
+        """Получение статистики игрока"""
+        url = f"https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/athletes/{player_id}/statistics"
+        
+        try:
+            self._rate_limit()
+            response = self.session.get(url, timeout=30)
+            response.raise_for_status()
+            data = response.json()
+            
+            return data
+            
+        except Exception as e:
+            self.logger.error(f"Failed to fetch player stats for {player_id}: {e}")
+            return None
+
+    def get_injuries(self) -> pd.DataFrame:
+        """Получение списка травм"""
+        url = "https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/injuries"
+        
+        try:
+            self._rate_limit()
+            response = self.session.get(url, timeout=30)
+            response.raise_for_status()
+            data = response.json()
+            
+            injuries = []
+            for injury in data.get('injuries', []):
+                athlete = injury.get('athlete', {})
+                team = injury.get('team', {})
+                
+                injuries.append({
+                    'player_id': athlete.get('id'),
+                    'player_name': athlete.get('displayName'),
+                    'team_id': team.get('id'),
+                    'team_name': team.get('displayName'),
+                    'status': injury.get('status'),
+                    'description': injury.get('description'),
+                    'date': injury.get('date')
+                })
+            
+            return pd.DataFrame(injuries)
+            
+        except Exception as e:
+            self.logger.error(f"Failed to fetch injuries: {e}")
+            return pd.DataFrame()
+
+    def get_enhanced_schedule(self, days: int = 7) -> pd.DataFrame:
+        """Получение расширенного расписания с дополнительной информацией"""
+        schedule_df = self.get_7_day_schedule()
+        
+        if schedule_df.empty:
+            return schedule_df
+        
+        # Добавляем информацию о командах
+        teams_df = self.get_wnba_teams()
+        if not teams_df.empty:
+            # Merge с домашними командами
+            schedule_df = schedule_df.merge(
+                teams_df[['name', 'wins', 'losses', 'win_pct']], 
+                left_on='home_team', right_on='name', how='left'
+            ).rename(columns={
+                'wins': 'home_wins', 'losses': 'home_losses', 'win_pct': 'home_win_pct'
+            }).drop('name', axis=1)
+            
+            # Merge с гостевые командами
+            schedule_df = schedule_df.merge(
+                teams_df[['name', 'wins', 'losses', 'win_pct']], 
+                left_on='away_team', right_on='name', how='left'
+            ).rename(columns={
+                'wins': 'away_wins', 'losses': 'away_losses', 'win_pct': 'away_win_pct'
+            }).drop('name', axis=1)
+        
+        return schedule_df

@@ -1,0 +1,6 @@
+outs:
+- md5: 5f63fb6a06bcb481958e618b7c21b1a9.dir
+  size: 34938
+  nfiles: 4
+  hash: md5
+  path: parquet

@@ -1,0 +1,418 @@
+Sportradar WNBA v8 Documentation
+Sportradar is the Official Data Provider of WNBA data. We combine on-venue speed and detailed game and seasonal statistics to power your basketball experiences. All regular season games update in real-time, with live advanced metrics.
+
+The WNBA API is consistent in structure, format, and behavior with our other League Specific APIs. Our primary feeds return schedules, standings, team and player data, and real-time scores.
+
+Additional feeds provide a host of complimentary statistics and information, including:
+
+Rankings
+League leaders
+Injuries
+Free agents
+Live advanced metrics
+In-game substitution info
+Live event positional data
+Real-time customers are also offered three delivery Push Feeds to enhance speed.
+
+The easiest way to get started with the API is to click the fork button to fork this collection to your own workspace and use Postman to send requests.
+
+To receive trial access, visit this page.
+
+Authorization
+API Key
+Key
+x-api-key
+Value
+<value>
+GET
+Daily Change Log
+http://api.sportradar.com/wnba/trial/v8/:locale/league/:year/:month/:day/changes.json
+Provides IDs and timestamps for teams, players, game statistics, schedules, and standings that have been modified on a given date. To receive the data updates, use these unique IDs to pull relevant API feeds.
+
+Authorization
+API Key
+This request is using an authorization helper from collection Sportradar WNBA v8
+Path Variables
+locale
+en
+(Required) Locale used for translations
+
+year
+2021
+(Required) Year in 4 digit format
+
+month
+07
+(Required) Month in 2 digit format
+
+day
+01
+(Required) Day in 2 digit format
+
+GET
+Daily Injuries
+http://api.sportradar.com/wnba/trial/v8/:locale/league/:year/:month/:day/daily_injuries.json
+Provides details for all injuries updated on a given date.
+
+Authorization
+API Key
+This request is using an authorization helper from collection Sportradar WNBA v8
+Path Variables
+locale
+en
+(Required) Locale used for translations
+
+year
+2021
+(Required) Year in 4 digit format
+
+month
+07
+(Required) Month in 2 digit format
+
+day
+01
+(Required) Day in 2 digit format
+
+GET
+Daily Schedule
+http://api.sportradar.com/wnba/trial/v8/:locale/games/:year/:month/:day/schedule.json
+Date, time, location, and other event details for every game taking place in the league-defined day.
+
+Authorization
+API Key
+This request is using an authorization helper from collection Sportradar WNBA v8
+Path Variables
+locale
+en
+(Required) Locale used for translations
+
+year
+2021
+(Required) Year in 4 digit format
+
+month
+07
+(Required) Month in 2 digit format
+
+day
+01
+(Required) Day in 2 digit format
+
+GET
+Daily Transfers
+http://api.sportradar.com/wnba/trial/v8/:locale/league/:year/:month/:day/transfers.json
+Information for all transfers added or edited during the league-defined day.
+
+Authorization
+API Key
+This request is using an authorization helper from collection Sportradar WNBA v8
+Path Variables
+locale
+en
+(Required) Locale used for translations
+
+year
+2021
+(Required) Year in 4 digit format
+
+month
+07
+(Required) Month in 2 digit format
+
+day
+01
+(Required) Day in 2 digit format
+
+GET
+Free Agents
+http://api.sportradar.com/wnba/trial/v8/:locale/league/free_agents.json
+Detailed player information for all current free agents in the league.
+
+Authorization
+API Key
+This request is using an authorization helper from collection Sportradar WNBA v8
+Path Variables
+locale
+en
+(Required) Locale used for translations
+
+GET
+Game Boxscore
+http://api.sportradar.com/wnba/trial/v8/:locale/games/:game_id/boxscore.json
+Top-level team scores by quarter, along with full statistics for each teams’ leaders in points, rebounds, and assists.
+
+Authorization
+API Key
+This request is using an authorization helper from collection Sportradar WNBA v8
+Path Variables
+locale
+en
+(Required) Locale used for translations
+
+game_id
+bd8a3903-5572-43d2-8127-df5df1a57117
+(Required) ID of a game
+
+GET
+Game Summary
+http://api.sportradar.com/wnba/trial/v8/:locale/games/:game_id/summary.json
+Top-level boxscore information along with detailed game stats at the team and player levels.
+
+Authorization
+API Key
+This request is using an authorization helper from collection Sportradar WNBA v8
+Path Variables
+locale
+en
+(Required) Locale used for translations
+
+game_id
+bd8a3903-5572-43d2-8127-df5df1a57117
+(Required) ID of a game
+
+GET
+Injuries
+http://api.sportradar.com/wnba/trial/v8/:locale/league/injuries.json
+Information concerning all active player injuries for each WNBA team.
+
+Authorization
+API Key
+This request is using an authorization helper from collection Sportradar WNBA v8
+Path Variables
+locale
+en
+(Required) Locale used for translations
+
+GET
+League Hierarchy
+http://api.sportradar.com/wnba/trial/v8/:locale/league/hierarchy.json
+League, conference, division, and team identification and association information.
+
+Authorization
+API Key
+This request is using an authorization helper from collection Sportradar WNBA v8
+Path Variables
+locale
+en
+(Required) Locale used for translations
+
+GET
+League Leaders
+http://api.sportradar.com/wnba/trial/v8/:locale/seasons/:season_year/:season_type/leaders.json
+WNBA leader information for various offensive and defensive categories including full player seasonal statistics for each player in each category.
+
+Authorization
+API Key
+This request is using an authorization helper from collection Sportradar WNBA v8
+Path Variables
+locale
+en
+(Required) Locale used for translations
+
+season_year
+2021
+(Required) Year in 4 digit format
+
+season_type
+REG
+(Required) Season type as Preseason (PRE), Regular (REG), or Postseason (PST)
+
+GET
+Game Play-By-Play
+http://api.sportradar.com/wnba/trial/v8/:locale/games/:game_id/pbp.json
+Detailed, real-time information on every team possession and game event.
+
+Authorization
+API Key
+This request is using an authorization helper from collection Sportradar WNBA v8
+Path Variables
+locale
+en
+(Required) Locale used for translations
+
+game_id
+bd8a3903-5572-43d2-8127-df5df1a57117
+(Required) ID of a game
+
+GET
+Player Profile
+http://api.sportradar.com/wnba/trial/v8/:locale/players/:player_id/profile.json
+Provides player biographical information, draft information, and seasonal statistics for the regular season and postseason.
+
+Authorization
+API Key
+This request is using an authorization helper from collection Sportradar WNBA v8
+Path Variables
+locale
+en
+(Required) Locale used for translations
+
+player_id
+b61f397f-0cb5-49db-9e88-f91991757203
+(Required) ID of a player
+
+GET
+Rankings
+http://api.sportradar.com/wnba/trial/v8/:locale/seasons/:season_year/:season_type/rankings.json
+Conference and division rank for each team, including playoff clinching status.
+
+Authorization
+API Key
+This request is using an authorization helper from collection Sportradar WNBA v8
+Path Variables
+locale
+en
+(Required) Locale used for translations
+
+season_year
+2021
+(Required) Year in 4 digit format
+
+season_type
+REG
+(Required) Season type as Preseason (PRE), Regular (REG), or Postseason (PST)
+
+GET
+Schedule
+http://api.sportradar.com/wnba/trial/v8/:locale/games/:season_year/:season_type/schedule.json
+Date, time, location, and other event details for every match-up taking place in the full league season.
+
+Authorization
+API Key
+This request is using an authorization helper from collection Sportradar WNBA v8
+Path Variables
+locale
+en
+(Required) Locale used for translations
+
+season_year
+2021
+(Required) Year in 4 digit format
+
+season_type
+REG
+(Required) Season type as Preseason (PRE), Regular (REG), or Postseason (PST)
+
+GET
+Seasonal Statistics
+http://api.sportradar.com/wnba/trial/v8/:locale/seasons/:season_year/:season_type/teams/:team_id/statistics.json
+Provides complete team and player seasonal statistics for a given season and season type.
+
+Authorization
+API Key
+This request is using an authorization helper from collection Sportradar WNBA v8
+Path Variables
+locale
+en
+(Required) Locale used for translations
+
+season_year
+2021
+(Required) Year in 4 digit format
+
+season_type
+REG
+(Required) Season type as Preseason (PRE), Regular (REG), or Postseason (PST)
+
+team_id
+6f017f37-be96-4bdc-b6d3-0a0429c72e89
+(Required) ID of a team
+
+GET
+Seasons
+http://api.sportradar.com/wnba/trial/v8/:locale/league/seasons.json
+Provides a list of all available seasons, including preseasons and postseasons.
+
+Authorization
+API Key
+This request is using an authorization helper from collection Sportradar WNBA v8
+Path Variables
+locale
+en
+(Required) Locale used for translations
+
+GET
+Series Schedule
+http://api.sportradar.com/wnba/trial/v8/:locale/series/:season_year/:season_type/schedule.json
+Playoff participant information as well as the date, time, location, and other event details for every match-up taking place for the entire playoffs.
+
+Authorization
+API Key
+This request is using an authorization helper from collection Sportradar WNBA v8
+Path Variables
+locale
+en
+(Required) Locale used for translations
+
+season_year
+2020
+(Required) Year in 4 digit format
+
+season_type
+PST
+(Required) Season type as Preseason (PRE), Regular (REG), or Postseason (PST)
+
+GET
+Series Statistics
+http://api.sportradar.com/wnba/trial/v8/:locale/series/:series_id/teams/:team_id/statistics.json
+Detailed team and player statistics for a given playoff series.
+
+Authorization
+API Key
+This request is using an authorization helper from collection Sportradar WNBA v8
+Path Variables
+locale
+en
+(Required) Locale used for translations
+
+series_id
+16752aac-5654-4b3e-86da-5d1451555305
+(Required) ID of a series
+
+team_id
+6f017f37-be96-4bdc-b6d3-0a0429c72e89
+(Required) ID of a team
+
+GET
+Standings
+http://api.sportradar.com/wnba/trial/v8/:locale/seasons/:season_year/:season_type/standings.json
+Detailed team records across various views including, overall, conference, and division information.
+
+Authorization
+API Key
+This request is using an authorization helper from collection Sportradar WNBA v8
+Path Variables
+locale
+en
+(Required) Locale used for translations
+
+season_year
+2021
+(Required) Year in 4 digit format
+
+season_type
+REG
+(Required) Season type as Preseason (PRE), Regular (REG), or Postseason (PST)
+
+GET
+Team Profile
+http://api.sportradar.com/wnba/trial/v8/:locale/teams/:team_id/profile.json
+Provides top-level team information and a full roster of active players.
+
+Authorization
+API Key
+This request is using an authorization helper from collection Sportradar WNBA v8
+Path Variables
+locale
+en
+(Required) Locale used for translations
+
+team_id
+6f017f37-be96-4bdc-b6d3-0a0429c72e89
+(Required) ID of a team
+
+GET
+Teams
+http://api.sportradar.com/wnba/trial/v8/:locale/league/teams.json
+Provides a complete list of teams in the NBA API database.

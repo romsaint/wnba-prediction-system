@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+    <xs:include schemaLocation="../basketball/common-v2.0.xsd"/>
+    <xs:attributeGroup name="recordAttributes">
+        <xs:attribute name="losses" use="required" type="xs:integer"/>
+        <xs:attribute name="win_pct" use="required" type="xs:decimal"/>
+        <xs:attribute name="wins" use="required" type="xs:integer"/>
+    </xs:attributeGroup>
+    
+    <xs:attributeGroup name="pointsAttributes">
+        <xs:attribute name="point_diff" use="optional" type="xs:decimal"/>
+        <xs:attribute name="points_against" use="optional" type="xs:decimal"/>
+        <xs:attribute name="points_for" use="optional" type="xs:decimal"/>
+    </xs:attributeGroup>
+
+    <xs:complexType name="recordType">
+        <xs:attributeGroup ref="recordAttributes"/>
+    </xs:complexType>
+
+    <xs:complexType name="streakRecordType">
+        <xs:attribute name="length" use="required" type="xs:integer"/>
+    </xs:complexType>
+
+    <xs:complexType name="streakType">
+        <xs:choice>
+            <xs:element name="loss" type="streakRecordType" maxOccurs="1"/>
+            <xs:element name="win" type="streakRecordType" maxOccurs="1"/>
+        </xs:choice>
+    </xs:complexType>
+    
+    <xs:complexType name="gamesBehindType">
+        <xs:attribute name="conference" use="optional" type="xs:decimal"/>
+        <xs:attribute name="division"   use="optional" type="xs:decimal"/>
+        <xs:attribute name="league"     use="optional" type="xs:decimal"/>
+    </xs:complexType>
+
+    <xs:complexType name="calcRankType">
+        <xs:attribute name="div_rank"      use="optional" type="xs:integer"/>
+        <xs:attribute name="div_tiebreak"  use="optional" type="xs:string"/>
+        <xs:attribute name="conf_rank"     use="optional" type="xs:integer"/>
+        <xs:attribute name="conf_tiebreak" use="optional" type="xs:string"/>
+    </xs:complexType>
+
+    <xs:complexType name="teamRecordType">
+        <xs:sequence>
+            <xs:element name="games-behind" type="gamesBehindType" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="streak" type="streakType" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="calc_rank" type="calcRankType" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="records" minOccurs="1" maxOccurs="1">
+                <xs:complexType>
+                    <xs:choice minOccurs="0" maxOccurs="unbounded">
+                        <xs:element name="atlantic" type="recordType"/>
+                        <xs:element name="atlantic-dl" type="recordType"/>
+                        <xs:element name="below_500" type="recordType"/>
+                        <xs:element name="central" type="recordType"/>
+                        <xs:element name="central-dl" type="recordType"/>
+                        <xs:element name="conference" type="recordType"/>
+                        <xs:element name="division" type="recordType"/>
+                        <xs:element name="eastern" type="recordType"/>
+                        <xs:element name="midwest-dl" type="recordType"/>
+                        <xs:element name="gleague" type="recordType"/>
+                        <xs:element name="home" type="recordType"/>
+                        <xs:element name="last_10" type="recordType"/>
+                        <xs:element name="last_10_home" type="recordType"/>
+                        <xs:element name="last_10_road" type="recordType"/>
+                        <xs:element name="northwest" type="recordType"/>
+                        <xs:element name="over_500" type="recordType"/>
+                        <xs:element name="overtime" type="recordType"/>
+                        <xs:element name="pacific" type="recordType"/>
+                        <xs:element name="pacific-dl" type="recordType"/>
+                        <xs:element name="road" type="recordType"/>
+                        <xs:element name="southeast" type="recordType"/>
+                        <xs:element name="southeast-dl" type="recordType"/>
+                        <xs:element name="southwest" type="recordType"/>
+                        <xs:element name="southwest-dl" type="recordType"/>
+                        <xs:element name="ten_points" type="recordType"/>
+                        <xs:element name="three_points" type="recordType"/>
+                        <xs:element name="equal_rebounds" type="recordType"/>
+                        <xs:element name="equal_turnovers" type="recordType"/>
+                        <xs:element name="fewer_turnovers" type="recordType"/>
+                        <xs:element name="leads_field_goal_pct" type="recordType"/>
+                        <xs:element name="leads_rebounds" type="recordType"/>
+                        <xs:element name="opponent_fewer_turnovers" type="recordType"/>
+                        <xs:element name="opponent_leads_field_goal_pct" type="recordType"/>
+                        <xs:element name="opponent_leads_rebounds" type="recordType"/>
+                        <xs:element name="opponent_scores_100_or_more" type="recordType"/>
+                        <xs:element name="scores_100_or_more" type="recordType"/>
+                        <xs:element name="neutral" type="recordType"/>
+                        <xs:element name="western" type="recordType"/>
+                    </xs:choice>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+        <xs:attributeGroup ref="baseTeamAttributes" />
+        <xs:attributeGroup ref="recordAttributes" />
+        <xs:attributeGroup ref="pointsAttributes" />
+    </xs:complexType>
+
+</xs:schema>
