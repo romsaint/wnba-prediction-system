@@ -1,0 +1,7 @@
+{
+  "bets": 0,
+  "roi": null,
+  "hit_rate": null,
+  "max_drawdown": null,
+  "note": "No usable odds matched; ensure raw odds caches exist."
+}

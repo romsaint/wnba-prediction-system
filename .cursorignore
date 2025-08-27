@@ -1,1 +1,78 @@
 # Add directories or file patterns to ignore during indexing (e.g. foo/ or *.csv)
+
+# Data directories
+data/
+dataforbet/
+datawnba2/
+
+# Cache directories
+data/cache/
+data/raw/
+data/processed/
+
+# Log files
+logs/
+*.log
+
+# Data files
+*.csv
+*.json
+*.xlsx
+*.parquet
+*.txt
+
+# Model artifacts
+models/
+*.pkl
+*.joblib
+*.h5
+
+# Virtual environment
+venv/
+env/
+.env
+
+# IDE and system files
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporary and build files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+
+# Reports and outputs
+reports/
+*.md
+!README*.md
+
+# Jupyter notebooks (optional - uncomment if you want to exclude them)
+# *.ipynb
+
+# Large binary files
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# API documentation and schemas
+sportradar-wnba-scheme/
+theoddsapi/

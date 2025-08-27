@@ -68,8 +68,26 @@ class TheOddsApiClient:
         p = {"apiKey": self.api_key}
         p.update(params or {})
         url = f"{self.BASE_URL}{path}"
-        resp = self.session.get(url, params=p, timeout=20)
-        resp.raise_for_status()
+        try:
+            resp = self.session.get(url, params=p, timeout=20)
+            resp.raise_for_status()
+        except Exception as e:
+            # Detailed logging without exposing api key
+            try:
+                from urllib.parse import urlencode
+                safe = dict(p)
+                if "apiKey" in safe:
+                    safe["apiKey"] = f"***len{len(str(self.api_key))}***"
+                import logging as _logging
+                _logger = _logging.getLogger(__name__)
+                status = getattr(resp, 'status_code', 'NO_RESPONSE')
+                body = getattr(resp, 'text', str(e))
+                _logger.error(f"TheOddsAPI error: {url}?{urlencode(safe)} status={status} body_len={len(body)} body_snippet={body[:300] if isinstance(body,str) else type(body)}")
+                if status == 401:
+                    _logger.error("401 Unauthorized: ODDS_API_KEY invalid or not provided to runtime")
+            except Exception:
+                pass
+            raise
         headers = {
             "x-requests-remaining": resp.headers.get("x-requests-remaining", ""),
             "x-requests-used": resp.headers.get("x-requests-used", ""),

@@ -1,0 +1,48 @@
+{
+  "generated_at": "2025-08-27T15:12:06.680692",
+  "source_notes": "This file aggregates external predictions if present in data/external/*.json. Keys use pattern away@home:YYYY-MM-DD",
+  "entries": [
+    {
+      "match": "Aces@Dream:2025-08-28",
+      "espn": null,
+      "sportsgambler": null,
+      "bookmakers": null
+    },
+    {
+      "match": "Sun@Wings:2025-08-28",
+      "espn": null,
+      "sportsgambler": null,
+      "bookmakers": null
+    },
+    {
+      "match": "Mystics@Liberty:2025-08-29",
+      "espn": null,
+      "sportsgambler": null,
+      "bookmakers": null
+    },
+    {
+      "match": "Storm@Lynx:2025-08-29",
+      "espn": null,
+      "sportsgambler": null,
+      "bookmakers": null
+    },
+    {
+      "match": "Sky@Mercury:2025-08-29",
+      "espn": null,
+      "sportsgambler": null,
+      "bookmakers": null
+    },
+    {
+      "match": "Wings@Dream:2025-08-30",
+      "espn": null,
+      "sportsgambler": null,
+      "bookmakers": null
+    },
+    {
+      "match": "Fever@Sparks:2025-08-30",
+      "espn": null,
+      "sportsgambler": null,
+      "bookmakers": null
+    }
+  ]
+}

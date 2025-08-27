@@ -1,0 +1,28 @@
+{
+  "dataset": "matches",
+  "files_checked": 4,
+  "rows_checked": 905,
+  "error_rows": 652,
+  "by_file": {
+    "data\\parquet\\matches\\season=2020\\matches_2020.parquet": {
+      "rows": 146,
+      "missing_columns": [],
+      "violations": 0
+    },
+    "data\\parquet\\matches\\season=2023\\matches_2023.parquet": {
+      "rows": 260,
+      "missing_columns": [],
+      "violations": 236
+    },
+    "data\\parquet\\matches\\season=2024\\matches_2024.parquet": {
+      "rows": 262,
+      "missing_columns": [],
+      "violations": 219
+    },
+    "data\\parquet\\matches\\season=2025\\matches_2025.parquet": {
+      "rows": 237,
+      "missing_columns": [],
+      "violations": 197
+    }
+  }
+}

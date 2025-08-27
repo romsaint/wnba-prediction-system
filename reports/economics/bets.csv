@@ -1,0 +1,108 @@
+season,proba_home_win,date_x,home_team,away_team,target,bet_side,model_conf,date_key,home_team_full,away_team_full,date_y,home_decimal_odds,away_decimal_odds,decimal_odds,implied_prob,kelly_fraction,stake,pnl,bankroll_before,bankroll_after
+2023,0.5157637943735003,NaT,Indiana Fever,Connecticut Sun,0,home,0.5157637943735003,NaT,Indiana Fever,Connecticut Sun,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2023,0.5157637943735003,NaT,Los Angeles Sparks,Phoenix Mercury,1,home,0.5157637943735003,NaT,Los Angeles Sparks,Phoenix Mercury,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2023,0.5157637943735003,NaT,Minnesota Lynx,Chicago Sky,0,home,0.5157637943735003,NaT,Minnesota Lynx,Chicago Sky,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2023,0.5157637943735003,NaT,Washington Mystics,New York Liberty,1,home,0.5157637943735003,NaT,Washington Mystics,New York Liberty,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2023,0.5157637943735003,NaT,Dallas Wings,Atlanta Dream,1,home,0.5157637943735003,NaT,Dallas Wings,Atlanta Dream,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2023,0.5157637943735003,NaT,Seattle Storm,Las Vegas Aces,0,home,0.5157637943735003,NaT,Seattle Storm,Las Vegas Aces,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2023,0.5157637943735003,NaT,Connecticut Sun,Washington Mystics,1,home,0.5157637943735003,NaT,Connecticut Sun,Washington Mystics,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2023,0.5157637943735003,NaT,New York Liberty,Indiana Fever,1,home,0.5157637943735003,NaT,New York Liberty,Indiana Fever,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2023,0.5157637943735003,NaT,Phoenix Mercury,Chicago Sky,0,home,0.5157637943735003,NaT,Phoenix Mercury,Chicago Sky,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2023,0.5157637943735003,NaT,Minnesota Lynx,Atlanta Dream,0,home,0.5157637943735003,NaT,Minnesota Lynx,Atlanta Dream,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2023,0.5157637943735003,NaT,Washington Mystics,Connecticut Sun,0,home,0.5157637943735003,NaT,Washington Mystics,Connecticut Sun,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2023,0.5157637943735003,NaT,Los Angeles Sparks,Las Vegas Aces,0,home,0.5157637943735003,NaT,Los Angeles Sparks,Las Vegas Aces,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2023,0.5157637943735003,NaT,Phoenix Mercury,Minnesota Lynx,1,home,0.5157637943735003,NaT,Phoenix Mercury,Minnesota Lynx,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2023,0.5157637943735003,NaT,Chicago Sky,Washington Mystics,0,home,0.5157637943735003,NaT,Chicago Sky,Washington Mystics,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2023,0.5157637943735003,NaT,Seattle Storm,Dallas Wings,0,home,0.5157637943735003,NaT,Seattle Storm,Dallas Wings,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2023,0.5157637943735003,NaT,Las Vegas Aces,Los Angeles Sparks,1,home,0.5157637943735003,NaT,Las Vegas Aces,Los Angeles Sparks,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2023,0.5157637943735003,NaT,New York Liberty,Connecticut Sun,1,home,0.5157637943735003,NaT,New York Liberty,Connecticut Sun,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2023,0.5157637943735003,NaT,Atlanta Dream,Indiana Fever,0,home,0.5157637943735003,NaT,Atlanta Dream,Indiana Fever,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2023,0.5157637943735003,NaT,Chicago Sky,Dallas Wings,1,home,0.5157637943735003,NaT,Chicago Sky,Dallas Wings,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2023,0.5157637943735003,NaT,Las Vegas Aces,Minnesota Lynx,1,home,0.5157637943735003,NaT,Las Vegas Aces,Minnesota Lynx,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2023,0.5157637943735003,NaT,Atlanta Dream,Chicago Sky,1,home,0.5157637943735003,NaT,Atlanta Dream,Chicago Sky,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2023,0.5157637943735003,NaT,Connecticut Sun,Indiana Fever,1,home,0.5157637943735003,NaT,Connecticut Sun,Indiana Fever,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2023,0.5157637943735003,NaT,Dallas Wings,Minnesota Lynx,1,home,0.5157637943735003,NaT,Dallas Wings,Minnesota Lynx,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2023,0.5157637943735003,NaT,Seattle Storm,New York Liberty,0,home,0.5157637943735003,NaT,Seattle Storm,New York Liberty,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Connecticut Sun,Indiana Fever,1,home,0.5357487404714036,NaT,Connecticut Sun,Indiana Fever,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Las Vegas Aces,Phoenix Mercury,1,home,0.5357487404714036,NaT,Las Vegas Aces,Phoenix Mercury,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Seattle Storm,Minnesota Lynx,0,home,0.5357487404714036,NaT,Seattle Storm,Minnesota Lynx,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Washington Mystics,New York Liberty,0,home,0.5357487404714036,NaT,Washington Mystics,New York Liberty,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Dallas Wings,Chicago Sky,1,home,0.5357487404714036,NaT,Dallas Wings,Chicago Sky,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Los Angeles Sparks,Atlanta Dream,0,home,0.5357487404714036,NaT,Los Angeles Sparks,Atlanta Dream,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Indiana Fever,New York Liberty,0,home,0.5357487404714036,NaT,Indiana Fever,New York Liberty,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Connecticut Sun,Washington Mystics,1,home,0.5357487404714036,NaT,Connecticut Sun,Washington Mystics,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Minnesota Lynx,Seattle Storm,1,home,0.5357487404714036,NaT,Minnesota Lynx,Seattle Storm,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Dallas Wings,Chicago Sky,0,home,0.5357487404714036,NaT,Dallas Wings,Chicago Sky,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Las Vegas Aces,Los Angeles Sparks,1,home,0.5357487404714036,NaT,Las Vegas Aces,Los Angeles Sparks,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,New York Liberty,Indiana Fever,1,home,0.5357487404714036,NaT,New York Liberty,Indiana Fever,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Phoenix Mercury,Atlanta Dream,1,home,0.5357487404714036,NaT,Phoenix Mercury,Atlanta Dream,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Washington Mystics,Seattle Storm,0,home,0.5357487404714036,NaT,Washington Mystics,Seattle Storm,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Indiana Fever,Connecticut Sun,0,home,0.5357487404714036,NaT,Indiana Fever,Connecticut Sun,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,New York Liberty,Seattle Storm,1,home,0.5357487404714036,NaT,New York Liberty,Seattle Storm,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Atlanta Dream,Dallas Wings,1,home,0.5357487404714036,NaT,Atlanta Dream,Dallas Wings,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Los Angeles Sparks,Washington Mystics,1,home,0.5357487404714036,NaT,Los Angeles Sparks,Washington Mystics,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Las Vegas Aces,Phoenix Mercury,0,home,0.5357487404714036,NaT,Las Vegas Aces,Phoenix Mercury,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Seattle Storm,Indiana Fever,1,home,0.5357487404714036,NaT,Seattle Storm,Indiana Fever,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Connecticut Sun,Minnesota Lynx,1,home,0.5357487404714036,NaT,Connecticut Sun,Minnesota Lynx,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,New York Liberty,Chicago Sky,0,home,0.5357487404714036,NaT,New York Liberty,Chicago Sky,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Phoenix Mercury,Washington Mystics,1,home,0.5357487404714036,NaT,Phoenix Mercury,Washington Mystics,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Los Angeles Sparks,Indiana Fever,0,home,0.5357487404714036,NaT,Los Angeles Sparks,Indiana Fever,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Chicago Sky,Connecticut Sun,0,home,0.5357487404714036,NaT,Chicago Sky,Connecticut Sun,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Las Vegas Aces,Indiana Fever,1,home,0.5357487404714036,NaT,Las Vegas Aces,Indiana Fever,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Minnesota Lynx,New York Liberty,1,home,0.5357487404714036,NaT,Minnesota Lynx,New York Liberty,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Phoenix Mercury,Dallas Wings,0,home,0.5357487404714036,NaT,Phoenix Mercury,Dallas Wings,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Seattle Storm,Washington Mystics,1,home,0.5357487404714036,NaT,Seattle Storm,Washington Mystics,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Atlanta Dream,Minnesota Lynx,0,home,0.5357487404714036,NaT,Atlanta Dream,Minnesota Lynx,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Los Angeles Sparks,Dallas Wings,0,home,0.5357487404714036,NaT,Los Angeles Sparks,Dallas Wings,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Chicago Sky,Seattle Storm,0,home,0.5357487404714036,NaT,Chicago Sky,Seattle Storm,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Connecticut Sun,Phoenix Mercury,1,home,0.5357487404714036,NaT,Connecticut Sun,Phoenix Mercury,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Indiana Fever,Los Angeles Sparks,0,home,0.5357487404714036,NaT,Indiana Fever,Los Angeles Sparks,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Minnesota Lynx,Las Vegas Aces,0,home,0.5357487404714036,NaT,Minnesota Lynx,Las Vegas Aces,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,New York Liberty,Phoenix Mercury,1,home,0.5357487404714036,NaT,New York Liberty,Phoenix Mercury,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Washington Mystics,Atlanta Dream,0,home,0.5357487404714036,NaT,Washington Mystics,Atlanta Dream,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Chicago Sky,Los Angeles Sparks,1,home,0.5357487404714036,NaT,Chicago Sky,Los Angeles Sparks,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Indiana Fever,Seattle Storm,0,home,0.5357487404714036,NaT,Indiana Fever,Seattle Storm,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Atlanta Dream,Las Vegas Aces,1,home,0.5357487404714036,NaT,Atlanta Dream,Las Vegas Aces,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Connecticut Sun,Dallas Wings,1,home,0.5357487404714036,NaT,Connecticut Sun,Dallas Wings,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,Minnesota Lynx,Phoenix Mercury,1,home,0.5357487404714036,NaT,Minnesota Lynx,Phoenix Mercury,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2024,0.5357487404714036,NaT,New York Liberty,Washington Mystics,1,home,0.5357487404714036,NaT,New York Liberty,Washington Mystics,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Dallas Wings,Minnesota Lynx,0,home,0.5560366374586445,NaT,Dallas Wings,Minnesota Lynx,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Golden State Valkyries,Los Angeles Sparks,0,home,0.5560366374586445,NaT,Golden State Valkyries,Los Angeles Sparks,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Washington Mystics,Atlanta Dream,1,home,0.5560366374586445,NaT,Washington Mystics,Atlanta Dream,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Indiana Fever,Chicago Sky,1,home,0.5560366374586445,NaT,Indiana Fever,Chicago Sky,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,New York Liberty,Las Vegas Aces,1,home,0.5560366374586445,NaT,New York Liberty,Las Vegas Aces,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Phoenix Mercury,Seattle Storm,1,home,0.5560366374586445,NaT,Phoenix Mercury,Seattle Storm,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Connecticut Sun,Washington Mystics,0,home,0.5560366374586445,NaT,Connecticut Sun,Washington Mystics,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Los Angeles Sparks,Minnesota Lynx,0,home,0.5560366374586445,NaT,Los Angeles Sparks,Minnesota Lynx,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Dallas Wings,Seattle Storm,0,home,0.5560366374586445,NaT,Dallas Wings,Seattle Storm,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Connecticut Sun,Las Vegas Aces,0,home,0.5560366374586445,NaT,Connecticut Sun,Las Vegas Aces,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Indiana Fever,Atlanta Dream,0,home,0.5560366374586445,NaT,Indiana Fever,Atlanta Dream,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Golden State Valkyries,Washington Mystics,1,home,0.5560366374586445,NaT,Golden State Valkyries,Washington Mystics,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Minnesota Lynx,Dallas Wings,1,home,0.5560366374586445,NaT,Minnesota Lynx,Dallas Wings,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Phoenix Mercury,Los Angeles Sparks,1,home,0.5560366374586445,NaT,Phoenix Mercury,Los Angeles Sparks,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Atlanta Dream,Indiana Fever,0,home,0.5560366374586445,NaT,Atlanta Dream,Indiana Fever,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Chicago Sky,New York Liberty,0,home,0.5560366374586445,NaT,Chicago Sky,New York Liberty,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Los Angeles Sparks,Golden State Valkyries,0,home,0.5560366374586445,NaT,Los Angeles Sparks,Golden State Valkyries,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Las Vegas Aces,Washington Mystics,1,home,0.5560366374586445,NaT,Las Vegas Aces,Washington Mystics,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Minnesota Lynx,Connecticut Sun,1,home,0.5560366374586445,NaT,Minnesota Lynx,Connecticut Sun,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Seattle Storm,Phoenix Mercury,1,home,0.5560366374586445,NaT,Seattle Storm,Phoenix Mercury,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Atlanta Dream,Dallas Wings,1,home,0.5560366374586445,NaT,Atlanta Dream,Dallas Wings,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Indiana Fever,New York Liberty,0,home,0.5560366374586445,NaT,Indiana Fever,New York Liberty,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Atlanta Dream,Connecticut Sun,1,home,0.5560366374586445,NaT,Atlanta Dream,Connecticut Sun,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Los Angeles Sparks,Chicago Sky,1,home,0.5560366374586445,NaT,Los Angeles Sparks,Chicago Sky,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Phoenix Mercury,Washington Mystics,1,home,0.5560366374586445,NaT,Phoenix Mercury,Washington Mystics,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Seattle Storm,Las Vegas Aces,1,home,0.5560366374586445,NaT,Seattle Storm,Las Vegas Aces,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Connecticut Sun,Dallas Wings,0,home,0.5560366374586445,NaT,Connecticut Sun,Dallas Wings,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Los Angeles Sparks,Atlanta Dream,0,home,0.5560366374586445,NaT,Los Angeles Sparks,Atlanta Dream,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Minnesota Lynx,Seattle Storm,1,home,0.5560366374586445,NaT,Minnesota Lynx,Seattle Storm,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,New York Liberty,Golden State Valkyries,1,home,0.5560366374586445,NaT,New York Liberty,Golden State Valkyries,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Phoenix Mercury,Chicago Sky,1,home,0.5560366374586445,NaT,Phoenix Mercury,Chicago Sky,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Washington Mystics,Indiana Fever,1,home,0.5560366374586445,NaT,Washington Mystics,Indiana Fever,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Chicago Sky,Dallas Wings,1,home,0.5560366374586445,NaT,Chicago Sky,Dallas Wings,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,New York Liberty,Golden State Valkyries,1,home,0.5560366374586445,NaT,New York Liberty,Golden State Valkyries,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Indiana Fever,Connecticut Sun,0,home,0.5560366374586445,NaT,Indiana Fever,Connecticut Sun,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Las Vegas Aces,Los Angeles Sparks,1,home,0.5560366374586445,NaT,Las Vegas Aces,Los Angeles Sparks,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Phoenix Mercury,Minnesota Lynx,0,home,0.5560366374586445,NaT,Phoenix Mercury,Minnesota Lynx,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Seattle Storm,Atlanta Dream,0,home,0.5560366374586445,NaT,Seattle Storm,Atlanta Dream,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Washington Mystics,New York Liberty,0,home,0.5560366374586445,NaT,Washington Mystics,New York Liberty,,,,,,0.0,0.0,0.0,1000.0,1000.0
+2025,0.5560366374586445,NaT,Dallas Wings,Chicago Sky,0,home,0.5560366374586445,NaT,Dallas Wings,Chicago Sky,,,,,,0.0,0.0,0.0,1000.0,1000.0

@@ -1,0 +1,5 @@
+game_id,season,start_timestamp,home_team_id,away_team_id,home_score,away_score,total_points,winner,game_type,arena,attendance,pts,reb,ast,stl,blk,efgp,tsp,usgp,vorp,minutes,fgp,threep,ftp,home_team,away_team
+dfb_2021_2021-07-12_LVA_CHI,2021,2021-07-12,,,90,78,168,Las Vegas Aces,Regular Season,,0,24,12,8,3,2,0.556,0.612,25.3,0.789,40.0,0.5,0.375,0.833,Las Vegas Aces,Chicago Sky
+dfb_2021_2021-07-15_CON_LVA,2021,2021-07-15,,,85,79,164,Connecticut Sun,Regular Season,,0,19,9,6,2,1,0.478,0.534,21.8,0.634,36.5,0.435,0.333,0.8,Connecticut Sun,Las Vegas Aces
+7237,2022,2022-09-18,227.0,223.0,71,78,149,223,Finals,Mohegan Sun Arena,9652,12,8,2,1,0,0.409,0.487,18.7,0.423,35.6,0.364,0.333,1.0,,
+7238,2022,2022-09-20,223.0,227.0,82,75,157,223,Finals,Michelob Ultra Arena,12300,18,6,4,2,1,0.521,0.589,22.1,0.567,38.2,0.478,0.4,0.857,,

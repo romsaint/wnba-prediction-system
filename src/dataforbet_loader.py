@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple, Any
 import logging
 from datetime import datetime
 import re
@@ -44,7 +44,24 @@ class DataForBetLoader:
             data['advanced_stats'] = self._load_advanced_stats()
             
             # Load match results
-            data['matches'] = self._load_matches()
+            matches_df = self._load_matches()
+            # Optionally augment with ESPN JSON archive
+            try:
+                import os
+                espn_dir = os.getenv('ESPN_JSON_DIR') or 'd:/acode/wnba-betting/datawnba2'
+                espn_aug = self._load_espn_json_matches(espn_dir)
+                if not espn_aug.empty:
+                    # Normalize column names to match existing
+                    espn_aug = espn_aug[[
+                        'year','date','away_team','home_team','away_score','home_score','total_points','winner','away_win'
+                    ]]
+                    combined = pd.concat([matches_df, espn_aug], ignore_index=True)
+                    # Dedupe by (date, home, away)
+                    combined = combined.drop_duplicates(subset=['date','home_team','away_team'], keep='first')
+                    matches_df = combined
+            except Exception as e:
+                logger.warning(f"ESPN JSON augmentation skipped: {e}")
+            data['matches'] = matches_df
             
             logger.info(f"Loaded dataforbet data: {len(data['standings'])} standings records, "
                        f"{len(data['player_stats'])} player stats, "
@@ -189,59 +206,145 @@ class DataForBetLoader:
     
     def _load_matches(self) -> pd.DataFrame:
         """Load and parse match result files (auto-discovery)"""
-        matches_data = []
+        matches_data: List[Dict[str, Any]] = []
         
         for file_path in sorted(self.data_dir.glob("*.txt")):
             name_lower = file_path.name.lower()
             # Skip non-match files clearly identified
             if any(tag in name_lower for tag in ["standings", "player", "advanced", "adnvanced"]):
                 continue
-            # Prefer files that include a year token
-            if not re.search(r"(19|20)\d{2}", file_path.name):
-                continue
+            total_lines = parsed = skipped = 0
             try:
                 with open(file_path, 'r', encoding='utf-8') as f:
                     content = f.read()
                 
                 lines = content.strip().split('\n')
-                for line in lines:
-                    if line.strip() and not line.startswith('Поле') and not line.startswith('Date,Visitor'):
-                        parts = line.split(',')
-                        if len(parts) >= 5:
+                for raw_line in lines:
+                    line = raw_line.strip()
+                    if not line or line.startswith('Поле') or line.startswith('Date,Visitor'):
+                        continue
+                    total_lines += 1
+                    # Try comma, then semicolon, then tab
+                    parts = line.split(',')
+                    if len(parts) < 5:
+                        parts = line.split(';')
+                    if len(parts) < 5:
+                        parts = line.split('\t')
+                    if len(parts) < 5:
+                        skipped += 1
+                        continue
+                    try:
+                        date_str = parts[0].strip()
+                        visitor = parts[1].strip()
+                        home = parts[3].strip()
+                        v_pts_str = parts[2].strip()
+                        h_pts_str = parts[4].strip()
+                        if not v_pts_str or not h_pts_str:
+                            skipped += 1
+                            continue
+                        visitor_pts = int(v_pts_str)
+                        home_pts = int(h_pts_str)
+                        # Normalize date, attempt to extract year from date string if present
+                        date_match = re.search(r'(\w+ \w+ \d+ \d+)', date_str)
+                        if date_match:
+                            date_str = date_match.group(1)
+                        year_from_name = self._extract_year_from_name(file_path)
+                        year_from_date = None
+                        y = re.search(r'(19|20)\d{2}', date_str)
+                        if y:
                             try:
-                                date_str = parts[0]
-                                visitor = parts[1]
-                                home = parts[3]
-                                
-                                if parts[2].strip() and parts[4].strip():
-                                    visitor_pts = int(parts[2])
-                                    home_pts = int(parts[4])
-                                    
-                                    date_match = re.search(r'(\w+ \w+ \d+ \d+)', date_str)
-                                    if date_match:
-                                        date_str = date_match.group(1)
-                                    
-                                    year = self._extract_year_from_name(file_path) or 0
-                                    matches_data.append({
-                                        'year': year,
-                                        'date': date_str,
-                                        'away_team': visitor,
-                                        'home_team': home,
-                                        'away_score': visitor_pts,
-                                        'home_score': home_pts,
-                                        'total_points': visitor_pts + home_pts,
-                                        'winner': visitor if visitor_pts > home_pts else home,
-                                        'away_win': visitor_pts > home_pts
-                                    })
-                                else:
-                                    continue
-                            except (ValueError, IndexError) as e:
-                                logger.warning(f"Error parsing match line '{line}' in {file_path.name}: {e}")
-                                continue
+                                year_from_date = int(y.group(0))
+                            except Exception:
+                                year_from_date = None
+                        year = year_from_name or year_from_date or 0
+                        matches_data.append({
+                            'year': year,
+                            'date': date_str,
+                            'away_team': visitor,
+                            'home_team': home,
+                            'away_score': visitor_pts,
+                            'home_score': home_pts,
+                            'total_points': visitor_pts + home_pts,
+                            'winner': visitor if visitor_pts > home_pts else home,
+                            'away_win': visitor_pts > home_pts
+                        })
+                        parsed += 1
+                    except (ValueError, IndexError) as e:
+                        skipped += 1
+                        logger.warning(f"Error parsing match line in {file_path.name}: {e} | line='{line}'")
+                        continue
+                logger.info(f"Parsed matches from {file_path.name}: parsed={parsed}, skipped={skipped}, total_lines={total_lines}")
             except Exception as e:
                 logger.error(f"Error parsing {file_path}: {e}")
         
         return pd.DataFrame(matches_data)
+
+    def _load_espn_json_matches(self, input_dir: str) -> pd.DataFrame:
+        """Parse ESPN JSON play-by-play files into a matches table."""
+        src = Path(input_dir)
+        if not src.exists() or not src.is_dir():
+            return pd.DataFrame()
+        rows: List[Dict[str, Any]] = []
+        for fp in sorted(src.glob("*.json")):
+            try:
+                import json as _json
+                with fp.open('r', encoding='utf-8') as f:
+                    data = _json.load(f)
+            except Exception:
+                continue
+            try:
+                season = data.get('season')
+                header = data.get('header') or {}
+                competitions = (header.get('competitions') or [None])[0] or {}
+                competitors = competitions.get('competitors') or []
+                home = None
+                away = None
+                for comp in competitors:
+                    team = (comp or {}).get('team') or {}
+                    name = team.get('displayName') or team.get('name') or team.get('abbreviation')
+                    if (comp or {}).get('homeAway') == 'home':
+                        home = name
+                    elif (comp or {}).get('homeAway') == 'away':
+                        away = name
+                date = header.get('competitions', [{}])[0].get('date') or header.get('date')
+                plays = data.get('plays') or []
+                home_score = None
+                away_score = None
+                for p in reversed(plays):
+                    hs = p.get('homeScore')
+                    as_ = p.get('awayScore')
+                    if hs is not None and as_ is not None:
+                        home_score = int(hs)
+                        away_score = int(as_)
+                        break
+                if home is None or away is None or home_score is None or away_score is None:
+                    continue
+                # year inference
+                year = None
+                if isinstance(season, int):
+                    year = season
+                else:
+                    import re as _re
+                    m = _re.search(r'(19|20)\d{2}', fp.name)
+                    if m:
+                        year = int(m.group(0))
+                rows.append({
+                    'year': year or 0,
+                    'date': str(date) if date else str(year or ''),
+                    'away_team': away,
+                    'home_team': home,
+                    'away_score': away_score,
+                    'home_score': home_score,
+                    'total_points': away_score + home_score,
+                    'winner': home if home_score > away_score else away,
+                    'away_win': away_score > home_score,
+                })
+            except Exception:
+                continue
+        df = pd.DataFrame(rows)
+        if not df.empty:
+            logger.info(f"Augmented ESPN JSON matches: {len(df)} rows from {input_dir}")
+        return df
     
     
     def _normalize_team_name(self, team_name: str) -> Optional[str]:

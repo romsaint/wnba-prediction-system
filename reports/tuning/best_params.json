@@ -1,0 +1,139 @@
+{
+  "lightgbm_0": {
+    "params": {
+      "n_estimators": 400,
+      "learning_rate": 0.05,
+      "max_depth": -1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.9,
+      "reg_alpha": 0.1,
+      "reg_lambda": 0.3,
+      "random_state": 42
+    },
+    "metrics": [
+      {
+        "auc": 0.5,
+        "log_loss": 0.6908716080761877,
+        "brier": 0.24886260424658127
+      },
+      {
+        "auc": 0.5,
+        "log_loss": 0.6873612210709442,
+        "brier": 0.2471109005077447
+      },
+      {
+        "auc": 0.5,
+        "log_loss": 0.6882166295999144,
+        "brier": 0.2475384515186243
+      }
+    ],
+    "mean_log_loss": 0.6888164862490154
+  },
+  "lightgbm_1": {
+    "params": {
+      "n_estimators": 800,
+      "learning_rate": 0.03,
+      "max_depth": -1,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "reg_alpha": 0.0,
+      "reg_lambda": 0.5,
+      "random_state": 42
+    },
+    "metrics": [
+      {
+        "auc": 0.5,
+        "log_loss": 0.6915603558691311,
+        "brier": 0.24920670515050966
+      },
+      {
+        "auc": 0.5,
+        "log_loss": 0.686958693285289,
+        "brier": 0.24691082664924402
+      },
+      {
+        "auc": 0.5,
+        "log_loss": 0.6882782221035267,
+        "brier": 0.2475688432771861
+      }
+    ],
+    "mean_log_loss": 0.688932423752649
+  },
+  "lightgbm_best": {
+    "n_estimators": 400,
+    "learning_rate": 0.05,
+    "max_depth": -1,
+    "subsample": 0.9,
+    "colsample_bytree": 0.9,
+    "reg_alpha": 0.1,
+    "reg_lambda": 0.3,
+    "random_state": 42
+  },
+  "catboost_3": {
+    "params": {
+      "iterations": 600,
+      "learning_rate": 0.03,
+      "depth": 6,
+      "l2_leaf_reg": 3.0,
+      "random_seed": 42,
+      "loss_function": "Logloss",
+      "eval_metric": "Logloss"
+    },
+    "metrics": [
+      {
+        "auc": 0.5,
+        "log_loss": 0.693330479985458,
+        "brier": 0.2500916495678009
+      },
+      {
+        "auc": 0.5,
+        "log_loss": 0.6874437827423839,
+        "brier": 0.24715197298255367
+      },
+      {
+        "auc": 0.5,
+        "log_loss": 0.6881546826110126,
+        "brier": 0.24750784905126402
+      }
+    ],
+    "mean_log_loss": 0.6896429817796181
+  },
+  "catboost_4": {
+    "params": {
+      "iterations": 800,
+      "learning_rate": 0.02,
+      "depth": 8,
+      "l2_leaf_reg": 5.0,
+      "random_seed": 42,
+      "loss_function": "Logloss",
+      "eval_metric": "Logloss"
+    },
+    "metrics": [
+      {
+        "auc": 0.5,
+        "log_loss": 0.6929744989301998,
+        "brier": 0.2499136593110712
+      },
+      {
+        "auc": 0.5,
+        "log_loss": 0.6875405357487914,
+        "brier": 0.24720011839446632
+      },
+      {
+        "auc": 0.5,
+        "log_loss": 0.6881404308736141,
+        "brier": 0.24750080030001875
+      }
+    ],
+    "mean_log_loss": 0.6895518218508684
+  },
+  "catboost_best": {
+    "iterations": 800,
+    "learning_rate": 0.02,
+    "depth": 8,
+    "l2_leaf_reg": 5.0,
+    "random_seed": 42,
+    "loss_function": "Logloss",
+    "eval_metric": "Logloss"
+  }
+}

@@ -29,6 +29,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import TimeSeriesSplit, cross_val_score
 from sklearn.metrics import accuracy_score, roc_auc_score, precision_score, recall_score
 from sklearn.preprocessing import StandardScaler
+from sklearn.isotonic import IsotonicRegression
 import optuna
 from src.external_apis import ExternalAPIs
 
@@ -588,6 +589,7 @@ class WNBAEnsembleModelV3:
         self.scaler = StandardScaler()
         self.feature_names = []
         self.is_trained = False
+        self.iso_calibrator: Optional[IsotonicRegression] = None
         
     def train_models(self, X: pd.DataFrame, y_winner: pd.Series):
         """Обучение ensemble моделей - только победители"""
@@ -642,8 +644,41 @@ class WNBAEnsembleModelV3:
         
 
         
+        #
+        # Калибровка вероятностей (Isotonic) с out-of-fold предсказаниями
+        #
+        try:
+            tscv = TimeSeriesSplit(n_splits=5)
+            oof_preds: List[float] = []
+            oof_true: List[int] = []
+            for train_idx, val_idx in tscv.split(X_scaled):
+                X_tr, X_val = X_scaled.iloc[train_idx], X_scaled.iloc[val_idx]
+                y_tr, y_val = y_winner.iloc[train_idx], y_winner.iloc[val_idx]
+
+                # Инициализируем новые модели на каждом фолде
+                xgb_m = xgb.XGBClassifier(n_estimators=200, max_depth=6, learning_rate=0.1, random_state=42, eval_metric='logloss')
+                lgb_m = lgb.LGBMClassifier(n_estimators=200, max_depth=6, learning_rate=0.1, random_state=42, verbose=-1)
+                rf_m = RandomForestClassifier(n_estimators=200, max_depth=10, random_state=42)
+                xgb_m.fit(X_tr, y_tr)
+                lgb_m.fit(X_tr, y_tr)
+                rf_m.fit(X_tr, y_tr)
+
+                p1 = xgb_m.predict_proba(X_val)[:, 1]
+                p2 = lgb_m.predict_proba(X_val)[:, 1]
+                p3 = rf_m.predict_proba(X_val)[:, 1]
+                ens = np.mean([p1, p2, p3], axis=0)
+                oof_preds.extend(ens.tolist())
+                oof_true.extend(y_val.tolist())
+
+            self.iso_calibrator = IsotonicRegression(out_of_bounds='clip')
+            self.iso_calibrator.fit(np.array(oof_preds), np.array(oof_true))
+            logger.info("✅ Isotonic calibration fitted on OOF predictions")
+        except Exception as _e:
+            self.iso_calibrator = None
+            logger.warning(f"Isotonic calibration failed: {_e}")
+
         self.is_trained = True
-        
+
         # Оценка моделей
         self._evaluate_models(X_scaled, y_winner)
     
@@ -660,7 +695,7 @@ class WNBAEnsembleModelV3:
             scores = cross_val_score(model, X, y_winner, cv=tscv, scoring='accuracy')
             logger.info(f"🏆 {name.upper()} Winner Model - CV Accuracy: {scores.mean():.3f} (+/- {scores.std() * 2:.3f})")
     
-    def predict_winner(self, features: Dict) -> Tuple[str, float, float]:
+    def predict_winner(self, features: Dict) -> Tuple[str, float, float, Dict[str, float]]:
         """Прогноз победителя с ensemble"""
         
         if not self.is_trained:
@@ -678,19 +713,29 @@ class WNBAEnsembleModelV3:
         
         # Прогнозы всех моделей
         predictions = []
+        per_model: Dict[str, float] = {}
         for name, model in self.winner_models.items():
             pred = model.predict_proba(X_scaled)[0]
-            predictions.append(pred[1])  # Вероятность победы home team
+            per_model[name] = float(pred[1])  # Вероятность победы home team
+            predictions.append(per_model[name])
         
         # Ensemble прогноз (взвешенное среднее)
-        ensemble_prob = np.mean(predictions)
+        ensemble_prob = float(np.mean(predictions))
+
+        # Калиброванная вероятность
+        if self.iso_calibrator is not None:
+            try:
+                ensemble_prob = float(self.iso_calibrator.predict([ensemble_prob])[0])
+                ensemble_prob = max(0.0, min(1.0, ensemble_prob))
+            except Exception:
+                pass
         
         # Определение победителя
         winner = 'home' if ensemble_prob > 0.5 else 'away'
         home_prob = ensemble_prob
         away_prob = 1 - ensemble_prob
         
-        return winner, home_prob, away_prob
+        return winner, home_prob, away_prob, per_model
     
 
     
@@ -763,7 +808,11 @@ class WNBAValidatorV3:
             )
             
             # Прогноз победителя
-            winner_pred, home_prob, away_prob = model.predict_winner(features)
+            try:
+                winner_pred, home_prob, away_prob = model.predict_winner(features)
+            except ValueError:
+                # Совместимость: если модель возвращает также per_model_probs
+                winner_pred, home_prob, away_prob, _ = model.predict_winner(features)
             
             # Фактические результаты
             actual_winner = 'home' if match['home_score'] > match['away_score'] else 'away'
@@ -913,7 +962,13 @@ class WNBABettingV3:
             logger.info(f"🔎 DIAG {away_team} @ {home_team}: {diag}")
             
             # Получаем прогноз победителя
-            winner_pred, home_prob, away_prob = self.model.predict_winner(features)
+            winner_pred, home_prob, away_prob, per_model_probs = self.model.predict_winner(features)
+            # Debug: log raw features and probabilities
+            try:
+                logger.debug(f"features_keys={list(features.keys())}")
+                logger.debug(f"probs_raw home={home_prob:.6f} away={away_prob:.6f}")
+            except Exception:
+                pass
             
             # Получаем факторы силы команд
             team_strength_factors = self._get_team_strength_factors(home_team, away_team)
@@ -932,60 +987,129 @@ class WNBABettingV3:
                 underdog = home_team
                 underdog_prob = home_prob
             
-            # Получаем реальные коэффициенты, если доступны
-            real_odds = self.external.find_match_odds(home_team=favorite if favorite==home_team else home_team,
-                                                     away_team=away_team if favorite==home_team else favorite)
-            if real_odds is not None:
-                odds = round(float(real_odds), 2)
-                # Имплайд-вероятность по коэффициентам (без учета маржи)
-                implied = max(0.01, min(0.99, 1.0 / max(1e-6, odds)))
-                # Калибруем уверенность: смешиваем ML вероятность и имплайд-вероятность
-                calibrated_prob = 0.6 * max(0.01, min(0.99, favorite_prob)) + 0.4 * implied
-                # Защита от переуверенности: если odds ~1.05-1.2, ограничиваем сверху
-                cap = 0.90 if odds <= 1.2 else 0.85 if odds <= 1.5 else 0.80
-                confidence_pct = round(min(calibrated_prob, cap) * 100, 1)
-                adjusted_prob = min(calibrated_prob, cap)
-            else:
-                # Без реальных коэффициентов ограничиваем уверенность (sanity check)
-                adjusted_prob = min(0.70, max(0.30, float(favorite_prob)))
-                confidence_pct = round(adjusted_prob * 100, 1)
-                # Фоллбэк коэффициента из вероятности (консервативно)
-                odds = round(max(1.05, min(6.0, 1.0 / max(0.05, adjusted_prob))), 2)
+            # Получаем реальные коэффициенты, если доступны (detailed)
+            odds_detail = self.external.get_match_odds_detail(
+                home_team=home_team,
+                away_team=away_team
+            )
+            odds = None
+            implied = None
+            adjusted_prob = None
+            implied_home = None
+            implied_away = None
+            final_confidence_prob = None
+            model_favorite_prob = float(favorite_prob)
+            if odds_detail is not None:
+                try:
+                    home_odds = float(odds_detail['home_odds'])
+                    away_odds = float(odds_detail['away_odds'])
+                    implied_home = max(0.01, min(0.99, 1.0 / max(1e-6, home_odds)))
+                    implied_away = max(0.01, min(0.99, 1.0 / max(1e-6, away_odds)))
+                    implied_favorite_prob = implied_home if implied_home >= implied_away else implied_away
+                    # choose odds and implied aligned to model favorite for ER/Kelly
+                    odds = home_odds if favorite == home_team else away_odds
+                    implied = implied_home if favorite == home_team else implied_away
+                    # v4 blend
+                    adjusted_prob = max(0.01, min(0.99, 0.6 * model_favorite_prob + 0.4 * implied_favorite_prob))
+                    final_confidence_prob = adjusted_prob
+                    # sanity divergence
+                    if abs(model_favorite_prob - implied_favorite_prob) > 0.15:
+                        final_confidence_prob = max(0.01, min(0.99, final_confidence_prob * 0.8))
+                    confidence_pct = round(final_confidence_prob * 100, 1)
+                except Exception:
+                    odds = None
+            if odds is None:
+                # No real odds -> keep pure model probability (no hard cap)
+                adjusted_prob = float(favorite_prob)
+                final_confidence_prob = max(0.0, min(1.0, adjusted_prob))
+                confidence_pct = round(final_confidence_prob * 100, 1)
             
             # Рассчитываем ожидаемую доходность по скорректированной вероятности
-            expected_return = round((adjusted_prob * (odds - 1)) * 100, 2)
+            expected_return = round((final_confidence_prob * (odds - 1)) * 100, 2) if isinstance(odds, (int, float)) and odds>1 else None
             
             # Kelly Criterion
-            kelly_pct = round(self._calculate_kelly_stake(adjusted_prob, odds) / 10, 1)
+            kelly_pct = round(self._calculate_kelly_stake(final_confidence_prob, odds) / 10, 1) if isinstance(odds, (int, float)) and odds>1 else None
+
+            # Edge filter: если есть котировки и edge <= 0 — избегаем ставки
+            recommendation = None
+            if isinstance(odds, (int, float)) and implied is not None:
+                edge = final_confidence_prob - implied
+                if edge <= 0:
+                    recommendation = "🚫 NO BET (negative edge)"
+                    expected_return = None
+                    kelly_pct = None
+
+            # Persist per-match trace
+            try:
+                import json, os as _os
+                _os.makedirs('data/raw/traces', exist_ok=True)
+                trace = {
+                    'match': f"{away_team} @ {home_team}",
+                    'favorite': favorite,
+                    'features': {k: features.get(k) for k in sorted(features.keys())},
+                    'probs_raw': {'home': home_prob, 'away': away_prob},
+                    'per_model_probs': per_model_probs,
+                    'favorite_prob': favorite_prob,
+                    'odds_detail': odds_detail,
+                    'odds_used': odds,
+                    'implied_prob': implied,
+                    'adjusted_prob': adjusted_prob,
+                    'expected_return': expected_return,
+                    'kelly_pct': kelly_pct,
+                }
+                fname = f"data/raw/traces/trace_{(match_date or 'na').replace('-', '')}_{home_team}_{away_team}.json".replace(' ', '_')
+                with open(fname, 'w', encoding='utf-8') as _f:
+                    json.dump(trace, _f, ensure_ascii=False, indent=2)
+                logger.debug(f"Saved match trace to {fname}")
+            except Exception:
+                pass
             
-            # Определяем рекомендацию
-            if confidence_pct >= 80:
-                recommendation = "🔥 СИЛЬНАЯ СТАВКА"
-            elif confidence_pct >= 70:
-                recommendation = "⚡ ХОРОШАЯ СТАВКА"
-            elif confidence_pct >= 60:
-                recommendation = "✅ СТАВКА"
-            else:
-                recommendation = "⚠️ РИСКОВАННАЯ СТАВКА"
+            # Определяем рекомендацию, если не сработал edge filter
+            if recommendation is None:
+                if confidence_pct >= 80:
+                    recommendation = "🔥 СИЛЬНАЯ СТАВКА"
+                elif confidence_pct >= 70:
+                    recommendation = "⚡ ХОРОШАЯ СТАВКА"
+                elif confidence_pct >= 60:
+                    recommendation = "✅ СТАВКА"
+                else:
+                    recommendation = "⚠️ РИСКОВАННАЯ СТАВКА"
             
             # Создаем подробное объяснение на основе фактического фаворита
             reason = self._create_reason_aligned_with_outcome(
                 home_team, away_team, features, team_strength_factors, favorite, h2h_stats
             )
             
-            # Форматируем дату
+            # Форматируем дату/время: берем реальные из ESPN расписания, если доступны
+            day = "Unknown"
+            time = "04:00"
             if match_date:
                 from datetime import datetime
                 try:
                     dt = datetime.strptime(match_date, "%Y-%m-%d")
                     day = dt.strftime("%A")
-                    time = "04:00"  # Стандартное время WNBA
-                except:
-                    day = "Unknown"
-                    time = "04:00"
-            else:
-                day = "Unknown"
-                time = "04:00"
+                except Exception:
+                    pass
+                # попытаться подтянуть точное время из расписания ESPN
+                try:
+                    from src.espn_manager import ESPNManager  # lazy import
+                    espn = ESPNManager()
+                    df_sched = espn.get_7_day_schedule()
+                    if df_sched is not None and not df_sched.empty:
+                        row = df_sched[(df_sched['date'] == match_date) &
+                                       (df_sched['home_team'] == home_team) &
+                                       (df_sched['away_team'] == away_team)]
+                        if not row.empty:
+                            time = str(row.iloc[0].get('time') or time)
+                            # use weekday from schedule when possible
+                            try:
+                                dt2 = row.iloc[0].get('datetime')
+                                if hasattr(dt2, 'strftime'):
+                                    day = dt2.strftime('%A')
+                            except Exception:
+                                pass
+                except Exception:
+                    pass
             
             return {
                 "date": match_date or "2025-08-29",
@@ -994,10 +1118,14 @@ class WNBABettingV3:
                 "match": f"{away_team} @ {home_team}",
                 "favorite": favorite,
                 "confidence": f"{confidence_pct}%",
-                "odds": str(odds),
-                "expected_return": f"{expected_return}%",
-                "kelly": f"{kelly_pct}%",
+                "model_confidence": f"{round(model_favorite_prob*100,1)}%",
+                "implied_probability": (f"{round(((implied_home if favorite==home_team else implied_away) or 0)*100,1)}%" if implied is not None else None),
+                "final_confidence": f"{confidence_pct}%",
+                "odds": (str(round(odds,2)) if isinstance(odds,(int,float)) else None),
+                "expected_return": (f"{expected_return}%" if expected_return is not None else None),
+                "kelly": (f"{kelly_pct}%" if kelly_pct is not None else None),
                 "recommendation": recommendation,
+                "sanity_flag": ("MARKET_DIVERGENCE" if (implied_home is not None and implied_away is not None and abs(model_favorite_prob - max(implied_home, implied_away)) > 0.15) else None),
                 "reason": reason
             }
             

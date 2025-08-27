@@ -2,7 +2,7 @@
   "system_info": {
     "name": "WNBA Betting v3",
     "version": "3.0.0",
-    "created_at": "2025-08-26T16:17:37.395945",
+    "created_at": "2025-08-26T17:18:52.346550",
     "validation_results": {
       "winner_accuracy": 0.71,
       "total_predictions": 100,
@@ -1018,9 +1018,9 @@
       "match": "Aces @ Dream",
       "favorite": "Aces",
       "confidence": "70.0%",
-      "odds": "1.43",
-      "expected_return": "30.1%",
-      "kelly": "0.2%",
+      "odds": null,
+      "expected_return": null,
+      "kelly": null,
       "recommendation": "⚡ ХОРОШАЯ СТАВКА",
       "reason": "Aces значительно сильнее Dream. Aces доминирует в личных встречах (80% побед). Dream ухудшает результаты в сезоне."
     },
@@ -1031,9 +1031,9 @@
       "match": "Sun @ Wings",
       "favorite": "Sun",
       "confidence": "70.0%",
-      "odds": "1.43",
-      "expected_return": "30.1%",
-      "kelly": "0.2%",
+      "odds": null,
+      "expected_return": null,
+      "kelly": null,
       "recommendation": "⚡ ХОРОШАЯ СТАВКА",
       "reason": "Sun сильнее Wings. Sun улучшает результаты в сезоне."
     },
@@ -1044,9 +1044,9 @@
       "match": "Mystics @ Liberty",
       "favorite": "Liberty",
       "confidence": "70.0%",
-      "odds": "1.43",
-      "expected_return": "30.1%",
-      "kelly": "0.2%",
+      "odds": null,
+      "expected_return": null,
+      "kelly": null,
       "recommendation": "⚡ ХОРОШАЯ СТАВКА",
       "reason": "Liberty значительно сильнее Mystics. Liberty имеет домашнее преимущество. Liberty доминирует в личных встречах (100% побед). Liberty ухудшает результаты в сезоне."
     },
@@ -1057,11 +1057,11 @@
       "match": "Storm @ Lynx",
       "favorite": "Lynx",
       "confidence": "70.0%",
-      "odds": "1.43",
-      "expected_return": "30.1%",
-      "kelly": "0.2%",
+      "odds": null,
+      "expected_return": null,
+      "kelly": null,
       "recommendation": "⚡ ХОРОШАЯ СТАВКА",
-      "reason": "Lynx немного сильнее Storm. Storm улучшает результаты в сезоне."
+      "reason": "Lynx чуть сильнее Storm. Storm улучшает результаты в сезоне."
     },
     {
       "date": "2025-08-29",
@@ -1070,9 +1070,9 @@
       "match": "Sky @ Mercury",
       "favorite": "Mercury",
       "confidence": "70.0%",
-      "odds": "1.43",
-      "expected_return": "30.1%",
-      "kelly": "0.2%",
+      "odds": null,
+      "expected_return": null,
+      "kelly": null,
       "recommendation": "⚡ ХОРОШАЯ СТАВКА",
       "reason": "Mercury немного сильнее Sky. Mercury доминирует в личных встречах (100% побед)."
     },
@@ -1083,9 +1083,9 @@
       "match": "Wings @ Dream",
       "favorite": "Dream",
       "confidence": "70.0%",
-      "odds": "1.43",
-      "expected_return": "30.1%",
-      "kelly": "0.2%",
+      "odds": null,
+      "expected_return": null,
+      "kelly": null,
       "recommendation": "⚡ ХОРОШАЯ СТАВКА",
       "reason": "Dream немного сильнее Wings. Dream ухудшает результаты в сезоне."
     },
@@ -1096,11 +1096,11 @@
       "match": "Fever @ Sparks",
       "favorite": "Sparks",
       "confidence": "70.0%",
-      "odds": "1.43",
-      "expected_return": "30.1%",
-      "kelly": "0.2%",
+      "odds": null,
+      "expected_return": null,
+      "kelly": null,
       "recommendation": "⚡ ХОРОШАЯ СТАВКА",
-      "reason": "Sparks чуть сильнее Fever. Sparks доминирует в личных встречах (80% побед)."
+      "reason": "Sparks имеет преимущество над Fever. Sparks доминирует в личных встречах (80% побед)."
     },
     {
       "date": "2025-08-31",
@@ -1109,9 +1109,9 @@
       "match": "Mystics @ Valkyries",
       "favorite": "Valkyries",
       "confidence": "70.0%",
-      "odds": "1.43",
-      "expected_return": "30.1%",
-      "kelly": "0.2%",
+      "odds": null,
+      "expected_return": null,
+      "kelly": null,
       "recommendation": "⚡ ХОРОШАЯ СТАВКА",
       "reason": "Valkyries немного сильнее Mystics. Valkyries доминирует в личных встречах (100% побед)."
     },
@@ -1122,9 +1122,9 @@
       "match": "Sky @ Storm",
       "favorite": "Sky",
       "confidence": "70.0%",
-      "odds": "1.43",
-      "expected_return": "30.1%",
-      "kelly": "0.2%",
+      "odds": null,
+      "expected_return": null,
+      "kelly": null,
       "recommendation": "⚡ ХОРОШАЯ СТАВКА",
       "reason": "Sky имеет преимущество над Storm. Storm имеет домашнее преимущество. Storm доминирует в личных встречах (80% побед). Storm улучшает результаты в сезоне."
     },
@@ -1135,11 +1135,11 @@
       "match": "Mystics @ Sparks",
       "favorite": "Sparks",
       "confidence": "70.0%",
-      "odds": "1.43",
-      "expected_return": "30.1%",
-      "kelly": "0.2%",
+      "odds": null,
+      "expected_return": null,
+      "kelly": null,
       "recommendation": "⚡ ХОРОШАЯ СТАВКА",
-      "reason": "Sparks чуть сильнее Mystics."
+      "reason": "Sparks имеет преимущество над Mystics."
     },
     {
       "date": "2025-09-01",
@@ -1148,11 +1148,11 @@
       "match": "Fever @ Valkyries",
       "favorite": "Valkyries",
       "confidence": "70.0%",
-      "odds": "1.43",
-      "expected_return": "30.1%",
-      "kelly": "0.2%",
+      "odds": null,
+      "expected_return": null,
+      "kelly": null,
       "recommendation": "⚡ ХОРОШАЯ СТАВКА",
-      "reason": "Valkyries немного сильнее Fever. Valkyries доминирует в личных встречах (100% побед)."
+      "reason": "Valkyries сильнее Fever. Valkyries доминирует в личных встречах (100% побед)."
     },
     {
       "date": "2025-09-01",
@@ -1161,9 +1161,9 @@
       "match": "Dream @ Sun",
       "favorite": "Sun",
       "confidence": "60.1%",
-      "odds": "1.66",
-      "expected_return": "39.67%",
-      "kelly": "0.0%",
+      "odds": null,
+      "expected_return": null,
+      "kelly": null,
       "recommendation": "✅ СТАВКА",
       "reason": "Sun значительно сильнее Dream. Sun имеет домашнее преимущество. Sun улучшает результаты в сезоне. Dream ухудшает результаты в сезоне."
     },
@@ -1174,11 +1174,11 @@
       "match": "Wings @ Lynx",
       "favorite": "Lynx",
       "confidence": "70.0%",
-      "odds": "1.43",
-      "expected_return": "30.1%",
-      "kelly": "0.2%",
+      "odds": null,
+      "expected_return": null,
+      "kelly": null,
       "recommendation": "⚡ ХОРОШАЯ СТАВКА",
-      "reason": "Lynx значительно сильнее Wings."
+      "reason": "Lynx сильнее Wings."
     },
     {
       "date": "2025-09-02",
@@ -1187,9 +1187,9 @@
       "match": "Sparks @ Storm",
       "favorite": "Storm",
       "confidence": "60.0%",
-      "odds": "1.67",
-      "expected_return": "40.2%",
-      "kelly": "0.3%",
+      "odds": null,
+      "expected_return": null,
+      "kelly": null,
       "recommendation": "✅ СТАВКА",
       "reason": "Storm значительно сильнее Sparks. Storm имеет домашнее преимущество. Storm улучшает результаты в сезоне."
     }

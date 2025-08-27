@@ -1,0 +1,901 @@
+{
+  "folds": [
+    {
+      "train_seasons": [
+        2020
+      ],
+      "test_season": 2023,
+      "auc": 0.5,
+      "log_loss": 0.6910162520695325,
+      "brier": 0.24893484768192498,
+      "n_test": 24
+    },
+    {
+      "train_seasons": [
+        2020,
+        2023
+      ],
+      "test_season": 2024,
+      "auc": 0.5,
+      "log_loss": 0.6873818102982537,
+      "brier": 0.24712114215791917,
+      "n_test": 43
+    },
+    {
+      "train_seasons": [
+        2020,
+        2023,
+        2024
+      ],
+      "test_season": 2025,
+      "auc": 0.5,
+      "log_loss": 0.6882125572450096,
+      "brier": 0.2475364409918071,
+      "n_test": 40
+    }
+  ],
+  "overall": {
+    "mean_auc": 0.5,
+    "mean_log_loss": 0.6888702065375987,
+    "mean_brier": 0.24786414361055042,
+    "folds": 3
+  },
+  "preds": [
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "Indiana Fever",
+      "away_team": "Connecticut Sun",
+      "target": 0
+    },
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "Los Angeles Sparks",
+      "away_team": "Phoenix Mercury",
+      "target": 1
+    },
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "Minnesota Lynx",
+      "away_team": "Chicago Sky",
+      "target": 0
+    },
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "Washington Mystics",
+      "away_team": "New York Liberty",
+      "target": 1
+    },
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "Dallas Wings",
+      "away_team": "Atlanta Dream",
+      "target": 1
+    },
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "Seattle Storm",
+      "away_team": "Las Vegas Aces",
+      "target": 0
+    },
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "Connecticut Sun",
+      "away_team": "Washington Mystics",
+      "target": 1
+    },
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "New York Liberty",
+      "away_team": "Indiana Fever",
+      "target": 1
+    },
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "Phoenix Mercury",
+      "away_team": "Chicago Sky",
+      "target": 0
+    },
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "Minnesota Lynx",
+      "away_team": "Atlanta Dream",
+      "target": 0
+    },
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "Washington Mystics",
+      "away_team": "Connecticut Sun",
+      "target": 0
+    },
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "Los Angeles Sparks",
+      "away_team": "Las Vegas Aces",
+      "target": 0
+    },
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "Phoenix Mercury",
+      "away_team": "Minnesota Lynx",
+      "target": 1
+    },
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "Chicago Sky",
+      "away_team": "Washington Mystics",
+      "target": 0
+    },
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "Seattle Storm",
+      "away_team": "Dallas Wings",
+      "target": 0
+    },
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "Las Vegas Aces",
+      "away_team": "Los Angeles Sparks",
+      "target": 1
+    },
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "New York Liberty",
+      "away_team": "Connecticut Sun",
+      "target": 1
+    },
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "Atlanta Dream",
+      "away_team": "Indiana Fever",
+      "target": 0
+    },
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "Chicago Sky",
+      "away_team": "Dallas Wings",
+      "target": 1
+    },
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "Las Vegas Aces",
+      "away_team": "Minnesota Lynx",
+      "target": 1
+    },
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "Atlanta Dream",
+      "away_team": "Chicago Sky",
+      "target": 1
+    },
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "Connecticut Sun",
+      "away_team": "Indiana Fever",
+      "target": 1
+    },
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "Dallas Wings",
+      "away_team": "Minnesota Lynx",
+      "target": 1
+    },
+    {
+      "season": 2023,
+      "proba_home_win": 0.5157637943735003,
+      "date": "NaT",
+      "home_team": "Seattle Storm",
+      "away_team": "New York Liberty",
+      "target": 0
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Connecticut Sun",
+      "away_team": "Indiana Fever",
+      "target": 1
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Las Vegas Aces",
+      "away_team": "Phoenix Mercury",
+      "target": 1
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Seattle Storm",
+      "away_team": "Minnesota Lynx",
+      "target": 0
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Washington Mystics",
+      "away_team": "New York Liberty",
+      "target": 0
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Dallas Wings",
+      "away_team": "Chicago Sky",
+      "target": 1
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Los Angeles Sparks",
+      "away_team": "Atlanta Dream",
+      "target": 0
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Indiana Fever",
+      "away_team": "New York Liberty",
+      "target": 0
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Connecticut Sun",
+      "away_team": "Washington Mystics",
+      "target": 1
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Minnesota Lynx",
+      "away_team": "Seattle Storm",
+      "target": 1
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Dallas Wings",
+      "away_team": "Chicago Sky",
+      "target": 0
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Las Vegas Aces",
+      "away_team": "Los Angeles Sparks",
+      "target": 1
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "New York Liberty",
+      "away_team": "Indiana Fever",
+      "target": 1
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Phoenix Mercury",
+      "away_team": "Atlanta Dream",
+      "target": 1
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Washington Mystics",
+      "away_team": "Seattle Storm",
+      "target": 0
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Indiana Fever",
+      "away_team": "Connecticut Sun",
+      "target": 0
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "New York Liberty",
+      "away_team": "Seattle Storm",
+      "target": 1
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Atlanta Dream",
+      "away_team": "Dallas Wings",
+      "target": 1
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Los Angeles Sparks",
+      "away_team": "Washington Mystics",
+      "target": 1
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Las Vegas Aces",
+      "away_team": "Phoenix Mercury",
+      "target": 0
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Seattle Storm",
+      "away_team": "Indiana Fever",
+      "target": 1
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Connecticut Sun",
+      "away_team": "Minnesota Lynx",
+      "target": 1
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "New York Liberty",
+      "away_team": "Chicago Sky",
+      "target": 0
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Phoenix Mercury",
+      "away_team": "Washington Mystics",
+      "target": 1
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Los Angeles Sparks",
+      "away_team": "Indiana Fever",
+      "target": 0
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Chicago Sky",
+      "away_team": "Connecticut Sun",
+      "target": 0
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Las Vegas Aces",
+      "away_team": "Indiana Fever",
+      "target": 1
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Minnesota Lynx",
+      "away_team": "New York Liberty",
+      "target": 1
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Phoenix Mercury",
+      "away_team": "Dallas Wings",
+      "target": 0
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Seattle Storm",
+      "away_team": "Washington Mystics",
+      "target": 1
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Atlanta Dream",
+      "away_team": "Minnesota Lynx",
+      "target": 0
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Los Angeles Sparks",
+      "away_team": "Dallas Wings",
+      "target": 0
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Chicago Sky",
+      "away_team": "Seattle Storm",
+      "target": 0
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Connecticut Sun",
+      "away_team": "Phoenix Mercury",
+      "target": 1
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Indiana Fever",
+      "away_team": "Los Angeles Sparks",
+      "target": 0
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Minnesota Lynx",
+      "away_team": "Las Vegas Aces",
+      "target": 0
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "New York Liberty",
+      "away_team": "Phoenix Mercury",
+      "target": 1
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Washington Mystics",
+      "away_team": "Atlanta Dream",
+      "target": 0
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Chicago Sky",
+      "away_team": "Los Angeles Sparks",
+      "target": 1
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Indiana Fever",
+      "away_team": "Seattle Storm",
+      "target": 0
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Atlanta Dream",
+      "away_team": "Las Vegas Aces",
+      "target": 1
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Connecticut Sun",
+      "away_team": "Dallas Wings",
+      "target": 1
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "Minnesota Lynx",
+      "away_team": "Phoenix Mercury",
+      "target": 1
+    },
+    {
+      "season": 2024,
+      "proba_home_win": 0.5357487404714036,
+      "date": "NaT",
+      "home_team": "New York Liberty",
+      "away_team": "Washington Mystics",
+      "target": 1
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Dallas Wings",
+      "away_team": "Minnesota Lynx",
+      "target": 0
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Golden State Valkyries",
+      "away_team": "Los Angeles Sparks",
+      "target": 0
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Washington Mystics",
+      "away_team": "Atlanta Dream",
+      "target": 1
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Indiana Fever",
+      "away_team": "Chicago Sky",
+      "target": 1
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "New York Liberty",
+      "away_team": "Las Vegas Aces",
+      "target": 1
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Phoenix Mercury",
+      "away_team": "Seattle Storm",
+      "target": 1
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Connecticut Sun",
+      "away_team": "Washington Mystics",
+      "target": 0
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Los Angeles Sparks",
+      "away_team": "Minnesota Lynx",
+      "target": 0
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Dallas Wings",
+      "away_team": "Seattle Storm",
+      "target": 0
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Connecticut Sun",
+      "away_team": "Las Vegas Aces",
+      "target": 0
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Indiana Fever",
+      "away_team": "Atlanta Dream",
+      "target": 0
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Golden State Valkyries",
+      "away_team": "Washington Mystics",
+      "target": 1
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Minnesota Lynx",
+      "away_team": "Dallas Wings",
+      "target": 1
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Phoenix Mercury",
+      "away_team": "Los Angeles Sparks",
+      "target": 1
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Atlanta Dream",
+      "away_team": "Indiana Fever",
+      "target": 0
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Chicago Sky",
+      "away_team": "New York Liberty",
+      "target": 0
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Los Angeles Sparks",
+      "away_team": "Golden State Valkyries",
+      "target": 0
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Las Vegas Aces",
+      "away_team": "Washington Mystics",
+      "target": 1
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Minnesota Lynx",
+      "away_team": "Connecticut Sun",
+      "target": 1
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Seattle Storm",
+      "away_team": "Phoenix Mercury",
+      "target": 1
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Atlanta Dream",
+      "away_team": "Dallas Wings",
+      "target": 1
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Indiana Fever",
+      "away_team": "New York Liberty",
+      "target": 0
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Atlanta Dream",
+      "away_team": "Connecticut Sun",
+      "target": 1
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Los Angeles Sparks",
+      "away_team": "Chicago Sky",
+      "target": 1
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Phoenix Mercury",
+      "away_team": "Washington Mystics",
+      "target": 1
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Seattle Storm",
+      "away_team": "Las Vegas Aces",
+      "target": 1
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Connecticut Sun",
+      "away_team": "Dallas Wings",
+      "target": 0
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Los Angeles Sparks",
+      "away_team": "Atlanta Dream",
+      "target": 0
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Minnesota Lynx",
+      "away_team": "Seattle Storm",
+      "target": 1
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "New York Liberty",
+      "away_team": "Golden State Valkyries",
+      "target": 1
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Phoenix Mercury",
+      "away_team": "Chicago Sky",
+      "target": 1
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Washington Mystics",
+      "away_team": "Indiana Fever",
+      "target": 1
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Chicago Sky",
+      "away_team": "Dallas Wings",
+      "target": 1
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "New York Liberty",
+      "away_team": "Golden State Valkyries",
+      "target": 1
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Indiana Fever",
+      "away_team": "Connecticut Sun",
+      "target": 0
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Las Vegas Aces",
+      "away_team": "Los Angeles Sparks",
+      "target": 1
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Phoenix Mercury",
+      "away_team": "Minnesota Lynx",
+      "target": 0
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Seattle Storm",
+      "away_team": "Atlanta Dream",
+      "target": 0
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Washington Mystics",
+      "away_team": "New York Liberty",
+      "target": 0
+    },
+    {
+      "season": 2025,
+      "proba_home_win": 0.5560366374586445,
+      "date": "NaT",
+      "home_team": "Dallas Wings",
+      "away_team": "Chicago Sky",
+      "target": 0
+    }
+  ]
+}

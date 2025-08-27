@@ -1,0 +1,11 @@
+{
+  "input_rows": 905,
+  "clean_rows": 253,
+  "dropped_rows": 652,
+  "seasons": [
+    2020,
+    2023,
+    2024,
+    2025
+  ]
+}

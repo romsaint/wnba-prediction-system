@@ -1,7 +1,7 @@
 import os
 import time
 import logging
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Any
 import requests
 try:
     from dotenv import load_dotenv  # type: ignore
@@ -35,6 +35,41 @@ class ExternalAPIs:
                 self._odds_client = TheOddsApiClient(api_key=self.odds_key, cache_ttl_seconds=0)
             except Exception:
                 self._odds_client = None
+
+        # Team name normalization (ESPN short -> TheOddsAPI full)
+        # Load TEAM_NAME_MAP from JSON if present, else fallback defaults
+        self._team_map: Dict[str, str] = {
+            "Aces": "Las Vegas Aces",
+            "Dream": "Atlanta Dream",
+            "Sun": "Connecticut Sun",
+            "Liberty": "New York Liberty",
+            "Sky": "Chicago Sky",
+            "Fever": "Indiana Fever",
+            "Mystics": "Washington Mystics",
+            "Sparks": "Los Angeles Sparks",
+            "Storm": "Seattle Storm",
+            "Lynx": "Minnesota Lynx",
+            "Wings": "Dallas Wings",
+            "Mercury": "Phoenix Mercury",
+            "Valkyries": "Golden State Valkyries"
+        }
+        try:
+            import json as _json
+            from pathlib import Path as _Path
+            path = _Path('src/team_name_map.json')
+            if path.exists():
+                with path.open('r', encoding='utf-8') as _f:
+                    loaded = _json.load(_f)
+                    if isinstance(loaded, dict):
+                        self._team_map.update(loaded)
+                        logger.info(f"Loaded TEAM_NAME_MAP from {path}")
+        except Exception as _e:
+            logger.warning(f"Failed to load team_name_map.json: {_e}")
+
+    def _normalize_team(self, name: str) -> str:
+        if not name:
+            return name
+        return self._team_map.get(name, name)
 
     def _throttle(self, key: str, ttl_seconds: int) -> bool:
         now = time.time()
@@ -76,6 +111,17 @@ class ExternalAPIs:
                 raise RuntimeError("TheOddsApiClient unavailable")
             params = {"regions": "us", "markets": "h2h", "oddsFormat": "decimal", "dateFormat": "iso"}
             data = self._odds_client.get_odds("basketball_wnba", params=params, use_cache=False)
+            # Save raw for traceability
+            try:
+                os.makedirs('data/raw', exist_ok=True)
+                ts = int(time.time())
+                out_path = os.path.join('data/raw', f'odds_{ts}.json')
+                with open(out_path, 'w', encoding='utf-8') as f:
+                    import json
+                    json.dump(data, f, ensure_ascii=False)
+                logger.debug(f"Saved raw odds JSON to {out_path}")
+            except Exception as e:
+                logger.warning(f"Failed to save raw odds JSON: {e}")
             self._odds_cache[cache_key] = {'ts': time.time(), 'data': data}
             return data
         except Exception as e:
@@ -110,6 +156,46 @@ class ExternalAPIs:
             except Exception:
                 continue
         return None
+
+    def get_match_odds_detail(self, home_team: str, away_team: str) -> Optional[Dict[str, Any]]:
+        """Return detailed odds info for a match: bookmaker, markets, and raw file path if available."""
+        odds = self.fetch_odds()
+        if not odds:
+            return None
+        best: Optional[Dict[str, Any]] = None
+        try:
+            # Normalize incoming team names to TheOddsAPI full names
+            home_norm = self._normalize_team(home_team)
+            away_norm = self._normalize_team(away_team)
+            for ev in odds:
+                ev_home = ev.get('home_team')
+                ev_away = ev.get('away_team')
+                if not ev_home or not ev_away:
+                    continue
+                if ev_home.lower() == home_norm.lower() and ev_away.lower() == away_norm.lower():
+                    # choose first bookmaker with h2h
+                    for bm in ev.get('bookmakers') or []:
+                        h2h = next((m for m in bm.get('markets', []) if m.get('key') == 'h2h'), None)
+                        if not h2h:
+                            continue
+                        outcomes = h2h.get('outcomes', [])
+                        home_price = next((o.get('price') for o in outcomes if str(o.get('name','')).lower() == home_norm.lower()), None)
+                        away_price = next((o.get('price') for o in outcomes if str(o.get('name','')).lower() == away_norm.lower()), None)
+                        if isinstance(home_price, (int, float)) and isinstance(away_price, (int, float)):
+                            best = {
+                                'bookmaker': bm.get('title') or bm.get('key'),
+                                'home_odds': float(home_price),
+                                'away_odds': float(away_price),
+                                'event_id': ev.get('id'),
+                                'sport_key': ev.get('sport_key'),
+                                'commence_time': ev.get('commence_time'),
+                                'raw_saved': None,
+                            }
+                            break
+                    break
+        except Exception:
+            return None
+        return best
 
 
 
