@@ -1,0 +1,357 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Dict, Any, List
+
+import joblib
+import numpy as np
+import pandas as pd
+
+try:
+    from src.espn_manager import ESPNManager  # type: ignore
+except Exception:
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).parent.parent))
+    sys.path.insert(0, str(Path(__file__).parent.parent / 'src'))
+    from src.espn_manager import ESPNManager  # type: ignore
+
+# Try import feature engineer
+try:
+    from src.features import WNBAFeatureEngineer  # type: ignore
+    HAS_ENGINEER = True
+except Exception:
+    HAS_ENGINEER = False
+
+
+def _fallback_from_precomputed(upcoming: pd.DataFrame, feature_columns: List[str]) -> pd.DataFrame:
+    feats_path = Path('data') / 'features' / 'features_all.parquet'
+    try:
+        base = pd.read_parquet(feats_path)
+    except Exception:
+        base = None
+    rows: List[Dict[str, Any]] = []
+    for _, r in upcoming.iterrows():
+        row: Dict[str, Any] = {c: 0.0 for c in feature_columns}
+        game_date = pd.to_datetime(r.get('date'), errors='coerce') if 'date' in r else None
+        row['season'] = int(game_date.year) if pd.notna(game_date) else 0
+        if base is not None and pd.notna(game_date):
+            base = base.copy()
+            base['date'] = pd.to_datetime(base['date'], errors='coerce')
+            home = r.get('home_team'); away = r.get('away_team')
+            hist = base[base['date'] < game_date]
+            h_last = hist[(hist['home_team'] == home) | (hist['away_team'] == home)].sort_values('date').tail(1)
+            a_last = hist[(hist['home_team'] == away) | (hist['away_team'] == away)].sort_values('date').tail(1)
+            # Fill some core diffs if present
+            def val(df: pd.DataFrame, col: str, default: float = 0.0) -> float:
+                try:
+                    return float(df.iloc[0][col]) if (not df.empty and col in df.columns and pd.notna(df.iloc[0][col])) else default
+                except Exception:
+                    return default
+            if not h_last.empty and not a_last.empty:
+                # Elo
+                if 'elo_rating_diff' in feature_columns:
+                    hr = val(h_last, 'elo_home_rating', 0.0) or val(h_last, 'elo_away_rating', 0.0)
+                    ar = val(a_last, 'elo_home_rating', 0.0) or val(a_last, 'elo_away_rating', 0.0)
+                    row['elo_rating_diff'] = hr - ar
+                # Rolling win rates diffs
+                if 'rolling_5_win_rate_diff' in feature_columns:
+                    row['rolling_5_win_rate_diff'] = val(h_last, 'rolling_5_win_rate', 0.5) - val(a_last, 'rolling_5_win_rate', 0.5)
+                if 'rolling_10_win_rate_diff' in feature_columns:
+                    row['rolling_10_win_rate_diff'] = val(h_last, 'rolling_10_win_rate', 0.5) - val(a_last, 'rolling_10_win_rate', 0.5)
+                # EWMA points diffs
+                if 'ewm_pts_diff' in feature_columns:
+                    hp = val(h_last, 'ewm_pts_scored', 0.0) - val(h_last, 'ewm_pts_allowed', 0.0)
+                    ap = val(a_last, 'ewm_pts_scored', 0.0) - val(a_last, 'ewm_pts_allowed', 0.0)
+                    row['ewm_pts_diff'] = hp - ap
+                # Rest/H2H diffs
+                for name in ['rest_days_diff', 'h2h_wins_diff', 'h2h_avg_pts_diff']:
+                    if name in feature_columns and name in h_last.columns:
+                        row[name] = val(h_last, name, 0.0)
+        rows.append(row)
+    X = pd.DataFrame(rows)
+    return X.reindex(columns=feature_columns, fill_value=0.0)
+
+
+def _build_from_clean_history(upcoming: pd.DataFrame, feature_columns: List[str]) -> pd.DataFrame:
+    """Build pregame features per matchup from historical clean matches only (no cache).
+    Computes rolling (3/5/10) points for/against, win rates, EWMA proxies, rest-day diffs if available.
+    """
+    clean_path = Path('data') / 'clean' / 'matches_clean.parquet'
+    if not clean_path.exists():
+        return pd.DataFrame(columns=feature_columns)
+    hist = pd.read_parquet(clean_path)
+    if hist.empty:
+        return pd.DataFrame(columns=feature_columns)
+    hist = hist.copy()
+    # Normalize
+    hist['date'] = pd.to_datetime(hist['date'], errors='coerce')
+    # Handle score column variants
+    if 'home_pts' not in hist.columns and 'home_score' in hist.columns:
+        hist = hist.rename(columns={'home_score': 'home_pts'})
+    if 'away_pts' not in hist.columns and 'away_score' in hist.columns:
+        hist = hist.rename(columns={'away_score': 'away_pts'})
+    # If scores still missing, cannot compute rolling; return empty to trigger fallback path
+    if 'home_pts' not in hist.columns or 'away_pts' not in hist.columns:
+        return pd.DataFrame(columns=feature_columns)
+    if 'home_win' not in hist.columns:
+        hist['home_win'] = (hist['home_pts'] > hist['away_pts']).astype(int)
+    # Build per-team perspective
+    home_view = hist[['date', 'home_team', 'away_team', 'home_pts', 'away_pts', 'home_win']].copy()
+    home_view = home_view.rename(columns={'home_team': 'team', 'away_team': 'opp', 'home_pts': 'pts_for', 'away_pts': 'pts_against'})
+    home_view['won'] = home_view['home_win'].astype(int)
+    away_view = hist[['date', 'home_team', 'away_team', 'home_pts', 'away_pts', 'home_win']].copy()
+    away_view = away_view.rename(columns={'away_team': 'team', 'home_team': 'opp', 'away_pts': 'pts_for', 'home_pts': 'pts_against'})
+    away_view['won'] = 1 - away_view['home_win'].astype(int)
+    team_hist = pd.concat([home_view[['date', 'team', 'opp', 'pts_for', 'pts_against', 'won']],
+                           away_view[['date', 'team', 'opp', 'pts_for', 'pts_against', 'won']]], ignore_index=True)
+    team_hist = team_hist.sort_values(['team', 'date']).reset_index(drop=True)
+
+    # Build team normalization map from historical full names
+    hist_teams = pd.unique(pd.concat([hist['home_team'], hist['away_team']], ignore_index=True).astype(str))
+    hist_teams_lower = [t.lower() for t in hist_teams]
+    def map_team_name(name: Any) -> str:
+        if not isinstance(name, str):
+            return str(name)
+        n = name.strip().lower()
+        # exact lower
+        for t, tl in zip(hist_teams, hist_teams_lower):
+            if n == tl:
+                return t
+        # substring match (e.g., 'Liberty' in 'New York Liberty')
+        for t, tl in zip(hist_teams, hist_teams_lower):
+            if n in tl or tl in n:
+                return t
+        return name
+
+    # Compute simple Elo ratings from historical matches for extra variation
+    def compute_elo_ratings(upto_date: pd.Timestamp, K: float = 20.0) -> Dict[str, float]:
+        ratings: Dict[str, float] = {}
+        games = hist[hist['date'] < upto_date].sort_values('date')
+        for _, gm in games.iterrows():
+            home = str(gm['home_team']); away = str(gm['away_team'])
+            rh = ratings.get(home, 1500.0); ra = ratings.get(away, 1500.0)
+            exp_h = 1.0 / (1.0 + 10 ** (-(rh - ra) / 400.0))
+            outcome_h = 1.0 if int(gm['home_win']) == 1 else 0.0
+            rh_new = rh + K * (outcome_h - exp_h)
+            ra_new = ra + K * ((1.0 - outcome_h) - (1.0 - exp_h))
+            ratings[home] = rh_new
+            ratings[away] = ra_new
+        return ratings
+    rows: List[Dict[str, Any]] = []
+    for _, g in upcoming.iterrows():
+        date_g = pd.to_datetime(g.get('date'), errors='coerce')
+        home = map_team_name(g.get('home_team')); away = map_team_name(g.get('away_team'))
+        row: Dict[str, Any] = {c: 0.0 for c in feature_columns}
+        if pd.isna(date_g) or not isinstance(home, str) or not isinstance(away, str):
+            rows.append(row); continue
+        # Last games for each team before date_g
+        h_hist = team_hist[(team_hist['team'] == home) & (team_hist['date'] < date_g)].tail(20)
+        a_hist = team_hist[(team_hist['team'] == away) & (team_hist['date'] < date_g)].tail(20)
+        def agg_block(df: pd.DataFrame, k: int) -> Dict[str, float]:
+            d = df.tail(k)
+            return {
+                f'rolling_{k}_pts_scored': float(d['pts_for'].mean()) if not d.empty else 0.0,
+                f'rolling_{k}_pts_allowed': float(d['pts_against'].mean()) if not d.empty else 0.0,
+                f'rolling_{k}_win_rate': float(d['won'].mean()) if not d.empty else 0.5,
+                f'rolling_{k}_pts_scored_std': float(d['pts_for'].std(ddof=0)) if len(d) > 1 else 0.0,
+                f'rolling_{k}_pts_allowed_std': float(d['pts_against'].std(ddof=0)) if len(d) > 1 else 0.0,
+                f'rolling_{k}_total_pts': float((d['pts_for'] + d['pts_against']).mean()) if not d.empty else 0.0,
+            }
+        def ewma_block(df: pd.DataFrame, span: int = 7) -> Dict[str, float]:
+            if df.empty:
+                return {'ewm_pts_scored': 0.0, 'ewm_pts_allowed': 0.0, 'ewm_win_rate': 0.5}
+            s = df['pts_for'].ewm(span=span, adjust=False).mean().iloc[-1]
+            a = df['pts_against'].ewm(span=span, adjust=False).mean().iloc[-1]
+            w = df['won'].ewm(span=span, adjust=False).mean().iloc[-1]
+            return {'ewm_pts_scored': float(s), 'ewm_pts_allowed': float(a), 'ewm_win_rate': float(w)}
+        # Home aggregates
+        h3, h5, h10 = agg_block(h_hist, 3), agg_block(h_hist, 5), agg_block(h_hist, 10)
+        he = ewma_block(h_hist)
+        # Away aggregates (suffix _away)
+        a3, a5, a10 = agg_block(a_hist, 3), agg_block(a_hist, 5), agg_block(a_hist, 10)
+        ae = ewma_block(a_hist)
+        # Elo injection
+        elo = compute_elo_ratings(date_g)
+        hr = elo.get(str(home), 1500.0)
+        ar = elo.get(str(away), 1500.0)
+        diff = hr - ar
+        p_home = 1.0 / (1.0 + 10 ** (-(diff) / 400.0))
+        # Fill row for expected feature names when present
+        def set_if(feature: str, value: float) -> None:
+            if feature in row:
+                row[feature] = value
+        # Basic calendar
+        if 'season' in row:
+            row['season'] = int(date_g.year)
+        if 'month' in row:
+            row['month'] = float(date_g.month)
+        if 'day_of_week' in row:
+            row['day_of_week'] = float(date_g.weekday())
+        # Elo fields
+        set_if('elo_home_rating', float(hr))
+        set_if('elo_away_rating', float(ar))
+        set_if('elo_rating_diff', float(diff))
+        set_if('elo_home_win_prob', float(p_home))
+        set_if('elo_away_win_prob', float(1.0 - p_home))
+        # Rolling home
+        for k, blk in [(3, h3), (5, h5), (10, h10)]:
+            set_if(f'rolling_{k}_pts_scored', blk[f'rolling_{k}_pts_scored'])
+            set_if(f'rolling_{k}_pts_allowed', blk[f'rolling_{k}_pts_allowed'])
+            set_if(f'rolling_{k}_win_rate', blk[f'rolling_{k}_win_rate'])
+            set_if(f'rolling_{k}_pts_scored_std', blk[f'rolling_{k}_pts_scored_std'])
+            set_if(f'rolling_{k}_pts_allowed_std', blk[f'rolling_{k}_pts_allowed_std'])
+            set_if(f'rolling_{k}_total_pts', blk[f'rolling_{k}_total_pts'])
+        # Rolling away (suffix _away)
+        for k, blk in [(3, a3), (5, a5), (10, a10)]:
+            set_if(f'rolling_{k}_pts_scored_away', blk[f'rolling_{k}_pts_scored'])
+            set_if(f'rolling_{k}_pts_allowed_away', blk[f'rolling_{k}_pts_allowed'])
+            set_if(f'rolling_{k}_win_rate_away', blk[f'rolling_{k}_win_rate'])
+            set_if(f'rolling_{k}_pts_scored_std_away', blk[f'rolling_{k}_pts_scored_std'])
+            set_if(f'rolling_{k}_pts_allowed_std_away', blk[f'rolling_{k}_pts_allowed_std'])
+            set_if(f'rolling_{k}_total_pts_away', blk[f'rolling_{k}_total_pts'])
+        # EWMA
+        set_if('ewm_pts_scored', he['ewm_pts_scored'])
+        set_if('ewm_pts_allowed', he['ewm_pts_allowed'])
+        set_if('ewm_win_rate', he['ewm_win_rate'])
+        set_if('ewm_pts_scored_away', ae['ewm_pts_scored'])
+        set_if('ewm_pts_allowed_away', ae['ewm_pts_allowed'])
+        set_if('ewm_win_rate_away', ae['ewm_win_rate'])
+        # Diffs
+        set_if('rolling_3_pts_diff', h3['rolling_3_pts_scored'] - a3['rolling_3_pts_scored'])
+        set_if('rolling_3_pts_allowed_diff', h3['rolling_3_pts_allowed'] - a3['rolling_3_pts_allowed'])
+        set_if('rolling_3_win_rate_diff', h3['rolling_3_win_rate'] - a3['rolling_3_win_rate'])
+        set_if('rolling_5_pts_diff', h5['rolling_5_pts_scored'] - a5['rolling_5_pts_scored'])
+        set_if('rolling_5_pts_allowed_diff', h5['rolling_5_pts_allowed'] - a5['rolling_5_pts_allowed'])
+        set_if('rolling_5_win_rate_diff', h5['rolling_5_win_rate'] - a5['rolling_5_win_rate'])
+        set_if('rolling_10_pts_diff', h10['rolling_10_pts_scored'] - a10['rolling_10_pts_scored'])
+        set_if('rolling_10_pts_allowed_diff', h10['rolling_10_pts_allowed'] - a10['rolling_10_pts_allowed'])
+        set_if('rolling_10_win_rate_diff', h10['rolling_10_win_rate'] - a10['rolling_10_win_rate'])
+        set_if('ewm_pts_diff', (he['ewm_pts_scored'] - he['ewm_pts_allowed']) - (ae['ewm_pts_scored'] - ae['ewm_pts_allowed']))
+        set_if('ewm_pts_allowed_diff', he['ewm_pts_allowed'] - ae['ewm_pts_allowed'])
+        set_if('ewm_win_rate_diff', he['ewm_win_rate'] - ae['ewm_win_rate'])
+        # Rest-day proxy (days since last game)
+        def rest_days(df: pd.DataFrame) -> float:
+            if df.empty:
+                return 7.0
+            dlast = df['date'].iloc[-1]
+            try:
+                return float((date_g - dlast).days)
+            except Exception:
+                return 7.0
+        rd_home = rest_days(team_hist[(team_hist['team'] == home) & (team_hist['date'] < date_g)])
+        rd_away = rest_days(team_hist[(team_hist['team'] == away) & (team_hist['date'] < date_g)])
+        set_if('home_rest_days', rd_home)
+        set_if('away_rest_days', rd_away)
+        set_if('rest_days_diff', rd_home - rd_away)
+        rows.append(row)
+    X = pd.DataFrame(rows)
+    return X.reindex(columns=feature_columns, fill_value=0.0)
+
+
+def ensure_dir(p: Path) -> None:
+    p.mkdir(parents=True, exist_ok=True)
+
+
+def load_model() -> Dict[str, Any]:
+    mpath = Path('models') / 'final_model.pkl'
+    if not mpath.exists():
+        raise FileNotFoundError('final_model_missing')
+    return joblib.load(mpath)
+
+
+def build_feature_rows(upcoming: pd.DataFrame, feature_columns: List[str]) -> pd.DataFrame:
+    # Preferred: use full feature engineer on historical matches with leakage-safe shift, then select upcoming rows
+    clean_path = Path('data') / 'clean' / 'matches_clean.parquet'
+    # Try history-based builder first for robust pregame vectors
+    X_hist = _build_from_clean_history(upcoming, feature_columns)
+    if not X_hist.empty and (X_hist.nunique(dropna=True) == 1).mean() < 0.999:
+        X = X_hist
+    elif HAS_ENGINEER and clean_path.exists():
+        try:
+            matches = pd.read_parquet(clean_path)
+            matches = matches.copy()
+            matches['date'] = pd.to_datetime(matches['date'], errors='coerce')
+            # Build placeholder upcoming rows and append to history
+            upc = upcoming.copy()
+            upc['date'] = pd.to_datetime(upc['date'], errors='coerce')
+            upc['home_win'] = np.nan
+            # Minimal required columns alignment
+            needed = ['date', 'home_team', 'away_team', 'home_win']
+            for c in needed:
+                if c not in upc.columns:
+                    upc[c] = np.nan
+            combined = pd.concat([matches[needed], upc[needed]], ignore_index=True).sort_values('date').reset_index(drop=True)
+            eng = WNBAFeatureEngineer(config={})
+            # require_target=False to avoid relying on post-game fields
+            feats = eng.create_features(combined, odds_df=None, require_target=False)
+            # Filter back upcoming rows by matching dates/teams present in upcoming
+            key_cols = ['date', 'home_team', 'away_team']
+            for c in key_cols:
+                if c not in feats.columns and c in combined.columns:
+                    feats[c] = combined[c]
+            upc_key = upc[key_cols]
+            feats_upc = upc_key.merge(feats, on=key_cols, how='left')
+            X = feats_upc.select_dtypes(include=['number']).reindex(columns=feature_columns, fill_value=0.0)
+        except Exception:
+            X = pd.DataFrame(columns=feature_columns)
+            X = X.reindex(columns=feature_columns, fill_value=0.0)
+    else:
+        # Fallback: keep previous simple approach (may be less informative)
+        X = _fallback_from_precomputed(upcoming, feature_columns)
+    # If empty or constant, fallback to precomputed mapping
+    if X.empty or (X.nunique(dropna=True) == 1).mean() >= 0.999:
+        X = _fallback_from_precomputed(upcoming, feature_columns)
+    # Diagnostics
+    print('Upcoming features shape:', X.shape)
+    try:
+        nunique_share = float((X.nunique(dropna=True) == 1).mean())
+        print('Share of constant cols:', nunique_share)
+        print('Column min/max sample:')
+        if X.shape[1] > 0:
+            desc = pd.DataFrame({'min': X.min(numeric_only=True), 'max': X.max(numeric_only=True)}).head(10)
+            print(desc)
+        print('Sample upcoming features (head 5):')
+        print(X.head(5))
+    except Exception:
+        pass
+    return X
+
+
+def main() -> None:
+    em = ESPNManager()
+    sched = em.get_7_day_schedule()
+    if sched is None or len(sched) == 0:
+        print('no_upcoming')
+        return
+    model_blob = load_model()
+    model = model_blob['model']
+    features: List[str] = model_blob['features']
+    X = build_feature_rows(sched, features)
+    proba = model.predict_proba(X)
+    p = proba[:, 1] if isinstance(proba, np.ndarray) and proba.ndim == 2 else proba
+    # Detect flat predictions
+    if len(p) > 0 and np.allclose(p, p[0]):
+        print('WARNING: Flat upcoming predictions detected:', float(p[0]))
+    out_rows: List[Dict[str, Any]] = []
+    for i, (_, r) in enumerate(sched.iterrows()):
+        out_rows.append({
+            'date': str(r.get('date')),
+            'home_team': r.get('home_team'),
+            'away_team': r.get('away_team'),
+            'proba_home_win': float(p[i]) if i < len(p) else None
+        })
+    out_dir = Path('reports') / 'predictions'
+    ensure_dir(out_dir)
+    with (out_dir / 'upcoming.json').open('w', encoding='utf-8') as f:
+        json.dump(out_rows, f, indent=2, ensure_ascii=False)
+    print(str(out_dir / 'upcoming.json'))
+
+
+if __name__ == '__main__':
+    main()
+
+
+

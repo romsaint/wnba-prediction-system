@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/acode/wnba-betting/mlruns/659417106748340547/41f9fd2196f54a3c859b9025c78c0a7d/artifacts
+end_time: 1756367313290
+entry_point_name: ''
+experiment_id: '659417106748340547'
+lifecycle_stage: active
+run_id: 41f9fd2196f54a3c859b9025c78c0a7d
+run_name: forward_chaining_cv
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1756367313150
+status: 3
+tags: []
+user_id: romag

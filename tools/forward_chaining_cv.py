@@ -35,6 +35,28 @@ except Exception:
     HAS_CAT = False
 
 from sklearn.metrics import roc_auc_score, log_loss, brier_score_loss
+from sklearn.inspection import permutation_importance
+
+# Use the enhanced feature engineering (rolling/EWMA) for stronger signals
+try:
+    from src.features import WNBAFeatureEngineer  # type: ignore
+    HAS_ENGINEER = True  # Enable engineered features in CV for realistic metrics
+except Exception:
+    HAS_ENGINEER = False
+
+# Optional: offline odds loader (used when live API key is absent)
+def _load_offline_odds_df() -> pd.DataFrame | None:
+    try:
+        from src.external_apis import load_odds_dataframe  # type: ignore
+    except Exception:
+        return None
+    try:
+        odds_df = load_odds_dataframe()
+        if isinstance(odds_df, pd.DataFrame) and not odds_df.empty:
+            return odds_df
+    except Exception:
+        return None
+    return None
 
 
 def ensure_dir(p: Path) -> None:
@@ -45,10 +67,20 @@ def prepare_dataset(df: pd.DataFrame) -> pd.DataFrame:
     # Ensure types
     df = df.copy()
     df['date'] = pd.to_datetime(df['date'], errors='coerce')
+    # normalize expected column names for feature engineer
+    if 'home_pts' not in df.columns and 'home_score' in df.columns:
+        df = df.rename(columns={'home_score': 'home_pts'})
+    if 'away_pts' not in df.columns and 'away_score' in df.columns:
+        df = df.rename(columns={'away_score': 'away_pts'})
     # target: 1 if home wins
-    df['target'] = (df['winner'] == df['home_team']).astype(int)
-    # basic features (no leakage): season, is_home (always 1 for home rows),
-    # recent aggregates will be computed per-fold
+    if 'home_win' in df.columns:
+        df['target'] = df['home_win'].astype(int)
+    elif 'winner' in df.columns:
+        df['target'] = (df['winner'] == df['home_team']).astype(int)
+        df['home_win'] = df['target']
+    else:
+        df['target'] = ((df['home_pts'] > df['away_pts']).astype(int))
+        df['home_win'] = df['target']
     return df
 
 
@@ -71,26 +103,34 @@ def compute_recent_features(hist: pd.DataFrame, team: str, window: int = 5) -> D
     pts_against: List[float] = []
     for _, g in t5.iterrows():
         if g['home_team'] == team:
-            wins += int(g['home_score'] > g['away_score'])
-            pts_for.append(float(g['home_score']))
-            pts_against.append(float(g['away_score']))
+            hpts = g['home_pts'] if 'home_pts' in g.index else g.get('home_score')
+            apts = g['away_pts'] if 'away_pts' in g.index else g.get('away_score')
+            wins += int(float(hpts) > float(apts))
+            pts_for.append(float(hpts))
+            pts_against.append(float(apts))
         else:
-            wins += int(g['away_score'] > g['home_score'])
-            pts_for.append(float(g['away_score']))
-            pts_against.append(float(g['home_score']))
+            hpts = g['home_pts'] if 'home_pts' in g.index else g.get('home_score')
+            apts = g['away_pts'] if 'away_pts' in g.index else g.get('away_score')
+            wins += int(float(apts) > float(hpts))
+            pts_for.append(float(apts))
+            pts_against.append(float(hpts))
     # last 10 variability
     pts_for10: List[float] = []
     pts_against10: List[float] = []
     wins10 = 0
     for _, g in t10.iterrows():
         if g['home_team'] == team:
-            wins10 += int(g['home_score'] > g['away_score'])
-            pts_for10.append(float(g['home_score']))
-            pts_against10.append(float(g['away_score']))
+            hpts = g['home_pts'] if 'home_pts' in g.index else g.get('home_score')
+            apts = g['away_pts'] if 'away_pts' in g.index else g.get('away_score')
+            wins10 += int(float(hpts) > float(apts))
+            pts_for10.append(float(hpts))
+            pts_against10.append(float(apts))
         else:
-            wins10 += int(g['away_score'] > g['home_score'])
-            pts_for10.append(float(g['away_score']))
-            pts_against10.append(float(g['home_score']))
+            hpts = g['home_pts'] if 'home_pts' in g.index else g.get('home_score')
+            apts = g['away_pts'] if 'away_pts' in g.index else g.get('away_score')
+            wins10 += int(float(apts) > float(hpts))
+            pts_for10.append(float(apts))
+            pts_against10.append(float(hpts))
     return {
         'recent_win_pct': wins / max(len(t5), 1),
         'recent_avg_points_for': float(np.mean(pts_for)) if pts_for else 80.0,
@@ -113,8 +153,97 @@ def load_team_match_agg() -> pd.DataFrame:
     return pd.DataFrame()
 
 
-def build_fold_matrix(train_df: pd.DataFrame, test_df: pd.DataFrame) -> Tuple[pd.DataFrame, pd.Series]:
-    team_agg = load_team_match_agg()
+def build_fold_matrix(train_df: pd.DataFrame, test_df: pd.DataFrame) -> Tuple[Tuple[pd.DataFrame, pd.Series], Tuple[pd.DataFrame, pd.Series]]:
+    # If the incoming frames are precomputed features (rich numeric set), use them directly
+    num_train = train_df.select_dtypes(include=[np.number])
+    if num_train.shape[1] >= 40 and ('home_win' in train_df.columns or 'target' in train_df.columns):
+        tr = train_df.copy()
+        te = test_df.copy()
+        if 'home_win' not in tr.columns and 'target' in tr.columns:
+            tr = tr.rename(columns={'target': 'home_win'})
+        if 'home_win' not in te.columns and 'target' in te.columns:
+            te = te.rename(columns={'target': 'home_win'})
+        # Drop known leakage columns (post-game outcomes) and identifiers
+        leakage_cols = [
+            'home_pts', 'away_pts', 'total_points', 'away_win', 'point_differential',
+            'home_pts_scored', 'away_pts_scored', 'home_pts_allowed', 'away_pts_allowed'
+        ]
+        id_cols = ['date', 'datetime', 'home_team', 'away_team', 'winner',
+                   'home_abbreviation', 'away_abbreviation', 'home_team_id', 'away_team_id',
+                   'status', 'status_description', 'short_name', 'full_name', 'venue', 'city', 'state',
+                   'source', 'source_odds', 'commence_time', 'id', 'game_id']
+        # Also drop 'target' explicitly to avoid label leakage
+        drop_cols = [c for c in leakage_cols + id_cols + ['target'] if c in tr.columns]
+        trX = tr.drop(columns=['home_win'] + drop_cols, errors='ignore').select_dtypes(include=[np.number]).fillna(0.0)
+        te_drop_cols = [c for c in leakage_cols + id_cols + ['target'] if c in te.columns]
+        teX = te.drop(columns=['home_win'] + te_drop_cols, errors='ignore').select_dtypes(include=[np.number]).fillna(0.0)
+        # Safety: drop leakage if still present
+        trX = trX.drop(columns=[c for c in leakage_cols if c in trX.columns], errors='ignore')
+        teX = teX.drop(columns=[c for c in leakage_cols if c in teX.columns], errors='ignore')
+        # Align test to train columns
+        teX = teX.reindex(columns=trX.columns, fill_value=0.0)
+        y_train = tr['home_win'].astype(int)
+        y_test = te['home_win'].astype(int)
+        return (trX, y_train), (teX, y_test)
+    # Prefer engineered features if available; otherwise fallback to simple recents
+    if HAS_ENGINEER:
+        odds_df = _load_offline_odds_df()
+        # Train features
+        eng_train = WNBAFeatureEngineer(config={})
+        tr_norm = train_df.copy()
+        # Ensure single 'home_win' column and remove duplicates
+        if 'home_win' not in tr_norm.columns:
+            if 'target' in tr_norm.columns:
+                tr_norm['home_win'] = tr_norm['target'].astype(int)
+        # Drop 'target' to avoid duplicate renames inside engineer flow
+        if 'target' in tr_norm.columns:
+            tr_norm = tr_norm.drop(columns=['target'])
+        tr_feats = eng_train.create_features(tr_norm, odds_df=odds_df, require_target=True)
+        y_train = tr_feats['home_win'].astype(int)
+        X_train = tr_feats.select_dtypes(include=[np.number]).drop(columns=['home_win'], errors='ignore')
+        # Drop leakage columns from engineered features
+        leakage_cols = [
+            'home_pts', 'away_pts', 'total_points', 'away_win', 'point_differential',
+            'home_pts_scored', 'away_pts_scored', 'home_pts_allowed', 'away_pts_allowed'
+        ]
+        X_train = X_train.drop(columns=[c for c in leakage_cols if c in X_train.columns], errors='ignore')
+        # Build test features using combined data to allow rolling across boundary, with leakage-safe shift inside engineer
+        te_norm = test_df.copy()
+        if 'home_win' not in te_norm.columns:
+            if 'target' in te_norm.columns:
+                te_norm['home_win'] = te_norm['target'].astype(int)
+        if 'target' in te_norm.columns:
+            te_norm = te_norm.drop(columns=['target'])
+        combined = pd.concat([tr_norm, te_norm], ignore_index=True).sort_values('date').reset_index(drop=True)
+        eng_test = WNBAFeatureEngineer(config={})
+        te_feats_all = eng_test.create_features(combined, odds_df=odds_df, require_target=True)
+        # Align test rows by matching dates and teams present in test_df
+        key_cols = ['date', 'home_team', 'away_team']
+        for c in key_cols:
+            if c not in te_feats_all.columns and c in combined.columns:
+                te_feats_all[c] = combined[c]
+        join_right = test_df.copy()
+        # Ensure keys exist on right as well
+        for c in key_cols:
+            if c not in join_right.columns and c in combined.columns:
+                join_right[c] = combined[c].iloc[-len(test_df):].values
+        # Ensure a target column for evaluation
+        if 'target' not in join_right.columns:
+            if 'home_win' in join_right.columns:
+                join_right['target'] = join_right['home_win'].astype(int)
+        # Use left-join from test identity to preserve all test rows
+        right_keys = key_cols + (['target'] if 'target' in join_right.columns else [])
+        te_feats = join_right[right_keys].merge(te_feats_all, on=key_cols, how='left')
+        # Derive y_test from available columns
+        if 'home_win' in te_feats.columns:
+            y_test = te_feats['home_win'].fillna(te_feats.get('target')).astype(int)
+        else:
+            y_test = te_feats['target'].astype(int)
+        X_test = te_feats.select_dtypes(include=[np.number]).drop(columns=['home_win', 'target'], errors='ignore')
+        # Drop leakage from test too
+        X_test = X_test.drop(columns=[c for c in leakage_cols if c in X_test.columns], errors='ignore')
+        return (X_train, y_train), (X_test, y_test)
+    # Fallback: simple recent features for test
     rows: List[Dict[str, Any]] = []
     for _, m in test_df.iterrows():
         cutoff = m['date']
@@ -123,9 +252,7 @@ def build_fold_matrix(train_df: pd.DataFrame, test_df: pd.DataFrame) -> Tuple[pd
         away = str(m['away_team'])
         fh = compute_recent_features(hist, home, window=5)
         fa = compute_recent_features(hist, away, window=5)
-        # Optional merge of aggregated player->team features if we can map by season/team and approximate
-        # We don't have consistent team_id here, so we avoid joining directly; use only recent aggregates.
-        feat = {
+        rows.append({
             'season': int(m['season']),
             'h_recent_win_pct': fh['recent_win_pct'],
             'a_recent_win_pct': fa['recent_win_pct'],
@@ -141,11 +268,41 @@ def build_fold_matrix(train_df: pd.DataFrame, test_df: pd.DataFrame) -> Tuple[pd
             'a_pts_against_std_10': fa['recent_pts_against_std_10'],
             'h_games_10': fh['games_played_10'],
             'a_games_10': fa['games_played_10']
-        }
-        rows.append(feat)
-    X = pd.DataFrame(rows)
-    y = test_df['target'].astype(int)
-    return X, y
+        })
+    X_test = pd.DataFrame(rows)
+    y_test = test_df['target'].astype(int)
+    # Build a simple train matrix from train_df using rolling aggregates against earlier history
+    trows: List[Dict[str, Any]] = []
+    for _, m in train_df.iterrows():
+        cutoff = m['date']
+        hist = train_df[train_df['date'] < cutoff]
+        home = str(m['home_team'])
+        away = str(m['away_team'])
+        fh = compute_recent_features(hist, home, window=5)
+        fa = compute_recent_features(hist, away, window=5)
+        trows.append({
+            'season': int(m['season']),
+            'h_recent_win_pct': fh['recent_win_pct'],
+            'a_recent_win_pct': fa['recent_win_pct'],
+            'h_recent_avg_for': fh['recent_avg_points_for'],
+            'a_recent_avg_for': fa['recent_avg_points_for'],
+            'h_recent_avg_against': fh['recent_avg_points_against'],
+            'a_recent_avg_against': fa['recent_avg_points_against'],
+            'h_recent_win_pct_10': fh['recent_win_pct_10'],
+            'a_recent_win_pct_10': fa['recent_win_pct_10'],
+            'h_pts_for_std_10': fh['recent_pts_for_std_10'],
+            'a_pts_for_std_10': fa['recent_pts_for_std_10'],
+            'h_pts_against_std_10': fh['recent_pts_against_std_10'],
+            'a_pts_against_std_10': fa['recent_pts_against_std_10'],
+            'h_games_10': fh['games_played_10'],
+            'a_games_10': fa['games_played_10']
+        })
+    X_train = pd.DataFrame(trows)
+    y_train = train_df['target'].astype(int)
+    # Align columns
+    X_train = X_train.reindex(columns=sorted(set(X_train.columns) | set(X_test.columns)), fill_value=0.0)
+    X_test = X_test.reindex(columns=X_train.columns, fill_value=0.0)
+    return (X_train, y_train), (X_test, y_test)
 
 
 def _load_best_lgb_params() -> Dict[str, Any]:
@@ -161,13 +318,16 @@ def _load_best_lgb_params() -> Dict[str, Any]:
         except Exception:
             pass
     return {
-        'n_estimators': 500,
+        'n_estimators': 200,
         'learning_rate': 0.05,
         'max_depth': -1,
-        'subsample': 0.9,
-        'colsample_bytree': 0.9,
-        'reg_alpha': 0.1,
-        'reg_lambda': 0.3,
+        'subsample': 0.8,
+        'colsample_bytree': 0.8,
+        'reg_alpha': 0.2,
+        'reg_lambda': 0.6,
+        'num_leaves': 31,
+        'min_data_in_leaf': 50,
+        'n_jobs': -1,
         'random_state': 42
     }
 
@@ -211,7 +371,7 @@ def train_predict(train_X: pd.DataFrame, train_y: pd.Series, test_X: pd.DataFram
     if preds:
         return np.mean(np.vstack(preds), axis=0)
     # fallback to logistic regression
-    lr = LogisticRegression(max_iter=1000)
+    lr = LogisticRegression(max_iter=2000)
     lr.fit(train_X, train_y)
     return lr.predict_proba(test_X)[:, 1]
 
@@ -225,6 +385,7 @@ def forward_chaining(df: pd.DataFrame, n_folds: int = 3) -> Dict[str, Any]:
         test_season = seasons[i + 1]
         folds.append((train_seasons, test_season))
     metrics = []
+    importances: List[Dict[str, Any]] = []
     preds_out: List[Dict[str, Any]] = []
     for train_seasons, test_season in folds:
         tr = df[df['season'].isin(train_seasons)].copy()
@@ -234,12 +395,29 @@ def forward_chaining(df: pd.DataFrame, n_folds: int = 3) -> Dict[str, Any]:
         # Sort by date for temporal integrity
         tr = tr.sort_values('date')
         te = te.sort_values('date')
-        X_train, y_train = build_fold_matrix(tr, tr)  # train features built with prior-only windows
-        X_test, y_test = build_fold_matrix(tr, te)
+        (X_train, y_train), (X_test, y_test) = build_fold_matrix(tr, te)
+        if X_train.empty or X_test.empty:
+            continue
+        # Drop zero-variance and all-NaN columns; align columns between train/test
+        keep_cols = [c for c in X_train.columns if X_train[c].nunique(dropna=True) > 1 and not X_train[c].isna().all()]
+        X_train = X_train[keep_cols]
+        X_test = X_test.reindex(columns=keep_cols, fill_value=0.0)
         if X_train.empty or X_test.empty:
             continue
         proba_tr = train_predict(X_train, y_train, X_train)
         proba_te = train_predict(X_train, y_train, X_test)
+        # Permutation importance on test split with a lightweight model (logistic) to be deterministic
+        try:
+            from sklearn.linear_model import LogisticRegression
+            lr = LogisticRegression(max_iter=2000)
+            lr.fit(X_train, y_train)
+            pi = permutation_importance(lr, X_test, y_test, n_repeats=5, random_state=42, scoring='neg_log_loss')
+            fold_imp = pd.DataFrame({'feature': X_test.columns, 'importance_mean': pi.importances_mean, 'importance_std': pi.importances_std})
+            fold_imp = fold_imp.sort_values('importance_mean', ascending=False)
+            for _, r in fold_imp.iterrows():
+                importances.append({'test_season': int(test_season), 'feature': str(r['feature']), 'importance_mean': float(r['importance_mean']), 'importance_std': float(r['importance_std'])})
+        except Exception:
+            pass
         # Metrics on test
         try:
             auc = roc_auc_score(y_test, proba_te)
@@ -253,7 +431,7 @@ def forward_chaining(df: pd.DataFrame, n_folds: int = 3) -> Dict[str, Any]:
             brier = brier_score_loss(y_test, proba_te)
         except Exception:
             brier = float('nan')
-        metrics.append({'train_seasons': train_seasons, 'test_season': test_season, 'auc': auc, 'log_loss': ll, 'brier': brier, 'n_test': int(len(y_test))})
+        metrics.append({'train_seasons': train_seasons, 'test_season': test_season, 'auc': auc, 'log_loss': ll, 'brier': brier, 'n_test': int(len(y_test)), 'n_features': int(X_train.shape[1])})
         # attach identity columns to test rows
         te_cols = ['season', 'date', 'home_team', 'away_team', 'target']
         te_reset = te.reset_index(drop=True)
@@ -276,7 +454,7 @@ def forward_chaining(df: pd.DataFrame, n_folds: int = 3) -> Dict[str, Any]:
         'mean_log_loss': float(np.nanmean([m['log_loss'] for m in metrics])) if metrics else float('nan'),
         'mean_brier': float(np.nanmean([m['brier'] for m in metrics])) if metrics else float('nan'),
         'folds': len(metrics)
-    }, 'preds': preds_out}
+    }, 'preds': preds_out, 'permutation_importance': importances}
 
 
 def main() -> None:
@@ -284,16 +462,32 @@ def main() -> None:
     if not clean_path.exists():
         print('Clean dataset not found. Run tools/build_clean_matches.py first.')
         return
-    df = pd.read_parquet(clean_path)
+    # Prefer precomputed features if available
+    precomp = Path('data') / 'features' / 'features_all.parquet'
+    if precomp.exists():
+        df = pd.read_parquet(precomp)
+    else:
+        df = pd.read_parquet(clean_path)
     if df.empty:
         print('Clean dataset is empty.')
         return
-    df = prepare_dataset(df)
+    # If precomputed, assume proper schema; else prepare
+    if 'target' not in df.columns:
+        df = prepare_dataset(df)
     report = forward_chaining(df)
     out_dir = Path('reports') / 'cv'
     ensure_dir(out_dir)
     with (out_dir / 'metrics.json').open('w', encoding='utf-8') as f:
         json.dump(report, f, indent=2, ensure_ascii=False)
+    # Save permutation importance aggregated
+    try:
+        pimps = pd.DataFrame(report.get('permutation_importance', []))
+        if not pimps.empty:
+            agg = pimps.groupby('feature', as_index=False).agg(mean_importance=('importance_mean', 'mean'))
+            agg = agg.sort_values('mean_importance', ascending=False)
+            agg.to_csv(out_dir / 'permutation_importance.csv', index=False)
+    except Exception:
+        pass
     # Save predictions CSV for calibration/economic analysis
     try:
         preds_df = pd.DataFrame(report.get('preds', []))

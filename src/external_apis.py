@@ -3,6 +3,8 @@ import time
 import logging
 from typing import Dict, List, Optional, Any
 import requests
+import json
+from pathlib import Path
 try:
     from dotenv import load_dotenv  # type: ignore
     load_dotenv(override=True)
@@ -102,7 +104,27 @@ class ExternalAPIs:
         if cache_key in self._odds_cache and time.time() - self._odds_cache[cache_key]['ts'] < 300:
             return self._odds_cache[cache_key]['data']
         if not (self.odds_key or os.getenv('THEODDS_API_KEY') or os.getenv('ODDS_API_KEY')):
-            logger.warning("No THEODDS_API_KEY/ODDS_API_KEY set; odds unavailable")
+            # Fallback to cached odds files under data/raw if present
+            try:
+                raw_dir = Path('data') / 'raw'
+                rows: List[Dict[str, Any]] = []
+                if raw_dir.exists():
+                    for p in sorted(raw_dir.glob('theoddsapi_*.json')):
+                        try:
+                            data = json.loads(p.read_text(encoding='utf-8'))
+                            if isinstance(data, list):
+                                rows.extend(data)
+                            elif isinstance(data, dict) and 'data' in data and isinstance(data['data'], list):
+                                rows.extend(data['data'])
+                        except Exception:
+                            continue
+                if rows:
+                    self._odds_cache[cache_key] = {'ts': time.time(), 'data': rows}
+                    logger.info(f"Loaded cached odds from files: {len(rows)} events")
+                    return rows
+            except Exception as e:
+                logger.warning(f"Failed to load cached odds: {e}")
+            logger.warning("No THEODDS_API_KEY/ODDS_API_KEY set; odds unavailable and no cache found")
             return None
         try:
             if self._odds_client is None and TheOddsApiClient is not None:
@@ -156,6 +178,40 @@ class ExternalAPIs:
             except Exception:
                 continue
         return None
+
+    def load_odds_dataframe(self) -> Optional['pd.DataFrame']:
+        """Return a flat DataFrame with home/away odds if possible, else None.
+
+        Offline-friendly: will use cached TheOddsAPI files under data/raw when API key is absent.
+        """
+        try:
+            import pandas as pd
+        except Exception:
+            return None
+        odds = self.fetch_odds()
+        if not odds:
+            return None
+        rows: List[Dict[str, Any]] = []
+        for ev in odds:
+            try:
+                home = ev.get('home_team')
+                away = ev.get('away_team')
+                if not home or not away:
+                    continue
+                home_price = None
+                away_price = None
+                for bm in ev.get('bookmakers') or []:
+                    for mk in bm.get('markets') or []:
+                        if mk.get('key') == 'h2h':
+                            for out in mk.get('outcomes') or []:
+                                if str(out.get('name')) == str(home):
+                                    home_price = out.get('price')
+                                if str(out.get('name')) == str(away):
+                                    away_price = out.get('price')
+                rows.append({'home_team': home, 'away_team': away, 'home_odds': home_price, 'away_odds': away_price})
+            except Exception:
+                continue
+        return pd.DataFrame(rows)
 
     def get_match_odds_detail(self, home_team: str, away_team: str) -> Optional[Dict[str, Any]]:
         """Return detailed odds info for a match: bookmaker, markets, and raw file path if available."""

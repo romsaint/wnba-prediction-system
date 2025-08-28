@@ -63,7 +63,7 @@ class WNBAFeatureEngineer:
         # Создаем Elo рейтинги
         df = self._create_elo_features(df)
         
-        # Создаем rolling features
+        # Создаем rolling/EWMA features
         df = self._create_rolling_features(df)
         
         # Создаем head-to-head features
@@ -220,6 +220,18 @@ class WNBAFeatureEngineer:
                         team_df[f'rolling_{window}_total_pts'] = (
                             (team_df['team_pts_scored'].shift(1) + team_df['team_pts_allowed'].shift(1)).rolling(window).mean()
                         )
+
+                # EWMA (экспоненциально взвешенные средние) — более чувствительны к последним играм
+                # Используем halflife из конфигурации, по умолчанию 3
+                halflife = float(self.config.get("EWM_HALFLIFE", 3))
+                if len(team_df) >= 2:
+                    # Сдвигаем на 1, чтобы не использовать текущую игру
+                    shifted_scored = team_df['team_pts_scored'].shift(1)
+                    shifted_allowed = team_df['team_pts_allowed'].shift(1)
+                    shifted_win = team_df['team_win'].shift(1)
+                    team_df['ewm_pts_scored'] = shifted_scored.ewm(halflife=halflife, adjust=False, min_periods=1).mean()
+                    team_df['ewm_pts_allowed'] = shifted_allowed.ewm(halflife=halflife, adjust=False, min_periods=1).mean()
+                    team_df['ewm_win_rate'] = shifted_win.ewm(halflife=halflife, adjust=False, min_periods=1).mean()
                 
                 rolling_features.append(team_df)
         
@@ -229,7 +241,7 @@ class WNBAFeatureEngineer:
             # Объединяем с основным DataFrame
             df = df.merge(
                 rolling_df[['date', 'team', 'is_team_home'] + 
-                          [col for col in rolling_df.columns if col.startswith('rolling_')]],
+                          [col for col in rolling_df.columns if col.startswith('rolling_') or col.startswith('ewm_')]],
                 left_on=['date', 'home_team'],
                 right_on=['date', 'team'],
                 how='left',
@@ -238,7 +250,7 @@ class WNBAFeatureEngineer:
             
             df = df.merge(
                 rolling_df[['date', 'team', 'is_team_home'] + 
-                          [col for col in rolling_df.columns if col.startswith('rolling_')]],
+                          [col for col in rolling_df.columns if col.startswith('rolling_') or col.startswith('ewm_')]],
                 left_on=['date', 'away_team'],
                 right_on=['date', 'team'],
                 how='left',
@@ -399,9 +411,13 @@ class WNBAFeatureEngineer:
     def _create_difference_features(self, df: pd.DataFrame) -> pd.DataFrame:
         """Создание признаков разницы между командами"""
         logger.info("Creating difference features")
+        # Удаляем дублирующиеся колонки, которые могли появиться после merge/concat
+        if df.columns.duplicated().any():
+            df = df.loc[:, ~df.columns.duplicated()].copy()
         
         # Разница в Elo рейтингах
-        df['elo_rating_diff'] = df['elo_home_rating'] - df['elo_away_rating']
+        if 'elo_home_rating' in df.columns and 'elo_away_rating' in df.columns:
+            df['elo_rating_diff'] = df['elo_home_rating'] - df['elo_away_rating']
         
         # Разница в rolling features
         for window in self.rolling_windows:
@@ -422,6 +438,14 @@ class WNBAFeatureEngineer:
             away_win_col = f'rolling_{window}_win_rate_away'
             if home_win_col in df.columns and away_win_col in df.columns:
                 df[f'rolling_{window}_win_rate_diff'] = df[home_win_col] - df[away_win_col]
+
+        # Разница в EWMA
+        if 'ewm_pts_scored' in df.columns and 'ewm_pts_scored_away' in df.columns:
+            df['ewm_pts_diff'] = df['ewm_pts_scored'] - df['ewm_pts_scored_away']
+        if 'ewm_pts_allowed' in df.columns and 'ewm_pts_allowed_away' in df.columns:
+            df['ewm_pts_allowed_diff'] = df['ewm_pts_allowed'] - df['ewm_pts_allowed_away']
+        if 'ewm_win_rate' in df.columns and 'ewm_win_rate_away' in df.columns:
+            df['ewm_win_rate_diff'] = df['ewm_win_rate'] - df['ewm_win_rate_away']
         
         # Разница в head-to-head статистике
         if 'h2h_home_wins' in df.columns and 'h2h_away_wins' in df.columns:
@@ -432,6 +456,24 @@ class WNBAFeatureEngineer:
         
         # Разница в днях отдыха
         df['rest_days_diff'] = df['home_rest_days'] - df['away_rest_days']
+
+        # Разница по метрикам wehoop (дом - выезд), а также простые соотношения
+        # Ищем пары колонок вида home_wehoop_* и away_wehoop_*
+        home_wehoop_cols = [c for c in df.columns if c.startswith('home_wehoop_')]
+        for hcol in home_wehoop_cols:
+            suffix = hcol[len('home_'):]
+            acol = 'away_' + suffix
+            if acol in df.columns:
+                diff_col = f'{suffix}_diff'
+                ratio_col = f'{suffix}_ratio'
+                sum_col = f'{suffix}_sum'
+                # Разница
+                df[diff_col] = df[hcol] - df[acol]
+                # Сумма
+                df[sum_col] = df[hcol] + df[acol]
+                # Отношение (стабилизируем на малых числах)
+                denom = df[acol].replace(0, np.nan)
+                df[ratio_col] = (df[hcol] / denom).replace([np.inf, -np.inf], np.nan).fillna(0.0)
         
         return df
     
@@ -451,6 +493,9 @@ class WNBAFeatureEngineer:
                 df[col] = df[col].fillna(0)
             elif col.startswith('rolling_'):
                 # Rolling features заполняем 0
+                df[col] = df[col].fillna(0)
+            elif col.startswith('wehoop_') or col.startswith('home_wehoop_') or col.startswith('away_wehoop_'):
+                # Новые признаки из wehoop могут быть разреженными — заполняем 0
                 df[col] = df[col].fillna(0)
             elif col.startswith('elo_'):
                 # Elo features заполняем средним значением

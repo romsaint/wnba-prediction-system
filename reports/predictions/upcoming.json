@@ -1,0 +1,110 @@
+[
+  {
+    "date": "2025-08-29",
+    "home_team": "Liberty",
+    "away_team": "Mystics",
+    "proba_home_win": 0.010909460122690425
+  },
+  {
+    "date": "2025-08-29",
+    "home_team": "Lynx",
+    "away_team": "Storm",
+    "proba_home_win": 0.036721552542308765
+  },
+  {
+    "date": "2025-08-29",
+    "home_team": "Mercury",
+    "away_team": "Sky",
+    "proba_home_win": 0.707350272701899
+  },
+  {
+    "date": "2025-08-30",
+    "home_team": "Dream",
+    "away_team": "Wings",
+    "proba_home_win": 0.047918890505276354
+  },
+  {
+    "date": "2025-08-30",
+    "home_team": "Sparks",
+    "away_team": "Fever",
+    "proba_home_win": 0.866478919728589
+  },
+  {
+    "date": "2025-08-31",
+    "home_team": "Sun",
+    "away_team": "Lynx",
+    "proba_home_win": 0.7952403661459747
+  },
+  {
+    "date": "2025-08-31",
+    "home_team": "Valkyries",
+    "away_team": "Mystics",
+    "proba_home_win": 0.5814703278784528
+  },
+  {
+    "date": "2025-08-31",
+    "home_team": "Storm",
+    "away_team": "Sky",
+    "proba_home_win": 0.956759515446798
+  },
+  {
+    "date": "2025-08-31",
+    "home_team": "Mercury",
+    "away_team": "Liberty",
+    "proba_home_win": 0.8882784822815842
+  },
+  {
+    "date": "2025-09-01",
+    "home_team": "Sparks",
+    "away_team": "Mystics",
+    "proba_home_win": 0.7653664297391536
+  },
+  {
+    "date": "2025-09-01",
+    "home_team": "Valkyries",
+    "away_team": "Fever",
+    "proba_home_win": 0.9730074910382934
+  },
+  {
+    "date": "2025-09-01",
+    "home_team": "Sun",
+    "away_team": "Dream",
+    "proba_home_win": 0.19415013007126433
+  },
+  {
+    "date": "2025-09-02",
+    "home_team": "Lynx",
+    "away_team": "Wings",
+    "proba_home_win": 0.3266727067792146
+  },
+  {
+    "date": "2025-09-02",
+    "home_team": "Storm",
+    "away_team": "Sparks",
+    "proba_home_win": 0.8419888517340255
+  },
+  {
+    "date": "2025-09-03",
+    "home_team": "Valkyries",
+    "away_team": "Liberty",
+    "proba_home_win": 0.9759364113022891
+  },
+  {
+    "date": "2025-09-03",
+    "home_team": "Mercury",
+    "away_team": "Fever",
+    "proba_home_win": 0.9348843331314328
+  },
+  {
+    "date": "2025-09-04",
+    "home_team": "Dream",
+    "away_team": "Sparks",
+    "proba_home_win": 0.07375728958603901
+  },
+  {
+    "date": "2025-09-04",
+    "home_team": "Sky",
+    "away_team": "Sun",
+    "proba_home_win": 0.15985717060322266
+  }
+]

@@ -134,6 +134,26 @@ def main() -> None:
     # Per-100 possessions approximation via minutes
     out['pts_per100'] = 100.0 * out['pts_sum'] / out['minutes_sum'] * 5.0
 
+    # Top-5 contributions by minutes and points (shares within team for the game)
+    def _top_k_share(series: pd.Series, k: int) -> float:
+        arr = pd.to_numeric(series, errors='coerce').fillna(0.0).to_numpy()
+        if arr.size == 0:
+            return float('nan')
+        arr_sorted = np.sort(arr)
+        top = float(np.nansum(arr_sorted[-k:]))
+        total = float(np.nansum(arr_sorted))
+        return float(top / total) if total > 0 else float('nan')
+
+    grp_raw = df.groupby(['game_id', 'team_id'])
+    mins_shares: List[float] = []
+    pts_shares: List[float] = []
+    for (gid, tid), g in grp_raw:
+        mins_shares.append(_top_k_share(g.get('minutes', pd.Series(dtype=float)), 5))
+        pts_shares.append(_top_k_share(g.get('PTS', pd.Series(dtype=float)), 5))
+
+    out['top5_minutes_share'] = mins_shares
+    out['top5_points_share'] = pts_shares
+
     dst = Path('data') / 'aggregated'
     dst.mkdir(parents=True, exist_ok=True)
     out_path = dst / 'team_match_stats.parquet'
