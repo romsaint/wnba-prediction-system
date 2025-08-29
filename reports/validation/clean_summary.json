@@ -1,9 +1,9 @@
 {
-  "input_rows": 905,
-  "clean_rows": 253,
-  "dropped_rows": 652,
+  "input_rows": 1007,
+  "clean_rows": 1007,
+  "dropped_rows": 0,
   "seasons": [
-    2020,
+    2022,
     2023,
     2024,
     2025

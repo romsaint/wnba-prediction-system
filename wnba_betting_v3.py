@@ -676,9 +676,9 @@ class WNBAEnsembleModelV3:
         except Exception as _e:
             self.iso_calibrator = None
             logger.warning(f"Isotonic calibration failed: {_e}")
-
+        
         self.is_trained = True
-
+        
         # Оценка моделей
         self._evaluate_models(X_scaled, y_winner)
     
@@ -809,7 +809,7 @@ class WNBAValidatorV3:
             
             # Прогноз победителя
             try:
-                winner_pred, home_prob, away_prob = model.predict_winner(features)
+            winner_pred, home_prob, away_prob = model.predict_winner(features)
             except ValueError:
                 # Совместимость: если модель возвращает также per_model_probs
                 winner_pred, home_prob, away_prob, _ = model.predict_winner(features)
@@ -1066,14 +1066,14 @@ class WNBABettingV3:
             
             # Определяем рекомендацию, если не сработал edge filter
             if recommendation is None:
-                if confidence_pct >= 80:
-                    recommendation = "🔥 СИЛЬНАЯ СТАВКА"
-                elif confidence_pct >= 70:
-                    recommendation = "⚡ ХОРОШАЯ СТАВКА"
-                elif confidence_pct >= 60:
-                    recommendation = "✅ СТАВКА"
-                else:
-                    recommendation = "⚠️ РИСКОВАННАЯ СТАВКА"
+            if confidence_pct >= 80:
+                recommendation = "🔥 СИЛЬНАЯ СТАВКА"
+            elif confidence_pct >= 70:
+                recommendation = "⚡ ХОРОШАЯ СТАВКА"
+            elif confidence_pct >= 60:
+                recommendation = "✅ СТАВКА"
+            else:
+                recommendation = "⚠️ РИСКОВАННАЯ СТАВКА"
             
             # Создаем подробное объяснение на основе фактического фаворита
             reason = self._create_reason_aligned_with_outcome(

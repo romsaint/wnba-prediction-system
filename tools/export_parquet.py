@@ -17,6 +17,7 @@ import os
 from pathlib import Path
 import logging
 import pandas as pd
+import sys
 
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
@@ -29,7 +30,14 @@ def _ensure_dir(p: Path) -> None:
 
 def export_matches_to_parquet(output_root: Path) -> int:
     """Load matches via DataForBetLoader and write Parquet partitioned by season (year)."""
-    from src.dataforbet_loader import DataForBetLoader  # local import
+    # Ensure src is importable when running from project root or tools/
+    try:
+        from src.dataforbet_loader import DataForBetLoader  # type: ignore
+    except Exception:
+        # Add project root and src to sys.path for reliable imports
+        sys.path.insert(0, str(Path(__file__).parent.parent))
+        sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
+        from src.dataforbet_loader import DataForBetLoader  # type: ignore
 
     loader = DataForBetLoader()
     data = loader.load_all_data()

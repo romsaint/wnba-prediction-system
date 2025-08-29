@@ -184,13 +184,13 @@
                   "name": "fieldGoalsAttempted",
                   "abbreviation": "FGA",
                   "displayValue": "2520",
-                  "rankDisplayValue": "7th"
+                  "rankDisplayValue": "9th"
                 },
                 {
                   "name": "fieldGoalsMade",
                   "abbreviation": "FGM",
                   "displayValue": "1145",
-                  "rankDisplayValue": "4th"
+                  "rankDisplayValue": "6th"
                 },
                 {
                   "name": "fieldGoalPct",
@@ -220,7 +220,7 @@
                   "name": "points",
                   "abbreviation": "PTS",
                   "displayValue": "3253",
-                  "rankDisplayValue": "1st"
+                  "rankDisplayValue": "2nd"
                 },
                 {
                   "name": "threePointPct",
@@ -232,7 +232,7 @@
                   "name": "threePointFieldGoalsAttempted",
                   "abbreviation": "3PA",
                   "displayValue": "1043",
-                  "rankDisplayValue": "2nd"
+                  "rankDisplayValue": "3rd"
                 },
                 {
                   "name": "threePointFieldGoalsMade",
@@ -522,7 +522,7 @@
                   "name": "rebounds",
                   "abbreviation": "REB",
                   "displayValue": "1273",
-                  "rankDisplayValue": "15th"
+                  "rankDisplayValue": "16th"
                 },
                 {
                   "name": "avgRebounds",
@@ -533,7 +533,7 @@
                   "name": "assists",
                   "abbreviation": "AST",
                   "displayValue": "730",
-                  "rankDisplayValue": "9th"
+                  "rankDisplayValue": "10th"
                 },
                 {
                   "name": "fieldGoalsAttempted",
@@ -569,7 +569,7 @@
                   "name": "freeThrowsMade",
                   "abbreviation": "FTM",
                   "displayValue": "632",
-                  "rankDisplayValue": "1st"
+                  "rankDisplayValue": "2nd"
                 },
                 {
                   "name": "points",
@@ -838,8 +838,8 @@
           },
           "tickets": [
             {
-              "summary": "Tickets as low as $26",
-              "numberAvailable": 631,
+              "summary": "Tickets as low as $27",
+              "numberAvailable": 571,
               "links": [
                 {
                   "href": "https://www.vividseats.com/new-york-liberty-tickets-barclays-center-8-28-2025--sports-wnba/production/5393512?wsUser=717"
@@ -936,13 +936,13 @@
                 ]
               },
               "details": "NY -12.5",
-              "overUnder": 162.5,
+              "overUnder": 164.5,
               "spread": -12.5,
               "awayTeamOdds": {
                 "favorite": false,
                 "underdog": true,
                 "moneyLine": 550,
-                "spreadOdds": -110.0,
+                "spreadOdds": -105.0,
                 "team": {
                   "id": "16",
                   "abbreviation": "WSH",
@@ -955,7 +955,7 @@
                 "favorite": true,
                 "underdog": false,
                 "moneyLine": -900,
-                "spreadOdds": -110.0,
+                "spreadOdds": -115.0,
                 "team": {
                   "id": "9",
                   "abbreviation": "NY",
@@ -1020,7 +1020,7 @@
                     "desktop",
                     "bets"
                   ],
-                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=2ff132b8-706d-4850-865a-fbb0dd2d9ecb&odds_numerator[0]=21&odds_denominator[0]=11",
+                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=2ff132b8-706d-4850-865a-fbb0dd2d9ecb&odds_numerator[0]=43&odds_denominator[0]=23",
                   "text": "Home Point Spread",
                   "shortText": "Home Point Spread",
                   "isExternal": true,
@@ -1044,7 +1044,7 @@
                     "desktop",
                     "bets"
                   ],
-                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=dc31543e-5a4a-42c4-80df-a2a62f4e24f7&odds_numerator[0]=21&odds_denominator[0]=11",
+                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=dc31543e-5a4a-42c4-80df-a2a62f4e24f7&odds_numerator[0]=41&odds_denominator[0]=21",
                   "text": "Away Point Spread",
                   "shortText": "Away Point Spread",
                   "isExternal": true,
@@ -1068,7 +1068,7 @@
                     "desktop",
                     "bets"
                   ],
-                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=3efcd474-8106-4a24-a3da-0b86765790e8&odds_numerator[0]=21&odds_denominator[0]=11",
+                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=da1ee958-f8e9-47f1-9e6a-d36cd43893cb&odds_numerator[0]=21&odds_denominator[0]=11",
                   "text": "Over Odds",
                   "shortText": "Over Odds",
                   "isExternal": true,
@@ -1081,7 +1081,7 @@
                       "gameId": 401736358,
                       "betSide": "over",
                       "betType": "straight",
-                      "betDetails": "Over:162.5"
+                      "betDetails": "Over:164.5"
                     }
                   }
                 },
@@ -1092,7 +1092,7 @@
                     "desktop",
                     "bets"
                   ],
-                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=48c14e95-672c-4f2c-9e2e-4aaa0710ff65&odds_numerator[0]=21&odds_denominator[0]=11",
+                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=dfb0d022-1fb2-417a-a819-c70b4564a9d1&odds_numerator[0]=21&odds_denominator[0]=11",
                   "text": "Under Odds",
                   "shortText": "Under Odds",
                   "isExternal": true,
@@ -1105,7 +1105,7 @@
                       "gameId": 401736358,
                       "betSide": "under",
                       "betType": "straight",
-                      "betDetails": "Under:162.5"
+                      "betDetails": "Under:164.5"
                     }
                   }
                 },
@@ -1138,11 +1138,11 @@
                   "id": "8655d82f-6581-4b02-86e5-44cb1b57929a",
                   "displayName": "The Sabrina Show",
                   "type": "PARLAY_PLUS",
-                  "odds": "+350",
+                  "odds": "+400",
                   "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/parlay-lounge/section/featured&featured_bet_id=8655d82f-6581-4b02-86e5-44cb1b57929a",
                   "startTime": "2025-08-28T23:00Z",
-                  "payoutText": "$10.00 pays $45.00",
-                  "displayOrder": 21,
+                  "payoutText": "$10.00 pays $50.00",
+                  "displayOrder": 28,
                   "locations": [
                     "FEATURED_BET_LOCATION_HOME",
                     "FEATURED_BET_LOCATION-PARLAY_LOUNGE",
@@ -1164,9 +1164,9 @@
                           "marketText": "S. Ionescu Total Rebounds",
                           "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
                           "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
-                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e/section/player_props&market_selection_id[0]=c99e463b-7ca6-41f5-adee-829bbd4416a3&odds_numerator[0]=13&odds_denominator[0]=9",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e/section/player_props&market_selection_id[0]=c99e463b-7ca6-41f5-adee-829bbd4416a3&odds_numerator[0]=3&odds_denominator[0]=2",
                           "link": {
-                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e/section/player_props&market_selection_id[0]=c99e463b-7ca6-41f5-adee-829bbd4416a3&odds_numerator[0]=13&odds_denominator[0]=9",
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e/section/player_props&market_selection_id[0]=c99e463b-7ca6-41f5-adee-829bbd4416a3&odds_numerator[0]=3&odds_denominator[0]=2",
                             "tracking": {
                               "campaign": "betting-integrations",
                               "tags": {
@@ -1264,11 +1264,11 @@
                   "id": "2a38e446-0ba9-45b7-b263-41442aa95496",
                   "displayName": "Get A Rebound",
                   "type": "PARLAY_PLUS",
-                  "odds": "+517",
+                  "odds": "+561",
                   "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/parlay-lounge/section/featured&featured_bet_id=2a38e446-0ba9-45b7-b263-41442aa95496",
                   "startTime": "2025-08-28T23:00Z",
-                  "payoutText": "$10.00 pays $61.71",
-                  "displayOrder": 92,
+                  "payoutText": "$10.00 pays $66.15",
+                  "displayOrder": 97,
                   "locations": [
                     "FEATURED_BET_LOCATION_HOME",
                     "FEATURED_BET_LOCATION-PARLAY_LOUNGE",
@@ -1345,9 +1345,9 @@
                           "marketText": "N. Collier Total Rebounds",
                           "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
                           "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
-                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=8e8dd0cb-948c-41d2-83fa-758abac158eb&odds_numerator[0]=12&odds_denominator[0]=7",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=8e8dd0cb-948c-41d2-83fa-758abac158eb&odds_numerator[0]=47&odds_denominator[0]=27",
                           "link": {
-                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=8e8dd0cb-948c-41d2-83fa-758abac158eb&odds_numerator[0]=12&odds_denominator[0]=7",
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=8e8dd0cb-948c-41d2-83fa-758abac158eb&odds_numerator[0]=47&odds_denominator[0]=27",
                             "tracking": {
                               "campaign": "betting-integrations",
                               "tags": {
@@ -1368,14 +1368,122 @@
                   }
                 },
                 {
+                  "id": "21641ad4-f10d-4655-a8f8-5acc320d1cb1",
+                  "displayName": "Fully Covered",
+                  "type": "PARLAY",
+                  "odds": "+667",
+                  "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/parlay-lounge/section/featured&featured_bet_id=21641ad4-f10d-4655-a8f8-5acc320d1cb1",
+                  "startTime": "2025-08-28T23:00Z",
+                  "payoutText": "$10.00 pays $76.65",
+                  "displayOrder": 99,
+                  "locations": [
+                    "FEATURED_BET_LOCATION_HOME",
+                    "FEATURED_BET_LOCATION-PARLAY_LOUNGE",
+                    "FEATURED_BET_LOCATION_COMPETITION"
+                  ],
+                  "legCount": 3,
+                  "events": [
+                    {
+                      "displayName": "WSH @ NY",
+                      "legs": [
+                        {
+                          "marketId": "5137add1-08f5-467a-b195-996153bafae4",
+                          "marketSelectionId": "2e9f911c-6f09-40f6-b4f5-1c08217d350e",
+                          "eventId": "401736358",
+                          "selectionText": "WSH Mystics +11.5",
+                          "type": "away_spread",
+                          "points": "+11.5",
+                          "startTime": "2025-08-28T23:00Z",
+                          "marketText": "Game Spread",
+                          "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
+                          "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=2e9f911c-6f09-40f6-b4f5-1c08217d350e&odds_numerator[0]=41&odds_denominator[0]=20",
+                          "link": {
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=2e9f911c-6f09-40f6-b4f5-1c08217d350e&odds_numerator[0]=41&odds_denominator[0]=20",
+                            "tracking": {
+                              "campaign": "betting-integrations",
+                              "tags": {
+                                "league": "wnba",
+                                "sport": "basketball",
+                                "gameId": 401736358,
+                                "betType": "straight"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "displayName": "CHI @ PHX",
+                      "legs": [
+                        {
+                          "marketId": "d037c349-7cd8-4f46-b4c9-52e347777c79",
+                          "marketSelectionId": "d79ecf6e-cb4a-48b5-bdc1-75d8ed91e88a",
+                          "eventId": "401736360",
+                          "selectionText": "CHI Sky +12.5",
+                          "type": "away_spread",
+                          "points": "+12.5",
+                          "startTime": "2025-08-29T02:00Z",
+                          "marketText": "Game Spread",
+                          "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
+                          "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/36ff748b-5971-4365-b6a7-87e6ebefaefe&market_selection_id[0]=d79ecf6e-cb4a-48b5-bdc1-75d8ed91e88a&odds_numerator[0]=43&odds_denominator[0]=23",
+                          "link": {
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/36ff748b-5971-4365-b6a7-87e6ebefaefe&market_selection_id[0]=d79ecf6e-cb4a-48b5-bdc1-75d8ed91e88a&odds_numerator[0]=43&odds_denominator[0]=23",
+                            "tracking": {
+                              "campaign": "betting-integrations",
+                              "tags": {
+                                "league": "wnba",
+                                "sport": "basketball",
+                                "gameId": 401736360,
+                                "betType": "straight"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "displayName": "SEA @ MIN",
+                      "legs": [
+                        {
+                          "marketId": "aa2d9aab-e2e5-439e-90b6-2d785289001f",
+                          "marketSelectionId": "ab56870d-95c7-4cfb-bed6-7e14c821cf58",
+                          "eventId": "401736359",
+                          "selectionText": "SEA Storm +8.5",
+                          "type": "away_spread",
+                          "points": "+8.5",
+                          "startTime": "2025-08-29T00:00Z",
+                          "marketText": "Game Spread",
+                          "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
+                          "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0&market_selection_id[0]=ab56870d-95c7-4cfb-bed6-7e14c821cf58&odds_numerator[0]=2&odds_denominator[0]=1",
+                          "link": {
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0&market_selection_id[0]=ab56870d-95c7-4cfb-bed6-7e14c821cf58&odds_numerator[0]=2&odds_denominator[0]=1",
+                            "tracking": {
+                              "campaign": "betting-integrations",
+                              "tags": {
+                                "league": "wnba",
+                                "sport": "basketball",
+                                "gameId": 401736359,
+                                "betType": "straight"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
                   "id": "ec53214d-9d9c-4f32-a563-00c6d7522ddf",
                   "displayName": "Rookie Showcase",
                   "type": "PARLAY_PLUS",
-                  "odds": "+475",
+                  "odds": "+500",
                   "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/parlay-lounge/section/featured&featured_bet_id=ec53214d-9d9c-4f32-a563-00c6d7522ddf",
                   "startTime": "2025-08-28T23:00Z",
-                  "payoutText": "$10.00 pays $57.50",
-                  "displayOrder": 96,
+                  "payoutText": "$10.00 pays $60.00",
+                  "displayOrder": 101,
                   "locations": [
                     "FEATURED_BET_LOCATION_HOME",
                     "FEATURED_BET_LOCATION-PARLAY_LOUNGE",
@@ -1397,9 +1505,9 @@
                           "marketText": "K. Iriafen Total Points",
                           "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
                           "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
-                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e/section/player_props&market_selection_id[0]=4e46d427-3a1a-4957-84bf-e37f2cff6dde&odds_numerator[0]=41&odds_denominator[0]=20",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e/section/player_props&market_selection_id[0]=4e46d427-3a1a-4957-84bf-e37f2cff6dde&odds_numerator[0]=2&odds_denominator[0]=1",
                           "link": {
-                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e/section/player_props&market_selection_id[0]=4e46d427-3a1a-4957-84bf-e37f2cff6dde&odds_numerator[0]=41&odds_denominator[0]=20",
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e/section/player_props&market_selection_id[0]=4e46d427-3a1a-4957-84bf-e37f2cff6dde&odds_numerator[0]=2&odds_denominator[0]=1",
                             "tracking": {
                               "campaign": "betting-integrations",
                               "tags": {
@@ -1422,9 +1530,9 @@
                           "marketText": "Game Spread",
                           "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
                           "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
-                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=2e9f911c-6f09-40f6-b4f5-1c08217d350e&odds_numerator[0]=2&odds_denominator[0]=1",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=2e9f911c-6f09-40f6-b4f5-1c08217d350e&odds_numerator[0]=41&odds_denominator[0]=20",
                           "link": {
-                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=2e9f911c-6f09-40f6-b4f5-1c08217d350e&odds_numerator[0]=2&odds_denominator[0]=1",
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=2e9f911c-6f09-40f6-b4f5-1c08217d350e&odds_numerator[0]=41&odds_denominator[0]=20",
                             "tracking": {
                               "campaign": "betting-integrations",
                               "tags": {
@@ -1473,11 +1581,11 @@
                   "id": "a4df66d8-adb2-46e1-ad14-6cf1ab3fa8a4",
                   "displayName": "May I Assist You",
                   "type": "PARLAY_PLUS",
-                  "odds": "+336",
+                  "odds": "+360",
                   "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/parlay-lounge/section/featured&featured_bet_id=a4df66d8-adb2-46e1-ad14-6cf1ab3fa8a4",
                   "startTime": "2025-08-28T23:00Z",
-                  "payoutText": "$10.00 pays $43.56",
-                  "displayOrder": 97,
+                  "payoutText": "$10.00 pays $46.00",
+                  "displayOrder": 102,
                   "locations": [
                     "FEATURED_BET_LOCATION_HOME",
                     "FEATURED_BET_LOCATION-PARLAY_LOUNGE",
@@ -1499,9 +1607,9 @@
                           "marketText": "S. Sutton Total Assists",
                           "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
                           "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
-                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e/section/player_props&market_selection_id[0]=2f6e00aa-0d2c-4b84-9060-de2411bf7bc0&odds_numerator[0]=53&odds_denominator[0]=33",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e/section/player_props&market_selection_id[0]=2f6e00aa-0d2c-4b84-9060-de2411bf7bc0&odds_numerator[0]=12&odds_denominator[0]=7",
                           "link": {
-                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e/section/player_props&market_selection_id[0]=2f6e00aa-0d2c-4b84-9060-de2411bf7bc0&odds_numerator[0]=53&odds_denominator[0]=33",
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e/section/player_props&market_selection_id[0]=2f6e00aa-0d2c-4b84-9060-de2411bf7bc0&odds_numerator[0]=12&odds_denominator[0]=7",
                             "tracking": {
                               "campaign": "betting-integrations",
                               "tags": {
@@ -1554,9 +1662,9 @@
                           "marketText": "S. Diggins Total Assists",
                           "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
                           "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
-                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=eda7ab98-ff02-4e91-bfd5-b0a3fad2a12d&odds_numerator[0]=63&odds_denominator[0]=43",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=eda7ab98-ff02-4e91-bfd5-b0a3fad2a12d&odds_numerator[0]=16&odds_denominator[0]=11",
                           "link": {
-                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=eda7ab98-ff02-4e91-bfd5-b0a3fad2a12d&odds_numerator[0]=63&odds_denominator[0]=43",
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=eda7ab98-ff02-4e91-bfd5-b0a3fad2a12d&odds_numerator[0]=16&odds_denominator[0]=11",
                             "tracking": {
                               "campaign": "betting-integrations",
                               "tags": {
@@ -1605,11 +1713,11 @@
                   "id": "7fa608de-980a-4b4c-8371-efa5195572aa",
                   "displayName": "20-Point Club",
                   "type": "PARLAY_PLUS",
-                  "odds": "+888",
+                  "odds": "+875",
                   "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/parlay-lounge/section/featured&featured_bet_id=7fa608de-980a-4b4c-8371-efa5195572aa",
                   "startTime": "2025-08-28T23:00Z",
-                  "payoutText": "$10.00 pays $98.80",
-                  "displayOrder": 101,
+                  "payoutText": "$10.00 pays $97.50",
+                  "displayOrder": 106,
                   "locations": [
                     "FEATURED_BET_LOCATION_HOME",
                     "FEATURED_BET_LOCATION-PARLAY_LOUNGE",
@@ -1661,9 +1769,9 @@
                           "marketText": "N. Collier Total Points",
                           "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
                           "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
-                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=bb58b798-c30f-4228-bd90-299e64224191&odds_numerator[0]=13&odds_denominator[0]=9",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=bb58b798-c30f-4228-bd90-299e64224191&odds_numerator[0]=17&odds_denominator[0]=12",
                           "link": {
-                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=bb58b798-c30f-4228-bd90-299e64224191&odds_numerator[0]=13&odds_denominator[0]=9",
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=bb58b798-c30f-4228-bd90-299e64224191&odds_numerator[0]=17&odds_denominator[0]=12",
                             "tracking": {
                               "campaign": "betting-integrations",
                               "tags": {
@@ -1783,7 +1891,7 @@
                 "home": {
                   "close": {
                     "line": "-12.5",
-                    "odds": "-110",
+                    "odds": "-115",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -1791,7 +1899,7 @@
                         "desktop",
                         "bets"
                       ],
-                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=2ff132b8-706d-4850-865a-fbb0dd2d9ecb&odds_numerator[0]=21&odds_denominator[0]=11",
+                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=2ff132b8-706d-4850-865a-fbb0dd2d9ecb&odds_numerator[0]=43&odds_denominator[0]=23",
                       "text": "Home Point Spread",
                       "shortText": "Home Point Spread",
                       "isExternal": true,
@@ -1817,7 +1925,7 @@
                 "away": {
                   "close": {
                     "line": "+12.5",
-                    "odds": "-110",
+                    "odds": "-105",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -1825,7 +1933,7 @@
                         "desktop",
                         "bets"
                       ],
-                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=dc31543e-5a4a-42c4-80df-a2a62f4e24f7&odds_numerator[0]=21&odds_denominator[0]=11",
+                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=dc31543e-5a4a-42c4-80df-a2a62f4e24f7&odds_numerator[0]=41&odds_denominator[0]=21",
                       "text": "Away Point Spread",
                       "shortText": "Away Point Spread",
                       "isExternal": true,
@@ -1854,7 +1962,7 @@
                 "shortDisplayName": "Total",
                 "over": {
                   "close": {
-                    "line": "o162.5",
+                    "line": "o164.5",
                     "odds": "-110",
                     "link": {
                       "language": "en-US",
@@ -1863,7 +1971,7 @@
                         "desktop",
                         "bets"
                       ],
-                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=3efcd474-8106-4a24-a3da-0b86765790e8&odds_numerator[0]=21&odds_denominator[0]=11",
+                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=da1ee958-f8e9-47f1-9e6a-d36cd43893cb&odds_numerator[0]=21&odds_denominator[0]=11",
                       "text": "Over Odds",
                       "shortText": "Over Odds",
                       "isExternal": true,
@@ -1876,7 +1984,7 @@
                           "gameId": 401736358,
                           "betSide": "over",
                           "betType": "straight",
-                          "betDetails": "Over:162.5"
+                          "betDetails": "Over:164.5"
                         }
                       }
                     }
@@ -1888,7 +1996,7 @@
                 },
                 "under": {
                   "close": {
-                    "line": "u162.5",
+                    "line": "u164.5",
                     "odds": "-110",
                     "link": {
                       "language": "en-US",
@@ -1897,7 +2005,7 @@
                         "desktop",
                         "bets"
                       ],
-                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=48c14e95-672c-4f2c-9e2e-4aaa0710ff65&odds_numerator[0]=21&odds_denominator[0]=11",
+                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=dfb0d022-1fb2-417a-a819-c70b4564a9d1&odds_numerator[0]=21&odds_denominator[0]=11",
                       "text": "Under Odds",
                       "shortText": "Under Odds",
                       "isExternal": true,
@@ -1910,7 +2018,7 @@
                           "gameId": 401736358,
                           "betSide": "under",
                           "betType": "straight",
-                          "betDetails": "Under:162.5"
+                          "betDetails": "Under:164.5"
                         }
                       }
                     }
@@ -2109,7 +2217,7 @@
                   "name": "rebounds",
                   "abbreviation": "REB",
                   "displayValue": "1262",
-                  "rankDisplayValue": "2nd"
+                  "rankDisplayValue": "19th"
                 },
                 {
                   "name": "avgRebounds",
@@ -2126,7 +2234,7 @@
                   "name": "fieldGoalsAttempted",
                   "abbreviation": "FGA",
                   "displayValue": "2522",
-                  "rankDisplayValue": "6th"
+                  "rankDisplayValue": "8th"
                 },
                 {
                   "name": "fieldGoalsMade",
@@ -2481,7 +2589,7 @@
                   "name": "fieldGoalsAttempted",
                   "abbreviation": "FGA",
                   "displayValue": "2704",
-                  "rankDisplayValue": "1st"
+                  "rankDisplayValue": "2nd"
                 },
                 {
                   "name": "fieldGoalsMade",
@@ -2773,8 +2881,8 @@
           },
           "tickets": [
             {
-              "summary": "Tickets as low as $39",
-              "numberAvailable": 104,
+              "summary": "Tickets as low as $48",
+              "numberAvailable": 101,
               "links": [
                 {
                   "href": "https://www.vividseats.com/minnesota-lynx-tickets-target-center-8-28-2025--sports-wnba/production/5393648?wsUser=717"
@@ -2847,7 +2955,7 @@
                 "favorite": false,
                 "underdog": true,
                 "moneyLine": 320,
-                "spreadOdds": -115.0,
+                "spreadOdds": -120.0,
                 "team": {
                   "id": "14",
                   "abbreviation": "SEA",
@@ -2860,7 +2968,7 @@
                 "favorite": true,
                 "underdog": false,
                 "moneyLine": -425,
-                "spreadOdds": -105.0,
+                "spreadOdds": 100.0,
                 "team": {
                   "id": "8",
                   "abbreviation": "MIN",
@@ -2925,7 +3033,7 @@
                     "desktop",
                     "bets"
                   ],
-                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0&market_selection_id[0]=c3dac7bf-71d9-4b22-8cd2-159b65e8aa6c&odds_numerator[0]=41&odds_denominator[0]=21",
+                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0&market_selection_id[0]=c3dac7bf-71d9-4b22-8cd2-159b65e8aa6c&odds_numerator[0]=2&odds_denominator[0]=1",
                   "text": "Home Point Spread",
                   "shortText": "Home Point Spread",
                   "isExternal": true,
@@ -2949,7 +3057,7 @@
                     "desktop",
                     "bets"
                   ],
-                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0&market_selection_id[0]=35724494-7ce4-4013-bbba-6b4592ffcfab&odds_numerator[0]=43&odds_denominator[0]=23",
+                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0&market_selection_id[0]=35724494-7ce4-4013-bbba-6b4592ffcfab&odds_numerator[0]=11&odds_denominator[0]=6",
                   "text": "Away Point Spread",
                   "shortText": "Away Point Spread",
                   "isExternal": true,
@@ -3090,7 +3198,7 @@
                   "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/parlay-lounge/section/featured&featured_bet_id=857e5b28-1a81-431c-a25f-83422399f9bc",
                   "startTime": "2025-08-29T00:00Z",
                   "payoutText": "$10.00 pays $110.00",
-                  "displayOrder": 20,
+                  "displayOrder": 27,
                   "locations": [
                     "FEATURED_BET_LOCATION_HOME",
                     "FEATURED_BET_LOCATION-PARLAY_LOUNGE",
@@ -3136,9 +3244,9 @@
                           "marketText": "N. Collier Total Points",
                           "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
                           "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
-                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=6d0104aa-03f6-4705-8165-4ba4b6625d04&odds_numerator[0]=24&odds_denominator[0]=5",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=6d0104aa-03f6-4705-8165-4ba4b6625d04&odds_numerator[0]=23&odds_denominator[0]=5",
                           "link": {
-                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=6d0104aa-03f6-4705-8165-4ba4b6625d04&odds_numerator[0]=24&odds_denominator[0]=5",
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=6d0104aa-03f6-4705-8165-4ba4b6625d04&odds_numerator[0]=23&odds_denominator[0]=5",
                             "tracking": {
                               "campaign": "betting-integrations",
                               "tags": {
@@ -3161,9 +3269,9 @@
                           "marketText": "N. Collier Total Rebounds",
                           "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
                           "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
-                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=915f1ad9-a47e-46ce-b64f-00de2969468f&odds_numerator[0]=29&odds_denominator[0]=10",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=915f1ad9-a47e-46ce-b64f-00de2969468f&odds_numerator[0]=3&odds_denominator[0]=1",
                           "link": {
-                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=915f1ad9-a47e-46ce-b64f-00de2969468f&odds_numerator[0]=29&odds_denominator[0]=10",
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=915f1ad9-a47e-46ce-b64f-00de2969468f&odds_numerator[0]=3&odds_denominator[0]=1",
                             "tracking": {
                               "campaign": "betting-integrations",
                               "tags": {
@@ -3187,11 +3295,11 @@
                   "id": "2a38e446-0ba9-45b7-b263-41442aa95496",
                   "displayName": "Get A Rebound",
                   "type": "PARLAY_PLUS",
-                  "odds": "+517",
+                  "odds": "+561",
                   "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/parlay-lounge/section/featured&featured_bet_id=2a38e446-0ba9-45b7-b263-41442aa95496",
                   "startTime": "2025-08-28T23:00Z",
-                  "payoutText": "$10.00 pays $61.71",
-                  "displayOrder": 92,
+                  "payoutText": "$10.00 pays $66.15",
+                  "displayOrder": 97,
                   "locations": [
                     "FEATURED_BET_LOCATION_HOME",
                     "FEATURED_BET_LOCATION-PARLAY_LOUNGE",
@@ -3268,9 +3376,9 @@
                           "marketText": "N. Collier Total Rebounds",
                           "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
                           "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
-                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=8e8dd0cb-948c-41d2-83fa-758abac158eb&odds_numerator[0]=12&odds_denominator[0]=7",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=8e8dd0cb-948c-41d2-83fa-758abac158eb&odds_numerator[0]=47&odds_denominator[0]=27",
                           "link": {
-                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=8e8dd0cb-948c-41d2-83fa-758abac158eb&odds_numerator[0]=12&odds_denominator[0]=7",
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=8e8dd0cb-948c-41d2-83fa-758abac158eb&odds_numerator[0]=47&odds_denominator[0]=27",
                             "tracking": {
                               "campaign": "betting-integrations",
                               "tags": {
@@ -3291,14 +3399,249 @@
                   }
                 },
                 {
+                  "id": "056ddc3f-4581-4767-a2f0-15cd7e0e093e",
+                  "displayName": "The Champ Is Here",
+                  "type": "PARLAY_PLUS",
+                  "odds": "+1800",
+                  "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/parlay-lounge/section/featured&featured_bet_id=056ddc3f-4581-4767-a2f0-15cd7e0e093e",
+                  "startTime": "2025-08-29T00:00Z",
+                  "payoutText": "$10.00 pays $190.00",
+                  "displayOrder": 98,
+                  "locations": [
+                    "FEATURED_BET_LOCATION_HOME",
+                    "FEATURED_BET_LOCATION-PARLAY_LOUNGE",
+                    "FEATURED_BET_LOCATION_COMPETITION"
+                  ],
+                  "legCount": 4,
+                  "events": [
+                    {
+                      "displayName": "SEA @ MIN",
+                      "legs": [
+                        {
+                          "marketId": "aa2d9aab-e2e5-439e-90b6-2d785289001f",
+                          "marketSelectionId": "54de38ee-8a1f-4552-9260-9f5fccb33d79",
+                          "eventId": "401736359",
+                          "selectionText": "MIN Lynx -8.5",
+                          "type": "home_spread",
+                          "points": "-8.5",
+                          "startTime": "2025-08-29T00:00Z",
+                          "marketText": "Game Spread",
+                          "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
+                          "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0&market_selection_id[0]=54de38ee-8a1f-4552-9260-9f5fccb33d79&odds_numerator[0]=11&odds_denominator[0]=6",
+                          "link": {
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0&market_selection_id[0]=54de38ee-8a1f-4552-9260-9f5fccb33d79&odds_numerator[0]=11&odds_denominator[0]=6",
+                            "tracking": {
+                              "campaign": "betting-integrations",
+                              "tags": {
+                                "league": "wnba",
+                                "sport": "basketball",
+                                "gameId": 401736359,
+                                "betType": "straight"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "marketId": "c011cd7c-ba3c-4a85-8f82-beb6ab0c91cd",
+                          "marketSelectionId": "8c5a8938-e391-4785-8f4c-c31788cc3940",
+                          "eventId": "401736359",
+                          "selectionText": "15+",
+                          "type": "list",
+                          "points": "15.0",
+                          "startTime": "2025-08-29T00:00Z",
+                          "marketText": "K. McBride Total Points",
+                          "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
+                          "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=8c5a8938-e391-4785-8f4c-c31788cc3940&odds_numerator[0]=41&odds_denominator[0]=21",
+                          "link": {
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=8c5a8938-e391-4785-8f4c-c31788cc3940&odds_numerator[0]=41&odds_denominator[0]=21",
+                            "tracking": {
+                              "campaign": "betting-integrations",
+                              "tags": {
+                                "league": "wnba",
+                                "sport": "basketball",
+                                "gameId": 401736359,
+                                "betType": "straight"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "marketId": "be4037b5-b76e-473d-ad61-0ab21baa2821",
+                          "marketSelectionId": "bb58b798-c30f-4228-bd90-299e64224191",
+                          "eventId": "401736359",
+                          "selectionText": "20+",
+                          "type": "list",
+                          "points": "20.0",
+                          "startTime": "2025-08-29T00:00Z",
+                          "marketText": "N. Collier Total Points",
+                          "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
+                          "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=bb58b798-c30f-4228-bd90-299e64224191&odds_numerator[0]=17&odds_denominator[0]=12",
+                          "link": {
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=bb58b798-c30f-4228-bd90-299e64224191&odds_numerator[0]=17&odds_denominator[0]=12",
+                            "tracking": {
+                              "campaign": "betting-integrations",
+                              "tags": {
+                                "league": "wnba",
+                                "sport": "basketball",
+                                "gameId": 401736359,
+                                "betType": "straight"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "marketId": "9c949497-ef08-4284-9ee7-b0d1cb5e938f",
+                          "marketSelectionId": "e0f3b0ea-d868-4ba5-8d65-47bc15b6489d",
+                          "eventId": "401736359",
+                          "selectionText": "10+",
+                          "type": "list",
+                          "points": "10.0",
+                          "startTime": "2025-08-29T00:00Z",
+                          "marketText": "C. Williams Total Assists",
+                          "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
+                          "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=e0f3b0ea-d868-4ba5-8d65-47bc15b6489d&odds_numerator[0]=25&odds_denominator[0]=4",
+                          "link": {
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=e0f3b0ea-d868-4ba5-8d65-47bc15b6489d&odds_numerator[0]=25&odds_denominator[0]=4",
+                            "tracking": {
+                              "campaign": "betting-integrations",
+                              "tags": {
+                                "league": "wnba",
+                                "sport": "basketball",
+                                "gameId": 401736359,
+                                "betType": "straight"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "icon": {
+                    "dark": "https://a.espncdn.com/i/espnbet/dark/sgp.png",
+                    "light": "https://a.espncdn.com/i/espnbet/sgp.png"
+                  }
+                },
+                {
+                  "id": "21641ad4-f10d-4655-a8f8-5acc320d1cb1",
+                  "displayName": "Fully Covered",
+                  "type": "PARLAY",
+                  "odds": "+667",
+                  "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/parlay-lounge/section/featured&featured_bet_id=21641ad4-f10d-4655-a8f8-5acc320d1cb1",
+                  "startTime": "2025-08-28T23:00Z",
+                  "payoutText": "$10.00 pays $76.65",
+                  "displayOrder": 99,
+                  "locations": [
+                    "FEATURED_BET_LOCATION_HOME",
+                    "FEATURED_BET_LOCATION-PARLAY_LOUNGE",
+                    "FEATURED_BET_LOCATION_COMPETITION"
+                  ],
+                  "legCount": 3,
+                  "events": [
+                    {
+                      "displayName": "WSH @ NY",
+                      "legs": [
+                        {
+                          "marketId": "5137add1-08f5-467a-b195-996153bafae4",
+                          "marketSelectionId": "2e9f911c-6f09-40f6-b4f5-1c08217d350e",
+                          "eventId": "401736358",
+                          "selectionText": "WSH Mystics +11.5",
+                          "type": "away_spread",
+                          "points": "+11.5",
+                          "startTime": "2025-08-28T23:00Z",
+                          "marketText": "Game Spread",
+                          "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
+                          "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=2e9f911c-6f09-40f6-b4f5-1c08217d350e&odds_numerator[0]=41&odds_denominator[0]=20",
+                          "link": {
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=2e9f911c-6f09-40f6-b4f5-1c08217d350e&odds_numerator[0]=41&odds_denominator[0]=20",
+                            "tracking": {
+                              "campaign": "betting-integrations",
+                              "tags": {
+                                "league": "wnba",
+                                "sport": "basketball",
+                                "gameId": 401736358,
+                                "betType": "straight"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "displayName": "CHI @ PHX",
+                      "legs": [
+                        {
+                          "marketId": "d037c349-7cd8-4f46-b4c9-52e347777c79",
+                          "marketSelectionId": "d79ecf6e-cb4a-48b5-bdc1-75d8ed91e88a",
+                          "eventId": "401736360",
+                          "selectionText": "CHI Sky +12.5",
+                          "type": "away_spread",
+                          "points": "+12.5",
+                          "startTime": "2025-08-29T02:00Z",
+                          "marketText": "Game Spread",
+                          "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
+                          "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/36ff748b-5971-4365-b6a7-87e6ebefaefe&market_selection_id[0]=d79ecf6e-cb4a-48b5-bdc1-75d8ed91e88a&odds_numerator[0]=43&odds_denominator[0]=23",
+                          "link": {
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/36ff748b-5971-4365-b6a7-87e6ebefaefe&market_selection_id[0]=d79ecf6e-cb4a-48b5-bdc1-75d8ed91e88a&odds_numerator[0]=43&odds_denominator[0]=23",
+                            "tracking": {
+                              "campaign": "betting-integrations",
+                              "tags": {
+                                "league": "wnba",
+                                "sport": "basketball",
+                                "gameId": 401736360,
+                                "betType": "straight"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "displayName": "SEA @ MIN",
+                      "legs": [
+                        {
+                          "marketId": "aa2d9aab-e2e5-439e-90b6-2d785289001f",
+                          "marketSelectionId": "ab56870d-95c7-4cfb-bed6-7e14c821cf58",
+                          "eventId": "401736359",
+                          "selectionText": "SEA Storm +8.5",
+                          "type": "away_spread",
+                          "points": "+8.5",
+                          "startTime": "2025-08-29T00:00Z",
+                          "marketText": "Game Spread",
+                          "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
+                          "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0&market_selection_id[0]=ab56870d-95c7-4cfb-bed6-7e14c821cf58&odds_numerator[0]=2&odds_denominator[0]=1",
+                          "link": {
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0&market_selection_id[0]=ab56870d-95c7-4cfb-bed6-7e14c821cf58&odds_numerator[0]=2&odds_denominator[0]=1",
+                            "tracking": {
+                              "campaign": "betting-integrations",
+                              "tags": {
+                                "league": "wnba",
+                                "sport": "basketball",
+                                "gameId": 401736359,
+                                "betType": "straight"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
                   "id": "e2b5a76a-b81a-4241-ab4c-7aefa4ade568",
                   "displayName": "A Storm Is Coming",
                   "type": "PARLAY_PLUS",
-                  "odds": "+10000",
+                  "odds": "+8000",
                   "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/parlay-lounge/section/featured&featured_bet_id=e2b5a76a-b81a-4241-ab4c-7aefa4ade568",
                   "startTime": "2025-08-29T00:00Z",
-                  "payoutText": "$10.00 pays $1010.00",
-                  "displayOrder": 95,
+                  "payoutText": "$10.00 pays $810.00",
+                  "displayOrder": 100,
                   "locations": [
                     "FEATURED_BET_LOCATION_HOME",
                     "FEATURED_BET_LOCATION-PARLAY_LOUNGE",
@@ -3370,9 +3713,9 @@
                           "marketText": "S. Diggins Total Assists",
                           "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
                           "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
-                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=0ff01fd5-491d-421a-ba5a-9b4c0f562b6c&odds_numerator[0]=7&odds_denominator[0]=1",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=0ff01fd5-491d-421a-ba5a-9b4c0f562b6c&odds_numerator[0]=15&odds_denominator[0]=2",
                           "link": {
-                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=0ff01fd5-491d-421a-ba5a-9b4c0f562b6c&odds_numerator[0]=7&odds_denominator[0]=1",
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=0ff01fd5-491d-421a-ba5a-9b4c0f562b6c&odds_numerator[0]=15&odds_denominator[0]=2",
                             "tracking": {
                               "campaign": "betting-integrations",
                               "tags": {
@@ -3420,11 +3763,11 @@
                   "id": "a4df66d8-adb2-46e1-ad14-6cf1ab3fa8a4",
                   "displayName": "May I Assist You",
                   "type": "PARLAY_PLUS",
-                  "odds": "+336",
+                  "odds": "+360",
                   "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/parlay-lounge/section/featured&featured_bet_id=a4df66d8-adb2-46e1-ad14-6cf1ab3fa8a4",
                   "startTime": "2025-08-28T23:00Z",
-                  "payoutText": "$10.00 pays $43.56",
-                  "displayOrder": 97,
+                  "payoutText": "$10.00 pays $46.00",
+                  "displayOrder": 102,
                   "locations": [
                     "FEATURED_BET_LOCATION_HOME",
                     "FEATURED_BET_LOCATION-PARLAY_LOUNGE",
@@ -3446,9 +3789,9 @@
                           "marketText": "S. Sutton Total Assists",
                           "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
                           "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
-                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e/section/player_props&market_selection_id[0]=2f6e00aa-0d2c-4b84-9060-de2411bf7bc0&odds_numerator[0]=53&odds_denominator[0]=33",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e/section/player_props&market_selection_id[0]=2f6e00aa-0d2c-4b84-9060-de2411bf7bc0&odds_numerator[0]=12&odds_denominator[0]=7",
                           "link": {
-                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e/section/player_props&market_selection_id[0]=2f6e00aa-0d2c-4b84-9060-de2411bf7bc0&odds_numerator[0]=53&odds_denominator[0]=33",
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e/section/player_props&market_selection_id[0]=2f6e00aa-0d2c-4b84-9060-de2411bf7bc0&odds_numerator[0]=12&odds_denominator[0]=7",
                             "tracking": {
                               "campaign": "betting-integrations",
                               "tags": {
@@ -3501,9 +3844,9 @@
                           "marketText": "S. Diggins Total Assists",
                           "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
                           "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
-                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=eda7ab98-ff02-4e91-bfd5-b0a3fad2a12d&odds_numerator[0]=63&odds_denominator[0]=43",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=eda7ab98-ff02-4e91-bfd5-b0a3fad2a12d&odds_numerator[0]=16&odds_denominator[0]=11",
                           "link": {
-                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=eda7ab98-ff02-4e91-bfd5-b0a3fad2a12d&odds_numerator[0]=63&odds_denominator[0]=43",
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=eda7ab98-ff02-4e91-bfd5-b0a3fad2a12d&odds_numerator[0]=16&odds_denominator[0]=11",
                             "tracking": {
                               "campaign": "betting-integrations",
                               "tags": {
@@ -3552,11 +3895,11 @@
                   "id": "7fa608de-980a-4b4c-8371-efa5195572aa",
                   "displayName": "20-Point Club",
                   "type": "PARLAY_PLUS",
-                  "odds": "+888",
+                  "odds": "+875",
                   "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/parlay-lounge/section/featured&featured_bet_id=7fa608de-980a-4b4c-8371-efa5195572aa",
                   "startTime": "2025-08-28T23:00Z",
-                  "payoutText": "$10.00 pays $98.80",
-                  "displayOrder": 101,
+                  "payoutText": "$10.00 pays $97.50",
+                  "displayOrder": 106,
                   "locations": [
                     "FEATURED_BET_LOCATION_HOME",
                     "FEATURED_BET_LOCATION-PARLAY_LOUNGE",
@@ -3608,9 +3951,9 @@
                           "marketText": "N. Collier Total Points",
                           "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
                           "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
-                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=bb58b798-c30f-4228-bd90-299e64224191&odds_numerator[0]=13&odds_denominator[0]=9",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=bb58b798-c30f-4228-bd90-299e64224191&odds_numerator[0]=17&odds_denominator[0]=12",
                           "link": {
-                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=bb58b798-c30f-4228-bd90-299e64224191&odds_numerator[0]=13&odds_denominator[0]=9",
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0/section/player_props&market_selection_id[0]=bb58b798-c30f-4228-bd90-299e64224191&odds_numerator[0]=17&odds_denominator[0]=12",
                             "tracking": {
                               "campaign": "betting-integrations",
                               "tags": {
@@ -3730,7 +4073,7 @@
                 "home": {
                   "close": {
                     "line": "-9.5",
-                    "odds": "-105",
+                    "odds": "EVEN",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -3738,7 +4081,7 @@
                         "desktop",
                         "bets"
                       ],
-                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0&market_selection_id[0]=c3dac7bf-71d9-4b22-8cd2-159b65e8aa6c&odds_numerator[0]=41&odds_denominator[0]=21",
+                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0&market_selection_id[0]=c3dac7bf-71d9-4b22-8cd2-159b65e8aa6c&odds_numerator[0]=2&odds_denominator[0]=1",
                       "text": "Home Point Spread",
                       "shortText": "Home Point Spread",
                       "isExternal": true,
@@ -3764,7 +4107,7 @@
                 "away": {
                   "close": {
                     "line": "+9.5",
-                    "odds": "-115",
+                    "odds": "-120",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -3772,7 +4115,7 @@
                         "desktop",
                         "bets"
                       ],
-                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0&market_selection_id[0]=35724494-7ce4-4013-bbba-6b4592ffcfab&odds_numerator[0]=43&odds_denominator[0]=23",
+                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0&market_selection_id[0]=35724494-7ce4-4013-bbba-6b4592ffcfab&odds_numerator[0]=11&odds_denominator[0]=6",
                       "text": "Away Point Spread",
                       "shortText": "Away Point Spread",
                       "isExternal": true,
@@ -4067,19 +4410,19 @@
                   "name": "assists",
                   "abbreviation": "AST",
                   "displayValue": "770",
-                  "rankDisplayValue": "6th"
+                  "rankDisplayValue": "7th"
                 },
                 {
                   "name": "fieldGoalsAttempted",
                   "abbreviation": "FGA",
                   "displayValue": "2550",
-                  "rankDisplayValue": "5th"
+                  "rankDisplayValue": "7th"
                 },
                 {
                   "name": "fieldGoalsMade",
                   "abbreviation": "FGM",
                   "displayValue": "1106",
-                  "rankDisplayValue": "8th"
+                  "rankDisplayValue": "9th"
                 },
                 {
                   "name": "fieldGoalPct",
@@ -4127,7 +4470,7 @@
                   "name": "threePointFieldGoalsMade",
                   "abbreviation": "3PM",
                   "displayValue": "344",
-                  "rankDisplayValue": "Tied-4th"
+                  "rankDisplayValue": "5th"
                 },
                 {
                   "name": "avgPoints",
@@ -4143,7 +4486,7 @@
                   "name": "threePointFieldGoalPct",
                   "abbreviation": "3P%",
                   "displayValue": "33.6",
-                  "rankDisplayValue": "Tied-1st"
+                  "rankDisplayValue": "1st"
                 }
               ],
               "records": [
@@ -4412,7 +4755,7 @@
                   "name": "rebounds",
                   "abbreviation": "REB",
                   "displayValue": "1329",
-                  "rankDisplayValue": "8th"
+                  "rankDisplayValue": "9th"
                 },
                 {
                   "name": "avgRebounds",
@@ -4435,7 +4778,7 @@
                   "name": "fieldGoalsMade",
                   "abbreviation": "FGM",
                   "displayValue": "1044",
-                  "rankDisplayValue": "11th"
+                  "rankDisplayValue": "12th"
                 },
                 {
                   "name": "fieldGoalPct",
@@ -4465,13 +4808,13 @@
                   "name": "points",
                   "abbreviation": "PTS",
                   "displayValue": "2809",
-                  "rankDisplayValue": "12th"
+                  "rankDisplayValue": "13th"
                 },
                 {
                   "name": "threePointPct",
                   "abbreviation": "3P%",
                   "displayValue": "32.9",
-                  "rankDisplayValue": "10th"
+                  "rankDisplayValue": "9th"
                 },
                 {
                   "name": "threePointFieldGoalsAttempted",
@@ -4728,7 +5071,7 @@
           "tickets": [
             {
               "summary": "Tickets as low as $9",
-              "numberAvailable": 552,
+              "numberAvailable": 435,
               "links": [
                 {
                   "href": "https://www.vividseats.com/phoenix-mercury-tickets-footprint-center-8-28-2025--sports-wnba/production/5394163?wsUser=717"
@@ -4843,7 +5186,7 @@
               "homeTeamOdds": {
                 "favorite": true,
                 "underdog": false,
-                "moneyLine": -1000,
+                "moneyLine": -900,
                 "spreadOdds": -115.0,
                 "team": {
                   "id": "11",
@@ -4862,7 +5205,7 @@
                     "bets",
                     "espn-bet"
                   ],
-                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/36ff748b-5971-4365-b6a7-87e6ebefaefe&market_selection_id[0]=ff3fe402-4555-483f-b1de-c1db4f1925af&odds_numerator[0]=11&odds_denominator[0]=10",
+                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/36ff748b-5971-4365-b6a7-87e6ebefaefe&market_selection_id[0]=ff3fe402-4555-483f-b1de-c1db4f1925af&odds_numerator[0]=10&odds_denominator[0]=9",
                   "text": "Home Bet",
                   "shortText": "Home Bet",
                   "isExternal": true,
@@ -4957,7 +5300,7 @@
                     "desktop",
                     "bets"
                   ],
-                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/36ff748b-5971-4365-b6a7-87e6ebefaefe&market_selection_id[0]=b3064a32-78b7-469d-9001-908d0fdefa69&odds_numerator[0]=41&odds_denominator[0]=21",
+                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/36ff748b-5971-4365-b6a7-87e6ebefaefe&market_selection_id[0]=b3064a32-78b7-469d-9001-908d0fdefa69&odds_numerator[0]=21&odds_denominator[0]=11",
                   "text": "Over Odds",
                   "shortText": "Over Odds",
                   "isExternal": true,
@@ -4981,7 +5324,7 @@
                     "desktop",
                     "bets"
                   ],
-                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/36ff748b-5971-4365-b6a7-87e6ebefaefe&market_selection_id[0]=bf362d4c-b90b-44a7-9459-3cab3f5fbea1&odds_numerator[0]=43&odds_denominator[0]=23",
+                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/36ff748b-5971-4365-b6a7-87e6ebefaefe&market_selection_id[0]=bf362d4c-b90b-44a7-9459-3cab3f5fbea1&odds_numerator[0]=21&odds_denominator[0]=11",
                   "text": "Under Odds",
                   "shortText": "Under Odds",
                   "isExternal": true,
@@ -5022,12 +5365,122 @@
                   }
                 }
               ],
+              "featuredBets": [
+                {
+                  "id": "21641ad4-f10d-4655-a8f8-5acc320d1cb1",
+                  "displayName": "Fully Covered",
+                  "type": "PARLAY",
+                  "odds": "+667",
+                  "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/parlay-lounge/section/featured&featured_bet_id=21641ad4-f10d-4655-a8f8-5acc320d1cb1",
+                  "startTime": "2025-08-28T23:00Z",
+                  "payoutText": "$10.00 pays $76.65",
+                  "displayOrder": 99,
+                  "locations": [
+                    "FEATURED_BET_LOCATION_HOME",
+                    "FEATURED_BET_LOCATION-PARLAY_LOUNGE",
+                    "FEATURED_BET_LOCATION_COMPETITION"
+                  ],
+                  "legCount": 3,
+                  "events": [
+                    {
+                      "displayName": "WSH @ NY",
+                      "legs": [
+                        {
+                          "marketId": "5137add1-08f5-467a-b195-996153bafae4",
+                          "marketSelectionId": "2e9f911c-6f09-40f6-b4f5-1c08217d350e",
+                          "eventId": "401736358",
+                          "selectionText": "WSH Mystics +11.5",
+                          "type": "away_spread",
+                          "points": "+11.5",
+                          "startTime": "2025-08-28T23:00Z",
+                          "marketText": "Game Spread",
+                          "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
+                          "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=2e9f911c-6f09-40f6-b4f5-1c08217d350e&odds_numerator[0]=41&odds_denominator[0]=20",
+                          "link": {
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/5ee818fd-b4cc-4ec0-80fd-e516d4b6426e&market_selection_id[0]=2e9f911c-6f09-40f6-b4f5-1c08217d350e&odds_numerator[0]=41&odds_denominator[0]=20",
+                            "tracking": {
+                              "campaign": "betting-integrations",
+                              "tags": {
+                                "league": "wnba",
+                                "sport": "basketball",
+                                "gameId": 401736358,
+                                "betType": "straight"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "displayName": "CHI @ PHX",
+                      "legs": [
+                        {
+                          "marketId": "d037c349-7cd8-4f46-b4c9-52e347777c79",
+                          "marketSelectionId": "d79ecf6e-cb4a-48b5-bdc1-75d8ed91e88a",
+                          "eventId": "401736360",
+                          "selectionText": "CHI Sky +12.5",
+                          "type": "away_spread",
+                          "points": "+12.5",
+                          "startTime": "2025-08-29T02:00Z",
+                          "marketText": "Game Spread",
+                          "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
+                          "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/36ff748b-5971-4365-b6a7-87e6ebefaefe&market_selection_id[0]=d79ecf6e-cb4a-48b5-bdc1-75d8ed91e88a&odds_numerator[0]=43&odds_denominator[0]=23",
+                          "link": {
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/36ff748b-5971-4365-b6a7-87e6ebefaefe&market_selection_id[0]=d79ecf6e-cb4a-48b5-bdc1-75d8ed91e88a&odds_numerator[0]=43&odds_denominator[0]=23",
+                            "tracking": {
+                              "campaign": "betting-integrations",
+                              "tags": {
+                                "league": "wnba",
+                                "sport": "basketball",
+                                "gameId": 401736360,
+                                "betType": "straight"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "displayName": "SEA @ MIN",
+                      "legs": [
+                        {
+                          "marketId": "aa2d9aab-e2e5-439e-90b6-2d785289001f",
+                          "marketSelectionId": "ab56870d-95c7-4cfb-bed6-7e14c821cf58",
+                          "eventId": "401736359",
+                          "selectionText": "SEA Storm +8.5",
+                          "type": "away_spread",
+                          "points": "+8.5",
+                          "startTime": "2025-08-29T00:00Z",
+                          "marketText": "Game Spread",
+                          "icon": "https://a.espncdn.com/i/espnbet/mybets_bball_icon.png",
+                          "iconDark": "https://a.espncdn.com/i/espnbet/dark/mybets_bball_icon.png",
+                          "url": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0&market_selection_id[0]=ab56870d-95c7-4cfb-bed6-7e14c821cf58&odds_numerator[0]=2&odds_denominator[0]=1",
+                          "link": {
+                            "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/29eede0b-d5e9-49b7-ac39-8db87a6dadc0&market_selection_id[0]=ab56870d-95c7-4cfb-bed6-7e14c821cf58&odds_numerator[0]=2&odds_denominator[0]=1",
+                            "tracking": {
+                              "campaign": "betting-integrations",
+                              "tags": {
+                                "league": "wnba",
+                                "sport": "basketball",
+                                "gameId": 401736359,
+                                "betType": "straight"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "moneyline": {
                 "displayName": "Moneyline",
                 "shortDisplayName": "ML",
                 "home": {
                   "close": {
-                    "odds": "-1000",
+                    "odds": "-900",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -5036,7 +5489,7 @@
                         "bets",
                         "espn-bet"
                       ],
-                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/36ff748b-5971-4365-b6a7-87e6ebefaefe&market_selection_id[0]=ff3fe402-4555-483f-b1de-c1db4f1925af&odds_numerator[0]=11&odds_denominator[0]=10",
+                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/36ff748b-5971-4365-b6a7-87e6ebefaefe&market_selection_id[0]=ff3fe402-4555-483f-b1de-c1db4f1925af&odds_numerator[0]=10&odds_denominator[0]=9",
                       "text": "Home Bet",
                       "shortText": "Home Bet",
                       "isExternal": true,
@@ -5168,7 +5621,7 @@
                 "over": {
                   "close": {
                     "line": "o164.5",
-                    "odds": "-105",
+                    "odds": "-110",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -5176,7 +5629,7 @@
                         "desktop",
                         "bets"
                       ],
-                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/36ff748b-5971-4365-b6a7-87e6ebefaefe&market_selection_id[0]=b3064a32-78b7-469d-9001-908d0fdefa69&odds_numerator[0]=41&odds_denominator[0]=21",
+                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/36ff748b-5971-4365-b6a7-87e6ebefaefe&market_selection_id[0]=b3064a32-78b7-469d-9001-908d0fdefa69&odds_numerator[0]=21&odds_denominator[0]=11",
                       "text": "Over Odds",
                       "shortText": "Over Odds",
                       "isExternal": true,
@@ -5202,7 +5655,7 @@
                 "under": {
                   "close": {
                     "line": "u164.5",
-                    "odds": "-115",
+                    "odds": "-110",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -5210,7 +5663,7 @@
                         "desktop",
                         "bets"
                       ],
-                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/36ff748b-5971-4365-b6a7-87e6ebefaefe&market_selection_id[0]=bf362d4c-b90b-44a7-9459-3cab3f5fbea1&odds_numerator[0]=43&odds_denominator[0]=23",
+                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/36ff748b-5971-4365-b6a7-87e6ebefaefe&market_selection_id[0]=bf362d4c-b90b-44a7-9459-3cab3f5fbea1&odds_numerator[0]=21&odds_denominator[0]=11",
                       "text": "Under Odds",
                       "shortText": "Under Odds",
                       "isExternal": true,
@@ -5421,84 +5874,84 @@
                 {
                   "name": "rebounds",
                   "abbreviation": "REB",
-                  "displayValue": "1346",
-                  "rankDisplayValue": "7th"
+                  "displayValue": "1389",
+                  "rankDisplayValue": "4th"
                 },
                 {
                   "name": "avgRebounds",
                   "abbreviation": "REB",
-                  "displayValue": "36.4"
+                  "displayValue": "36.6"
                 },
                 {
                   "name": "assists",
                   "abbreviation": "AST",
-                  "displayValue": "773",
-                  "rankDisplayValue": "5th"
+                  "displayValue": "793",
+                  "rankDisplayValue": "4th"
                 },
                 {
                   "name": "fieldGoalsAttempted",
                   "abbreviation": "FGA",
-                  "displayValue": "2480",
-                  "rankDisplayValue": "9th"
+                  "displayValue": "2555",
+                  "rankDisplayValue": "5th"
                 },
                 {
                   "name": "fieldGoalsMade",
                   "abbreviation": "FGM",
-                  "displayValue": "1085",
-                  "rankDisplayValue": "9th"
+                  "displayValue": "1115",
+                  "rankDisplayValue": "7th"
                 },
                 {
                   "name": "fieldGoalPct",
                   "abbreviation": "FG%",
-                  "displayValue": "43.8",
+                  "displayValue": "43.6",
                   "rankDisplayValue": "7th"
                 },
                 {
                   "name": "freeThrowPct",
                   "abbreviation": "FT%",
-                  "displayValue": "77.6",
+                  "displayValue": "77.7",
                   "rankDisplayValue": "7th"
                 },
                 {
                   "name": "freeThrowsAttempted",
                   "abbreviation": "FTA",
-                  "displayValue": "728",
+                  "displayValue": "741",
                   "rankDisplayValue": "4th"
                 },
                 {
                   "name": "freeThrowsMade",
                   "abbreviation": "FTM",
-                  "displayValue": "565",
-                  "rankDisplayValue": "Tied-6th"
+                  "displayValue": "576",
+                  "rankDisplayValue": "5th"
                 },
                 {
                   "name": "points",
                   "abbreviation": "PTS",
-                  "displayValue": "3079",
-                  "rankDisplayValue": "8th"
+                  "displayValue": "3154",
+                  "rankDisplayValue": "7th"
                 },
                 {
                   "name": "threePointPct",
                   "abbreviation": "3P%",
-                  "displayValue": "33.0",
-                  "rankDisplayValue": "9th"
+                  "displayValue": "32.7",
+                  "rankDisplayValue": "10th"
                 },
                 {
                   "name": "threePointFieldGoalsAttempted",
                   "abbreviation": "3PA",
-                  "displayValue": "1041",
-                  "rankDisplayValue": "3rd"
+                  "displayValue": "1065",
+                  "rankDisplayValue": "2nd"
                 },
                 {
                   "name": "threePointFieldGoalsMade",
                   "abbreviation": "3PM",
-                  "displayValue": "344",
-                  "rankDisplayValue": "Tied-4th"
+                  "displayValue": "348",
+                  "rankDisplayValue": "4th"
                 },
                 {
                   "name": "avgPoints",
                   "abbreviation": "PTS",
-                  "displayValue": "83.2"
+                  "displayValue": "83.0"
                 },
                 {
                   "name": "avgAssists",
@@ -5508,8 +5961,8 @@
                 {
                   "name": "threePointFieldGoalPct",
                   "abbreviation": "3P%",
-                  "displayValue": "33.0",
-                  "rankDisplayValue": "Tied-1st"
+                  "displayValue": "32.7",
+                  "rankDisplayValue": "2nd"
                 }
               ],
               "records": [
@@ -5538,8 +5991,8 @@
                   "abbreviation": "PTS",
                   "leaders": [
                     {
-                      "displayValue": "18.8",
-                      "value": 18.756755828857422,
+                      "displayValue": "18.7",
+                      "value": 18.657894134521484,
                       "athlete": {
                         "id": "3058901",
                         "fullName": "Allisha Gray",
@@ -5579,7 +6032,7 @@
                   "leaders": [
                     {
                       "displayValue": "7.2",
-                      "value": 7.243243217468262,
+                      "value": 7.210526466369629,
                       "athlete": {
                         "id": "3058895",
                         "fullName": "Brionna Jones",
@@ -5618,8 +6071,8 @@
                   "abbreviation": "AST",
                   "leaders": [
                     {
-                      "displayValue": "4.5",
-                      "value": 4.5,
+                      "displayValue": "4.6",
+                      "value": 4.592592716217041,
                       "athlete": {
                         "id": "4398674",
                         "fullName": "Rhyne Howard",
@@ -5658,8 +6111,8 @@
                   "abbreviation": "RAT",
                   "leaders": [
                     {
-                      "displayValue": "18.8 PPG, 5.4 RPG, 3.6 APG, 1.2 SPG, 0.4 BPG",
-                      "value": 31.231082916259766,
+                      "displayValue": "18.7 PPG, 5.4 RPG, 3.6 APG, 1.2 SPG, 0.4 BPG",
+                      "value": 30.92500114440918,
                       "athlete": {
                         "id": "3058901",
                         "fullName": "Allisha Gray",
@@ -5777,94 +6230,94 @@
                 {
                   "name": "rebounds",
                   "abbreviation": "REB",
-                  "displayValue": "1352",
-                  "rankDisplayValue": "8th"
+                  "displayValue": "1385",
+                  "rankDisplayValue": "5th"
                 },
                 {
                   "name": "avgRebounds",
                   "abbreviation": "REB",
-                  "displayValue": "35.6"
+                  "displayValue": "35.5"
                 },
                 {
                   "name": "assists",
                   "abbreviation": "AST",
-                  "displayValue": "760",
-                  "rankDisplayValue": "7th"
+                  "displayValue": "784",
+                  "rankDisplayValue": "5th"
                 },
                 {
                   "name": "fieldGoalsAttempted",
                   "abbreviation": "FGA",
-                  "displayValue": "2701",
-                  "rankDisplayValue": "2nd"
+                  "displayValue": "2776",
+                  "rankDisplayValue": "1st"
                 },
                 {
                   "name": "fieldGoalsMade",
                   "abbreviation": "FGM",
-                  "displayValue": "1132",
-                  "rankDisplayValue": "5th"
+                  "displayValue": "1170",
+                  "rankDisplayValue": "4th"
                 },
                 {
                   "name": "fieldGoalPct",
                   "abbreviation": "FG%",
-                  "displayValue": "41.9",
+                  "displayValue": "42.1",
                   "rankDisplayValue": "11th"
                 },
                 {
                   "name": "freeThrowPct",
                   "abbreviation": "FT%",
-                  "displayValue": "80.8",
+                  "displayValue": "80.7",
                   "rankDisplayValue": "4th"
                 },
                 {
                   "name": "freeThrowsAttempted",
                   "abbreviation": "FTA",
-                  "displayValue": "712",
+                  "displayValue": "729",
                   "rankDisplayValue": "5th"
                 },
                 {
                   "name": "freeThrowsMade",
                   "abbreviation": "FTM",
-                  "displayValue": "575",
+                  "displayValue": "588",
                   "rankDisplayValue": "4th"
                 },
                 {
                   "name": "points",
                   "abbreviation": "PTS",
-                  "displayValue": "3096",
-                  "rankDisplayValue": "7th"
+                  "displayValue": "3191",
+                  "rankDisplayValue": "6th"
                 },
                 {
                   "name": "threePointPct",
                   "abbreviation": "3P%",
-                  "displayValue": "31.4",
+                  "displayValue": "31.3",
                   "rankDisplayValue": "12th"
                 },
                 {
                   "name": "threePointFieldGoalsAttempted",
                   "abbreviation": "3PA",
-                  "displayValue": "819",
+                  "displayValue": "841",
                   "rankDisplayValue": "10th"
                 },
                 {
                   "name": "threePointFieldGoalsMade",
                   "abbreviation": "3PM",
-                  "displayValue": "257",
+                  "displayValue": "263",
                   "rankDisplayValue": "10th"
                 },
                 {
                   "name": "avgPoints",
                   "abbreviation": "PTS",
-                  "displayValue": "81.5"
+                  "displayValue": "81.8"
                 },
                 {
                   "name": "avgAssists",
                   "abbreviation": "AST",
-                  "displayValue": "20.0"
+                  "displayValue": "20.1"
                 },
                 {
                   "name": "threePointFieldGoalPct",
                   "abbreviation": "3P%",
-                  "displayValue": "31.4",
+                  "displayValue": "31.3",
                   "rankDisplayValue": "1st"
                 }
               ],
@@ -5894,8 +6347,8 @@
                   "abbreviation": "PTS",
                   "leaders": [
                     {
-                      "displayValue": "6.9",
-                      "value": 6.941176414489746,
+                      "displayValue": "7.4",
+                      "value": 7.371428489685059,
                       "athlete": {
                         "id": "4433807",
                         "fullName": "Aziaha James",
@@ -5934,8 +6387,8 @@
                   "abbreviation": "REB",
                   "leaders": [
                     {
-                      "displayValue": "5.4",
-                      "value": 5.441176414489746,
+                      "displayValue": "5.5",
+                      "value": 5.485714435577393,
                       "athlete": {
                         "id": "3142055",
                         "fullName": "Myisha Hines-Allen",
@@ -5974,8 +6427,8 @@
                   "abbreviation": "AST",
                   "leaders": [
                     {
-                      "displayValue": "2.8",
-                      "value": 2.7941176891326904,
+                      "displayValue": "2.7",
+                      "value": 2.7142856121063232,
                       "athlete": {
                         "id": "3142055",
                         "fullName": "Myisha Hines-Allen",
@@ -6014,8 +6467,8 @@
                   "abbreviation": "RAT",
                   "leaders": [
                     {
-                      "displayValue": "12.1 PPG, 4.7 RPG, 0.6 APG, 0.6 SPG, 0.6 BPG",
-                      "value": 19.979999542236328,
+                      "displayValue": "12.2 PPG, 4.5 RPG, 0.7 APG, 0.6 SPG, 0.6 BPG",
+                      "value": 20.102380752563477,
                       "athlete": {
                         "id": "4399415",
                         "fullName": "Maddy Siegrist",
@@ -6087,7 +6540,7 @@
           "tickets": [
             {
               "summary": "Tickets as low as $159",
-              "numberAvailable": 181,
+              "numberAvailable": 179,
               "links": [
                 {
                   "href": "https://www.vividseats.com/atlanta-dream-tickets-gateway-center-arena-at-college-park-8-29-2025--sports-wnba/production/5394147?wsUser=717"
@@ -6144,7 +6597,7 @@
               "awayTeamOdds": {
                 "favorite": false,
                 "underdog": true,
-                "moneyLine": 500,
+                "moneyLine": 550,
                 "spreadOdds": -110.0,
                 "team": {
                   "id": "3",
@@ -6157,7 +6610,7 @@
               "homeTeamOdds": {
                 "favorite": true,
                 "underdog": false,
-                "moneyLine": -900,
+                "moneyLine": -1000,
                 "spreadOdds": -110.0,
                 "team": {
                   "id": "20",
@@ -6176,7 +6629,7 @@
                     "bets",
                     "espn-bet"
                   ],
-                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/f586fef0-8726-4f3e-9b66-b75c2bb1875b&market_selection_id[0]=0bd39c33-fb09-4ea2-9cca-a396f6585952&odds_numerator[0]=10&odds_denominator[0]=9",
+                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/f586fef0-8726-4f3e-9b66-b75c2bb1875b&market_selection_id[0]=0bd39c33-fb09-4ea2-9cca-a396f6585952&odds_numerator[0]=11&odds_denominator[0]=10",
                   "text": "Home Bet",
                   "shortText": "Home Bet",
                   "isExternal": true,
@@ -6200,7 +6653,7 @@
                     "bets",
                     "espn-bet"
                   ],
-                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/f586fef0-8726-4f3e-9b66-b75c2bb1875b&market_selection_id[0]=b60d83d3-d67d-4fac-af64-f4490c969127&odds_numerator[0]=6&odds_denominator[0]=1",
+                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/f586fef0-8726-4f3e-9b66-b75c2bb1875b&market_selection_id[0]=b60d83d3-d67d-4fac-af64-f4490c969127&odds_numerator[0]=13&odds_denominator[0]=2",
                   "text": "Away Bet",
                   "shortText": "Away Bet",
                   "isExternal": true,
@@ -6341,7 +6794,7 @@
                 "shortDisplayName": "ML",
                 "home": {
                   "close": {
-                    "odds": "-900",
+                    "odds": "-1000",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -6350,7 +6803,7 @@
                         "bets",
                         "espn-bet"
                       ],
-                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/f586fef0-8726-4f3e-9b66-b75c2bb1875b&market_selection_id[0]=0bd39c33-fb09-4ea2-9cca-a396f6585952&odds_numerator[0]=10&odds_denominator[0]=9",
+                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/f586fef0-8726-4f3e-9b66-b75c2bb1875b&market_selection_id[0]=0bd39c33-fb09-4ea2-9cca-a396f6585952&odds_numerator[0]=11&odds_denominator[0]=10",
                       "text": "Home Bet",
                       "shortText": "Home Bet",
                       "isExternal": true,
@@ -6373,7 +6826,7 @@
                 },
                 "away": {
                   "close": {
-                    "odds": "+500",
+                    "odds": "+550",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -6382,7 +6835,7 @@
                         "bets",
                         "espn-bet"
                       ],
-                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/f586fef0-8726-4f3e-9b66-b75c2bb1875b&market_selection_id[0]=b60d83d3-d67d-4fac-af64-f4490c969127&odds_numerator[0]=6&odds_denominator[0]=1",
+                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/f586fef0-8726-4f3e-9b66-b75c2bb1875b&market_selection_id[0]=b60d83d3-d67d-4fac-af64-f4490c969127&odds_numerator[0]=13&odds_denominator[0]=2",
                       "text": "Away Bet",
                       "shortText": "Away Bet",
                       "isExternal": true,
@@ -6747,7 +7200,7 @@
                   "name": "assists",
                   "abbreviation": "AST",
                   "displayValue": "751",
-                  "rankDisplayValue": "8th"
+                  "rankDisplayValue": "9th"
                 },
                 {
                   "name": "fieldGoalsAttempted",
@@ -6759,7 +7212,7 @@
                   "name": "fieldGoalsMade",
                   "abbreviation": "FGM",
                   "displayValue": "1108",
-                  "rankDisplayValue": "7th"
+                  "rankDisplayValue": "8th"
                 },
                 {
                   "name": "fieldGoalPct",
@@ -6783,13 +7236,13 @@
                   "name": "freeThrowsMade",
                   "abbreviation": "FTM",
                   "displayValue": "569",
-                  "rankDisplayValue": "5th"
+                  "rankDisplayValue": "6th"
                 },
                 {
                   "name": "points",
                   "abbreviation": "PTS",
                   "displayValue": "3108",
-                  "rankDisplayValue": "6th"
+                  "rankDisplayValue": "8th"
                 },
                 {
                   "name": "threePointPct",
@@ -7091,7 +7544,7 @@
                   "name": "rebounds",
                   "abbreviation": "REB",
                   "displayValue": "1274",
-                  "rankDisplayValue": "14th"
+                  "rankDisplayValue": "16th"
                 },
                 {
                   "name": "avgRebounds",
@@ -7102,7 +7555,7 @@
                   "name": "assists",
                   "abbreviation": "AST",
                   "displayValue": "778",
-                  "rankDisplayValue": "4th"
+                  "rankDisplayValue": "6th"
                 },
                 {
                   "name": "fieldGoalsAttempted",
@@ -7138,13 +7591,13 @@
                   "name": "freeThrowsMade",
                   "abbreviation": "FTM",
                   "displayValue": "543",
-                  "rankDisplayValue": "8th"
+                  "rankDisplayValue": "9th"
                 },
                 {
                   "name": "points",
                   "abbreviation": "PTS",
                   "displayValue": "3242",
-                  "rankDisplayValue": "2nd"
+                  "rankDisplayValue": "3rd"
                 },
                 {
                   "name": "threePointPct",
@@ -7399,8 +7852,8 @@
           },
           "tickets": [
             {
-              "summary": "Tickets as low as $16",
-              "numberAvailable": 1812,
+              "summary": "Tickets as low as $14",
+              "numberAvailable": 1801,
               "links": [
                 {
                   "href": "https://www.vividseats.com/los-angeles-sparks-tickets-cryptocom-arena-8-29-2025--sports-wnba/production/5393550?wsUser=717"
@@ -7584,7 +8037,7 @@
                     "desktop",
                     "bets"
                   ],
-                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/b4090dbd-fa90-48aa-b059-33d35e04a304&market_selection_id[0]=778d11e1-4d32-4b4b-be09-c55d432dd3b1&odds_numerator[0]=21&odds_denominator[0]=11",
+                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/b4090dbd-fa90-48aa-b059-33d35e04a304&market_selection_id[0]=778d11e1-4d32-4b4b-be09-c55d432dd3b1&odds_numerator[0]=41&odds_denominator[0]=21",
                   "text": "Over Odds",
                   "shortText": "Over Odds",
                   "isExternal": true,
@@ -7608,7 +8061,7 @@
                     "desktop",
                     "bets"
                   ],
-                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/b4090dbd-fa90-48aa-b059-33d35e04a304&market_selection_id[0]=b7584e7a-789d-41ea-aaf2-b214db655cf9&odds_numerator[0]=21&odds_denominator[0]=11",
+                  "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/b4090dbd-fa90-48aa-b059-33d35e04a304&market_selection_id[0]=b7584e7a-789d-41ea-aaf2-b214db655cf9&odds_numerator[0]=43&odds_denominator[0]=23",
                   "text": "Under Odds",
                   "shortText": "Under Odds",
                   "isExternal": true,
@@ -7795,7 +8248,7 @@
                 "over": {
                   "close": {
                     "line": "o178.5",
-                    "odds": "-110",
+                    "odds": "-105",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -7803,7 +8256,7 @@
                         "desktop",
                         "bets"
                       ],
-                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/b4090dbd-fa90-48aa-b059-33d35e04a304&market_selection_id[0]=778d11e1-4d32-4b4b-be09-c55d432dd3b1&odds_numerator[0]=21&odds_denominator[0]=11",
+                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/b4090dbd-fa90-48aa-b059-33d35e04a304&market_selection_id[0]=778d11e1-4d32-4b4b-be09-c55d432dd3b1&odds_numerator[0]=41&odds_denominator[0]=21",
                       "text": "Over Odds",
                       "shortText": "Over Odds",
                       "isExternal": true,
@@ -7829,7 +8282,7 @@
                 "under": {
                   "close": {
                     "line": "u178.5",
-                    "odds": "-110",
+                    "odds": "-115",
                     "link": {
                       "language": "en-US",
                       "rel": [
@@ -7837,7 +8290,7 @@
                         "desktop",
                         "bets"
                       ],
-                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/b4090dbd-fa90-48aa-b059-33d35e04a304&market_selection_id[0]=b7584e7a-789d-41ea-aaf2-b214db655cf9&odds_numerator[0]=21&odds_denominator[0]=11",
+                      "href": "https://espnbet.app.link/integrations?%243p=a_espn&clr=espnbettingintegration&$canonical_url=/sport/basketball/organization/united-states/competition/wnba/event/b4090dbd-fa90-48aa-b059-33d35e04a304&market_selection_id[0]=b7584e7a-789d-41ea-aaf2-b214db655cf9&odds_numerator[0]=43&odds_denominator[0]=23",
                       "text": "Under Odds",
                       "shortText": "Under Odds",
                       "isExternal": true,
@@ -8048,8 +8501,8 @@
                 {
                   "name": "rebounds",
                   "abbreviation": "REB",
-                  "displayValue": "1164",
-                  "rankDisplayValue": "5th"
+                  "displayValue": "1196",
+                  "rankDisplayValue": "21st"
                 },
                 {
                   "name": "avgRebounds",
@@ -8059,83 +8512,83 @@
                 {
                   "name": "assists",
                   "abbreviation": "AST",
-                  "displayValue": "652",
+                  "displayValue": "674",
                   "rankDisplayValue": "13th"
                 },
                 {
                   "name": "fieldGoalsAttempted",
                   "abbreviation": "FGA",
-                  "displayValue": "2484",
-                  "rankDisplayValue": "8th"
+                  "displayValue": "2553",
+                  "rankDisplayValue": "6th"
                 },
                 {
                   "name": "fieldGoalsMade",
                   "abbreviation": "FGM",
-                  "displayValue": "1023",
-                  "rankDisplayValue": "12th"
+                  "displayValue": "1056",
+                  "rankDisplayValue": "11th"
                 },
                 {
                   "name": "fieldGoalPct",
                   "abbreviation": "FG%",
-                  "displayValue": "41.2",
+                  "displayValue": "41.4",
                   "rankDisplayValue": "12th"
                 },
                 {
                   "name": "freeThrowPct",
                   "abbreviation": "FT%",
-                  "displayValue": "79.2",
+                  "displayValue": "79.8",
                   "rankDisplayValue": "5th"
                 },
                 {
                   "name": "freeThrowsAttempted",
                   "abbreviation": "FTA",
-                  "displayValue": "660",
+                  "displayValue": "689",
                   "rankDisplayValue": "9th"
                 },
                 {
                   "name": "freeThrowsMade",
                   "abbreviation": "FTM",
-                  "displayValue": "523",
-                  "rankDisplayValue": "9th"
+                  "displayValue": "550",
+                  "rankDisplayValue": "8th"
                 },
                 {
                   "name": "points",
                   "abbreviation": "PTS",
-                  "displayValue": "2805",
-                  "rankDisplayValue": "13th"
+                  "displayValue": "2906",
+                  "rankDisplayValue": "11th"
                 },
                 {
                   "name": "threePointPct",
                   "abbreviation": "3P%",
-                  "displayValue": "30.6",
+                  "displayValue": "30.8",
                   "rankDisplayValue": "13th"
                 },
                 {
                   "name": "threePointFieldGoalsAttempted",
                   "abbreviation": "3PA",
-                  "displayValue": "770",
+                  "displayValue": "791",
                   "rankDisplayValue": "11th"
                 },
                 {
                   "name": "threePointFieldGoalsMade",
                   "abbreviation": "3PM",
-                  "displayValue": "236",
+                  "displayValue": "244",
                   "rankDisplayValue": "12th"
                 },
                 {
                   "name": "avgPoints",
                   "abbreviation": "PTS",
-                  "displayValue": "75.8"
+                  "displayValue": "76.5"
                 },
                 {
                   "name": "avgAssists",
                   "abbreviation": "AST",
-                  "displayValue": "17.6"
+                  "displayValue": "17.7"
                 },
                 {
                   "name": "threePointFieldGoalPct",
                   "abbreviation": "3P%",
-                  "displayValue": "30.6",
+                  "displayValue": "30.8",
                   "rankDisplayValue": "1st"
                 }
               ],
@@ -8165,8 +8618,8 @@
                   "abbreviation": "PTS",
                   "leaders": [
                     {
-                      "displayValue": "16.2",
-                      "value": 16.22222137451172,
+                      "displayValue": "16.3",
+                      "value": 16.2702693939209,
                       "athlete": {
                         "id": "918",
                         "fullName": "Tina Charles",
@@ -8205,8 +8658,8 @@
                   "abbreviation": "REB",
                   "leaders": [
                     {
-                      "displayValue": "6.4",
-                      "value": 6.382352828979492,
+                      "displayValue": "6.5",
+                      "value": 6.514285564422607,
                       "athlete": {
                         "id": "4684384",
                         "fullName": "Aneesah Morrow",
@@ -8245,8 +8698,8 @@
                   "abbreviation": "AST",
                   "leaders": [
                     {
-                      "displayValue": "4.1",
-                      "value": 4.0714287757873535,
+                      "displayValue": "4.0",
+                      "value": 4.0,
                       "athlete": {
                         "id": "3904576",
                         "fullName": "Marina Mabrey",
@@ -8285,8 +8738,8 @@
                   "abbreviation": "RAT",
                   "leaders": [
                     {
-                      "displayValue": "16.2 PPG, 5.9 RPG, 1.7 APG, 0.9 SPG, 0.4 BPG",
-                      "value": 24.8527774810791,
+                      "displayValue": "16.3 PPG, 5.9 RPG, 1.7 APG, 0.9 SPG, 0.5 BPG",
+                      "value": 24.986486434936523,
                       "athlete": {
                         "id": "918",
                         "fullName": "Tina Charles",
@@ -8405,7 +8858,7 @@
                   "name": "rebounds",
                   "abbreviation": "REB",
                   "displayValue": "1262",
-                  "rankDisplayValue": "2nd"
+                  "rankDisplayValue": "19th"
                 },
                 {
                   "name": "avgRebounds",
@@ -8422,7 +8875,7 @@
                   "name": "fieldGoalsAttempted",
                   "abbreviation": "FGA",
                   "displayValue": "2522",
-                  "rankDisplayValue": "6th"
+                  "rankDisplayValue": "8th"
                 },
                 {
                   "name": "fieldGoalsMade",
@@ -8719,8 +9172,8 @@
           },
           "tickets": [
             {
-              "summary": "Tickets as low as $14",
-              "numberAvailable": 378,
+              "summary": "Tickets as low as $13",
+              "numberAvailable": 359,
               "links": [
                 {
                   "href": "https://www.vividseats.com/connecticut-sun-tickets-mohegan-sun-arena-ct-8-30-2025--sports-wnba/production/5393496?wsUser=717"
@@ -8934,7 +9387,7 @@
                   "name": "rebounds",
                   "abbreviation": "REB",
                   "displayValue": "1305",
-                  "rankDisplayValue": "8th"
+                  "rankDisplayValue": "11th"
                 },
                 {
                   "name": "avgRebounds",
@@ -8981,13 +9434,13 @@
                   "name": "freeThrowsMade",
                   "abbreviation": "FTM",
                   "displayValue": "565",
-                  "rankDisplayValue": "Tied-6th"
+                  "rankDisplayValue": "7th"
                 },
                 {
                   "name": "points",
                   "abbreviation": "PTS",
                   "displayValue": "2898",
-                  "rankDisplayValue": "11th"
+                  "rankDisplayValue": "12th"
                 },
                 {
                   "name": "threePointPct",
@@ -9290,7 +9743,7 @@
                   "name": "rebounds",
                   "abbreviation": "REB",
                   "displayValue": "1273",
-                  "rankDisplayValue": "15th"
+                  "rankDisplayValue": "16th"
                 },
                 {
                   "name": "avgRebounds",
@@ -9301,7 +9754,7 @@
                   "name": "assists",
                   "abbreviation": "AST",
                   "displayValue": "730",
-                  "rankDisplayValue": "9th"
+                  "rankDisplayValue": "10th"
                 },
                 {
                   "name": "fieldGoalsAttempted",
@@ -9337,7 +9790,7 @@
                   "name": "freeThrowsMade",
                   "abbreviation": "FTM",
                   "displayValue": "632",
-                  "rankDisplayValue": "1st"
+                  "rankDisplayValue": "2nd"
                 },
                 {
                   "name": "points",
@@ -9600,7 +10053,7 @@
           "tickets": [
             {
               "summary": "Tickets as low as $59",
-              "numberAvailable": 355,
+              "numberAvailable": 327,
               "links": [
                 {
                   "href": "https://www.vividseats.com/golden-state-valkyries-tickets-chase-center-8-30-2025--sports-wnba/production/5393419?wsUser=717"
@@ -9816,7 +10269,7 @@
                   "name": "fieldGoalsAttempted",
                   "abbreviation": "FGA",
                   "displayValue": "2704",
-                  "rankDisplayValue": "1st"
+                  "rankDisplayValue": "2nd"
                 },
                 {
                   "name": "fieldGoalsMade",
@@ -10155,7 +10608,7 @@
                   "name": "rebounds",
                   "abbreviation": "REB",
                   "displayValue": "1329",
-                  "rankDisplayValue": "8th"
+                  "rankDisplayValue": "9th"
                 },
                 {
                   "name": "avgRebounds",
@@ -10178,7 +10631,7 @@
                   "name": "fieldGoalsMade",
                   "abbreviation": "FGM",
                   "displayValue": "1044",
-                  "rankDisplayValue": "11th"
+                  "rankDisplayValue": "12th"
                 },
                 {
                   "name": "fieldGoalPct",
@@ -10208,13 +10661,13 @@
                   "name": "points",
                   "abbreviation": "PTS",
                   "displayValue": "2809",
-                  "rankDisplayValue": "12th"
+                  "rankDisplayValue": "13th"
                 },
                 {
                   "name": "threePointPct",
                   "abbreviation": "3P%",
                   "displayValue": "32.9",
-                  "rankDisplayValue": "10th"
+                  "rankDisplayValue": "9th"
                 },
                 {
                   "name": "threePointFieldGoalsAttempted",
@@ -10457,8 +10910,8 @@
           },
           "tickets": [
             {
-              "summary": "Tickets as low as $22",
-              "numberAvailable": 1504,
+              "summary": "Tickets as low as $20",
+              "numberAvailable": 1412,
               "links": [
                 {
                   "href": "https://www.vividseats.com/seattle-storm-tickets-climate-pledge-arena-8-30-2025--sports-wnba/production/5393692?wsUser=717"
@@ -10653,19 +11106,19 @@
                   "name": "assists",
                   "abbreviation": "AST",
                   "displayValue": "770",
-                  "rankDisplayValue": "6th"
+                  "rankDisplayValue": "7th"
                 },
                 {
                   "name": "fieldGoalsAttempted",
                   "abbreviation": "FGA",
                   "displayValue": "2550",
-                  "rankDisplayValue": "5th"
+                  "rankDisplayValue": "7th"
                 },
                 {
                   "name": "fieldGoalsMade",
                   "abbreviation": "FGM",
                   "displayValue": "1106",
-                  "rankDisplayValue": "8th"
+                  "rankDisplayValue": "9th"
                 },
                 {
                   "name": "fieldGoalPct",
@@ -10713,7 +11166,7 @@
                   "name": "threePointFieldGoalsMade",
                   "abbreviation": "3PM",
                   "displayValue": "344",
-                  "rankDisplayValue": "Tied-4th"
+                  "rankDisplayValue": "5th"
                 },
                 {
                   "name": "avgPoints",
@@ -10729,7 +11182,7 @@
                   "name": "threePointFieldGoalPct",
                   "abbreviation": "3P%",
                   "displayValue": "33.6",
-                  "rankDisplayValue": "Tied-1st"
+                  "rankDisplayValue": "1st"
                 }
               ],
               "records": [
@@ -11015,13 +11468,13 @@
                   "name": "fieldGoalsAttempted",
                   "abbreviation": "FGA",
                   "displayValue": "2520",
-                  "rankDisplayValue": "7th"
+                  "rankDisplayValue": "9th"
                 },
                 {
                   "name": "fieldGoalsMade",
                   "abbreviation": "FGM",
                   "displayValue": "1145",
-                  "rankDisplayValue": "4th"
+                  "rankDisplayValue": "6th"
                 },
                 {
                   "name": "fieldGoalPct",
@@ -11051,7 +11504,7 @@
                   "name": "points",
                   "abbreviation": "PTS",
                   "displayValue": "3253",
-                  "rankDisplayValue": "1st"
+                  "rankDisplayValue": "2nd"
                 },
                 {
                   "name": "threePointPct",
@@ -11063,7 +11516,7 @@
                   "name": "threePointFieldGoalsAttempted",
                   "abbreviation": "3PA",
                   "displayValue": "1043",
-                  "rankDisplayValue": "2nd"
+                  "rankDisplayValue": "3rd"
                 },
                 {
                   "name": "threePointFieldGoalsMade",
@@ -11314,8 +11767,8 @@
           },
           "tickets": [
             {
-              "summary": "Tickets as low as $25",
-              "numberAvailable": 746,
+              "summary": "Tickets as low as $27",
+              "numberAvailable": 533,
               "links": [
                 {
                   "href": "https://www.vividseats.com/phoenix-mercury-tickets-footprint-center-8-30-2025--sports-wnba/production/5394164?wsUser=717"
@@ -11570,7 +12023,7 @@
                   "name": "assists",
                   "abbreviation": "AST",
                   "displayValue": "751",
-                  "rankDisplayValue": "8th"
+                  "rankDisplayValue": "9th"
                 },
                 {
                   "name": "fieldGoalsAttempted",
@@ -11582,7 +12035,7 @@
                   "name": "fieldGoalsMade",
                   "abbreviation": "FGM",
                   "displayValue": "1108",
-                  "rankDisplayValue": "7th"
+                  "rankDisplayValue": "8th"
                 },
                 {
                   "name": "fieldGoalPct",
@@ -11606,13 +12059,13 @@
                   "name": "freeThrowsMade",
                   "abbreviation": "FTM",
                   "displayValue": "569",
-                  "rankDisplayValue": "5th"
+                  "rankDisplayValue": "6th"
                 },
                 {
                   "name": "points",
                   "abbreviation": "PTS",
                   "displayValue": "3108",
-                  "rankDisplayValue": "6th"
+                  "rankDisplayValue": "8th"
                 },
                 {
                   "name": "threePointPct",
@@ -11914,7 +12367,7 @@
                   "name": "rebounds",
                   "abbreviation": "REB",
                   "displayValue": "1273",
-                  "rankDisplayValue": "15th"
+                  "rankDisplayValue": "16th"
                 },
                 {
                   "name": "avgRebounds",
@@ -11925,7 +12378,7 @@
                   "name": "assists",
                   "abbreviation": "AST",
                   "displayValue": "730",
-                  "rankDisplayValue": "9th"
+                  "rankDisplayValue": "10th"
                 },
                 {
                   "name": "fieldGoalsAttempted",
@@ -11961,7 +12414,7 @@
                   "name": "freeThrowsMade",
                   "abbreviation": "FTM",
                   "displayValue": "632",
-                  "rankDisplayValue": "1st"
+                  "rankDisplayValue": "2nd"
                 },
                 {
                   "name": "points",
@@ -12224,7 +12677,7 @@
           "tickets": [
             {
               "summary": "Tickets as low as $16",
-              "numberAvailable": 1004,
+              "numberAvailable": 1002,
               "links": [
                 {
                   "href": "https://www.vividseats.com/los-angeles-sparks-tickets-cryptocom-arena-8-31-2025--sports-wnba/production/5393558?wsUser=717"
@@ -12423,7 +12876,7 @@
                   "name": "rebounds",
                   "abbreviation": "REB",
                   "displayValue": "1305",
-                  "rankDisplayValue": "8th"
+                  "rankDisplayValue": "11th"
                 },
                 {
                   "name": "avgRebounds",
@@ -12470,13 +12923,13 @@
                   "name": "freeThrowsMade",
                   "abbreviation": "FTM",
                   "displayValue": "565",
-                  "rankDisplayValue": "Tied-6th"
+                  "rankDisplayValue": "7th"
                 },
                 {
                   "name": "points",
                   "abbreviation": "PTS",
                   "displayValue": "2898",
-                  "rankDisplayValue": "11th"
+                  "rankDisplayValue": "12th"
                 },
                 {
                   "name": "threePointPct",
@@ -12779,7 +13232,7 @@
                   "name": "rebounds",
                   "abbreviation": "REB",
                   "displayValue": "1274",
-                  "rankDisplayValue": "14th"
+                  "rankDisplayValue": "16th"
                 },
                 {
                   "name": "avgRebounds",
@@ -12790,7 +13243,7 @@
                   "name": "assists",
                   "abbreviation": "AST",
                   "displayValue": "778",
-                  "rankDisplayValue": "4th"
+                  "rankDisplayValue": "6th"
                 },
                 {
                   "name": "fieldGoalsAttempted",
@@ -12826,13 +13279,13 @@
                   "name": "freeThrowsMade",
                   "abbreviation": "FTM",
                   "displayValue": "543",
-                  "rankDisplayValue": "8th"
+                  "rankDisplayValue": "9th"
                 },
                 {
                   "name": "points",
                   "abbreviation": "PTS",
                   "displayValue": "3242",
-                  "rankDisplayValue": "2nd"
+                  "rankDisplayValue": "3rd"
                 },
                 {
                   "name": "threePointPct",
@@ -13287,8 +13740,8 @@
                 {
                   "name": "rebounds",
                   "abbreviation": "REB",
-                  "displayValue": "1164",
-                  "rankDisplayValue": "5th"
+                  "displayValue": "1196",
+                  "rankDisplayValue": "21st"
                 },
                 {
                   "name": "avgRebounds",
@@ -13298,83 +13751,83 @@
                 {
                   "name": "assists",
                   "abbreviation": "AST",
-                  "displayValue": "652",
+                  "displayValue": "674",
                   "rankDisplayValue": "13th"
                 },
                 {
                   "name": "fieldGoalsAttempted",
                   "abbreviation": "FGA",
-                  "displayValue": "2484",
-                  "rankDisplayValue": "8th"
+                  "displayValue": "2553",
+                  "rankDisplayValue": "6th"
                 },
                 {
                   "name": "fieldGoalsMade",
                   "abbreviation": "FGM",
-                  "displayValue": "1023",
-                  "rankDisplayValue": "12th"
+                  "displayValue": "1056",
+                  "rankDisplayValue": "11th"
                 },
                 {
                   "name": "fieldGoalPct",
                   "abbreviation": "FG%",
-                  "displayValue": "41.2",
+                  "displayValue": "41.4",
                   "rankDisplayValue": "12th"
                 },
                 {
                   "name": "freeThrowPct",
                   "abbreviation": "FT%",
-                  "displayValue": "79.2",
+                  "displayValue": "79.8",
                   "rankDisplayValue": "5th"
                 },
                 {
                   "name": "freeThrowsAttempted",
                   "abbreviation": "FTA",
-                  "displayValue": "660",
+                  "displayValue": "689",
                   "rankDisplayValue": "9th"
                 },
                 {
                   "name": "freeThrowsMade",
                   "abbreviation": "FTM",
-                  "displayValue": "523",
-                  "rankDisplayValue": "9th"
+                  "displayValue": "550",
+                  "rankDisplayValue": "8th"
                 },
                 {
                   "name": "points",
                   "abbreviation": "PTS",
-                  "displayValue": "2805",
-                  "rankDisplayValue": "13th"
+                  "displayValue": "2906",
+                  "rankDisplayValue": "11th"
                 },
                 {
                   "name": "threePointPct",
                   "abbreviation": "3P%",
-                  "displayValue": "30.6",
+                  "displayValue": "30.8",
                   "rankDisplayValue": "13th"
                 },
                 {
                   "name": "threePointFieldGoalsAttempted",
                   "abbreviation": "3PA",
-                  "displayValue": "770",
+                  "displayValue": "791",
                   "rankDisplayValue": "11th"
                 },
                 {
                   "name": "threePointFieldGoalsMade",
                   "abbreviation": "3PM",
-                  "displayValue": "236",
+                  "displayValue": "244",
                   "rankDisplayValue": "12th"
                 },
                 {
                   "name": "avgPoints",
                   "abbreviation": "PTS",
-                  "displayValue": "75.8"
+                  "displayValue": "76.5"
                 },
                 {
                   "name": "avgAssists",
                   "abbreviation": "AST",
-                  "displayValue": "17.6"
+                  "displayValue": "17.7"
                 },
                 {
                   "name": "threePointFieldGoalPct",
                   "abbreviation": "3P%",
-                  "displayValue": "30.6",
+                  "displayValue": "30.8",
                   "rankDisplayValue": "1st"
                 }
               ],
@@ -13404,8 +13857,8 @@
                   "abbreviation": "PTS",
                   "leaders": [
                     {
-                      "displayValue": "16.2",
-                      "value": 16.22222137451172,
+                      "displayValue": "16.3",
+                      "value": 16.2702693939209,
                       "athlete": {
                         "id": "918",
                         "fullName": "Tina Charles",
@@ -13444,8 +13897,8 @@
                   "abbreviation": "REB",
                   "leaders": [
                     {
-                      "displayValue": "6.4",
-                      "value": 6.382352828979492,
+                      "displayValue": "6.5",
+                      "value": 6.514285564422607,
                       "athlete": {
                         "id": "4684384",
                         "fullName": "Aneesah Morrow",
@@ -13484,8 +13937,8 @@
                   "abbreviation": "AST",
                   "leaders": [
                     {
-                      "displayValue": "4.1",
-                      "value": 4.0714287757873535,
+                      "displayValue": "4.0",
+                      "value": 4.0,
                       "athlete": {
                         "id": "3904576",
                         "fullName": "Marina Mabrey",
@@ -13524,8 +13977,8 @@
                   "abbreviation": "RAT",
                   "leaders": [
                     {
-                      "displayValue": "16.2 PPG, 5.9 RPG, 1.7 APG, 0.9 SPG, 0.4 BPG",
-                      "value": 24.8527774810791,
+                      "displayValue": "16.3 PPG, 5.9 RPG, 1.7 APG, 0.9 SPG, 0.5 BPG",
+                      "value": 24.986486434936523,
                       "athlete": {
                         "id": "918",
                         "fullName": "Tina Charles",
@@ -13643,84 +14096,84 @@
                 {
                   "name": "rebounds",
                   "abbreviation": "REB",
-                  "displayValue": "1346",
-                  "rankDisplayValue": "7th"
+                  "displayValue": "1389",
+                  "rankDisplayValue": "4th"
                 },
                 {
                   "name": "avgRebounds",
                   "abbreviation": "REB",
-                  "displayValue": "36.4"
+                  "displayValue": "36.6"
                 },
                 {
                   "name": "assists",
                   "abbreviation": "AST",
-                  "displayValue": "773",
-                  "rankDisplayValue": "5th"
+                  "displayValue": "793",
+                  "rankDisplayValue": "4th"
                 },
                 {
                   "name": "fieldGoalsAttempted",
                   "abbreviation": "FGA",
-                  "displayValue": "2480",
-                  "rankDisplayValue": "9th"
+                  "displayValue": "2555",
+                  "rankDisplayValue": "5th"
                 },
                 {
                   "name": "fieldGoalsMade",
                   "abbreviation": "FGM",
-                  "displayValue": "1085",
-                  "rankDisplayValue": "9th"
+                  "displayValue": "1115",
+                  "rankDisplayValue": "7th"
                 },
                 {
                   "name": "fieldGoalPct",
                   "abbreviation": "FG%",
-                  "displayValue": "43.8",
+                  "displayValue": "43.6",
                   "rankDisplayValue": "7th"
                 },
                 {
                   "name": "freeThrowPct",
                   "abbreviation": "FT%",
-                  "displayValue": "77.6",
+                  "displayValue": "77.7",
                   "rankDisplayValue": "7th"
                 },
                 {
                   "name": "freeThrowsAttempted",
                   "abbreviation": "FTA",
-                  "displayValue": "728",
+                  "displayValue": "741",
                   "rankDisplayValue": "4th"
                 },
                 {
                   "name": "freeThrowsMade",
                   "abbreviation": "FTM",
-                  "displayValue": "565",
-                  "rankDisplayValue": "Tied-6th"
+                  "displayValue": "576",
+                  "rankDisplayValue": "5th"
                 },
                 {
                   "name": "points",
                   "abbreviation": "PTS",
-                  "displayValue": "3079",
-                  "rankDisplayValue": "8th"
+                  "displayValue": "3154",
+                  "rankDisplayValue": "7th"
                 },
                 {
                   "name": "threePointPct",
                   "abbreviation": "3P%",
-                  "displayValue": "33.0",
-                  "rankDisplayValue": "9th"
+                  "displayValue": "32.7",
+                  "rankDisplayValue": "10th"
                 },
                 {
                   "name": "threePointFieldGoalsAttempted",
                   "abbreviation": "3PA",
-                  "displayValue": "1041",
-                  "rankDisplayValue": "3rd"
+                  "displayValue": "1065",
+                  "rankDisplayValue": "2nd"
                 },
                 {
                   "name": "threePointFieldGoalsMade",
                   "abbreviation": "3PM",
-                  "displayValue": "344",
-                  "rankDisplayValue": "Tied-4th"
+                  "displayValue": "348",
+                  "rankDisplayValue": "4th"
                 },
                 {
                   "name": "avgPoints",
                   "abbreviation": "PTS",
-                  "displayValue": "83.2"
+                  "displayValue": "83.0"
                 },
                 {
                   "name": "avgAssists",
@@ -13730,8 +14183,8 @@
                 {
                   "name": "threePointFieldGoalPct",
                   "abbreviation": "3P%",
-                  "displayValue": "33.0",
-                  "rankDisplayValue": "Tied-1st"
+                  "displayValue": "32.7",
+                  "rankDisplayValue": "2nd"
                 }
               ],
               "records": [
@@ -13760,8 +14213,8 @@
                   "abbreviation": "PTS",
                   "leaders": [
                     {
-                      "displayValue": "18.8",
-                      "value": 18.756755828857422,
+                      "displayValue": "18.7",
+                      "value": 18.657894134521484,
                       "athlete": {
                         "id": "3058901",
                         "fullName": "Allisha Gray",
@@ -13801,7 +14254,7 @@
                   "leaders": [
                     {
                       "displayValue": "7.2",
-                      "value": 7.243243217468262,
+                      "value": 7.210526466369629,
                       "athlete": {
                         "id": "3058895",
                         "fullName": "Brionna Jones",
@@ -13840,8 +14293,8 @@
                   "abbreviation": "AST",
                   "leaders": [
                     {
-                      "displayValue": "4.5",
-                      "value": 4.5,
+                      "displayValue": "4.6",
+                      "value": 4.592592716217041,
                       "athlete": {
                         "id": "4398674",
                         "fullName": "Rhyne Howard",
@@ -13880,8 +14333,8 @@
                   "abbreviation": "RAT",
                   "leaders": [
                     {
-                      "displayValue": "18.8 PPG, 5.4 RPG, 3.6 APG, 1.2 SPG, 0.4 BPG",
-                      "value": 31.231082916259766,
+                      "displayValue": "18.7 PPG, 5.4 RPG, 3.6 APG, 1.2 SPG, 0.4 BPG",
+                      "value": 30.92500114440918,
                       "athlete": {
                         "id": "3058901",
                         "fullName": "Allisha Gray",
@@ -14153,7 +14606,7 @@
                   "name": "rebounds",
                   "abbreviation": "REB",
                   "displayValue": "1262",
-                  "rankDisplayValue": "2nd"
+                  "rankDisplayValue": "19th"
                 },
                 {
                   "name": "avgRebounds",
@@ -14170,7 +14623,7 @@
                   "name": "fieldGoalsAttempted",
                   "abbreviation": "FGA",
                   "displayValue": "2522",
-                  "rankDisplayValue": "6th"
+                  "rankDisplayValue": "8th"
                 },
                 {
                   "name": "fieldGoalsMade",
@@ -14507,94 +14960,94 @@
                 {
                   "name": "rebounds",
                   "abbreviation": "REB",
-                  "displayValue": "1352",
-                  "rankDisplayValue": "8th"
+                  "displayValue": "1385",
+                  "rankDisplayValue": "5th"
                 },
                 {
                   "name": "avgRebounds",
                   "abbreviation": "REB",
-                  "displayValue": "35.6"
+                  "displayValue": "35.5"
                 },
                 {
                   "name": "assists",
                   "abbreviation": "AST",
-                  "displayValue": "760",
-                  "rankDisplayValue": "7th"
+                  "displayValue": "784",
+                  "rankDisplayValue": "5th"
                 },
                 {
                   "name": "fieldGoalsAttempted",
                   "abbreviation": "FGA",
-                  "displayValue": "2701",
-                  "rankDisplayValue": "2nd"
+                  "displayValue": "2776",
+                  "rankDisplayValue": "1st"
                 },
                 {
                   "name": "fieldGoalsMade",
                   "abbreviation": "FGM",
-                  "displayValue": "1132",
-                  "rankDisplayValue": "5th"
+                  "displayValue": "1170",
+                  "rankDisplayValue": "4th"
                 },
                 {
                   "name": "fieldGoalPct",
                   "abbreviation": "FG%",
-                  "displayValue": "41.9",
+                  "displayValue": "42.1",
                   "rankDisplayValue": "11th"
                 },
                 {
                   "name": "freeThrowPct",
                   "abbreviation": "FT%",
-                  "displayValue": "80.8",
+                  "displayValue": "80.7",
                   "rankDisplayValue": "4th"
                 },
                 {
                   "name": "freeThrowsAttempted",
                   "abbreviation": "FTA",
-                  "displayValue": "712",
+                  "displayValue": "729",
                   "rankDisplayValue": "5th"
                 },
                 {
                   "name": "freeThrowsMade",
                   "abbreviation": "FTM",
-                  "displayValue": "575",
+                  "displayValue": "588",
                   "rankDisplayValue": "4th"
                 },
                 {
                   "name": "points",
                   "abbreviation": "PTS",
-                  "displayValue": "3096",
-                  "rankDisplayValue": "7th"
+                  "displayValue": "3191",
+                  "rankDisplayValue": "6th"
                 },
                 {
                   "name": "threePointPct",
                   "abbreviation": "3P%",
-                  "displayValue": "31.4",
+                  "displayValue": "31.3",
                   "rankDisplayValue": "12th"
                 },
                 {
                   "name": "threePointFieldGoalsAttempted",
                   "abbreviation": "3PA",
-                  "displayValue": "819",
+                  "displayValue": "841",
                   "rankDisplayValue": "10th"
                 },
                 {
                   "name": "threePointFieldGoalsMade",
                   "abbreviation": "3PM",
-                  "displayValue": "257",
+                  "displayValue": "263",
                   "rankDisplayValue": "10th"
                 },
                 {
                   "name": "avgPoints",
                   "abbreviation": "PTS",
-                  "displayValue": "81.5"
+                  "displayValue": "81.8"
                 },
                 {
                   "name": "avgAssists",
                   "abbreviation": "AST",
-                  "displayValue": "20.0"
+                  "displayValue": "20.1"
                 },
                 {
                   "name": "threePointFieldGoalPct",
                   "abbreviation": "3P%",
-                  "displayValue": "31.4",
+                  "displayValue": "31.3",
                   "rankDisplayValue": "1st"
                 }
               ],
@@ -14624,8 +15077,8 @@
                   "abbreviation": "PTS",
                   "leaders": [
                     {
-                      "displayValue": "6.9",
-                      "value": 6.941176414489746,
+                      "displayValue": "7.4",
+                      "value": 7.371428489685059,
                       "athlete": {
                         "id": "4433807",
                         "fullName": "Aziaha James",
@@ -14664,8 +15117,8 @@
                   "abbreviation": "REB",
                   "leaders": [
                     {
-                      "displayValue": "5.4",
-                      "value": 5.441176414489746,
+                      "displayValue": "5.5",
+                      "value": 5.485714435577393,
                       "athlete": {
                         "id": "3142055",
                         "fullName": "Myisha Hines-Allen",
@@ -14704,8 +15157,8 @@
                   "abbreviation": "AST",
                   "leaders": [
                     {
-                      "displayValue": "2.8",
-                      "value": 2.7941176891326904,
+                      "displayValue": "2.7",
+                      "value": 2.7142856121063232,
                       "athlete": {
                         "id": "3142055",
                         "fullName": "Myisha Hines-Allen",
@@ -14744,8 +15197,8 @@
                   "abbreviation": "RAT",
                   "leaders": [
                     {
-                      "displayValue": "12.1 PPG, 4.7 RPG, 0.6 APG, 0.6 SPG, 0.6 BPG",
-                      "value": 19.979999542236328,
+                      "displayValue": "12.2 PPG, 4.5 RPG, 0.7 APG, 0.6 SPG, 0.6 BPG",
+                      "value": 20.102380752563477,
                       "athlete": {
                         "id": "4399415",
                         "fullName": "Maddy Siegrist",
@@ -15055,7 +15508,7 @@
                   "name": "fieldGoalsAttempted",
                   "abbreviation": "FGA",
                   "displayValue": "2704",
-                  "rankDisplayValue": "1st"
+                  "rankDisplayValue": "2nd"
                 },
                 {
                   "name": "fieldGoalsMade",
@@ -15405,7 +15858,7 @@
                   "name": "assists",
                   "abbreviation": "AST",
                   "displayValue": "751",
-                  "rankDisplayValue": "8th"
+                  "rankDisplayValue": "9th"
                 },
                 {
                   "name": "fieldGoalsAttempted",
@@ -15417,7 +15870,7 @@
                   "name": "fieldGoalsMade",
                   "abbreviation": "FGM",
                   "displayValue": "1108",
-                  "rankDisplayValue": "7th"
+                  "rankDisplayValue": "8th"
                 },
                 {
                   "name": "fieldGoalPct",
@@ -15441,13 +15894,13 @@
                   "name": "freeThrowsMade",
                   "abbreviation": "FTM",
                   "displayValue": "569",
-                  "rankDisplayValue": "5th"
+                  "rankDisplayValue": "6th"
                 },
                 {
                   "name": "points",
                   "abbreviation": "PTS",
                   "displayValue": "3108",
-                  "rankDisplayValue": "6th"
+                  "rankDisplayValue": "8th"
                 },
                 {
                   "name": "threePointPct",
@@ -15708,7 +16161,7 @@
           "tickets": [
             {
               "summary": "Tickets as low as $22",
-              "numberAvailable": 1383,
+              "numberAvailable": 1381,
               "links": [
                 {
                   "href": "https://www.vividseats.com/seattle-storm-tickets-climate-pledge-arena-9-1-2025--sports-wnba/production/5393693?wsUser=717"
@@ -15907,7 +16360,7 @@
                   "name": "rebounds",
                   "abbreviation": "REB",
                   "displayValue": "1305",
-                  "rankDisplayValue": "8th"
+                  "rankDisplayValue": "11th"
                 },
                 {
                   "name": "avgRebounds",
@@ -15954,13 +16407,13 @@
                   "name": "freeThrowsMade",
                   "abbreviation": "FTM",
                   "displayValue": "565",
-                  "rankDisplayValue": "Tied-6th"
+                  "rankDisplayValue": "7th"
                 },
                 {
                   "name": "points",
                   "abbreviation": "PTS",
                   "displayValue": "2898",
-                  "rankDisplayValue": "11th"
+                  "rankDisplayValue": "12th"
                 },
                 {
                   "name": "threePointPct",
@@ -16280,13 +16733,13 @@
                   "name": "fieldGoalsAttempted",
                   "abbreviation": "FGA",
                   "displayValue": "2520",
-                  "rankDisplayValue": "7th"
+                  "rankDisplayValue": "9th"
                 },
                 {
                   "name": "fieldGoalsMade",
                   "abbreviation": "FGM",
                   "displayValue": "1145",
-                  "rankDisplayValue": "4th"
+                  "rankDisplayValue": "6th"
                 },
                 {
                   "name": "fieldGoalPct",
@@ -16316,7 +16769,7 @@
                   "name": "points",
                   "abbreviation": "PTS",
                   "displayValue": "3253",
-                  "rankDisplayValue": "1st"
+                  "rankDisplayValue": "2nd"
                 },
                 {
                   "name": "threePointPct",
@@ -16328,7 +16781,7 @@
                   "name": "threePointFieldGoalsAttempted",
                   "abbreviation": "3PA",
                   "displayValue": "1043",
-                  "rankDisplayValue": "2nd"
+                  "rankDisplayValue": "3rd"
                 },
                 {
                   "name": "threePointFieldGoalsMade",
@@ -16573,7 +17026,7 @@
           "tickets": [
             {
               "summary": "Tickets as low as $31",
-              "numberAvailable": 962,
+              "numberAvailable": 964,
               "links": [
                 {
                   "href": "https://www.vividseats.com/golden-state-valkyries-tickets-chase-center-9-2-2025--sports-wnba/production/5393433?wsUser=717"
@@ -16798,19 +17251,19 @@
                   "name": "assists",
                   "abbreviation": "AST",
                   "displayValue": "770",
-                  "rankDisplayValue": "6th"
+                  "rankDisplayValue": "7th"
                 },
                 {
                   "name": "fieldGoalsAttempted",
                   "abbreviation": "FGA",
                   "displayValue": "2550",
-                  "rankDisplayValue": "5th"
+                  "rankDisplayValue": "7th"
                 },
                 {
                   "name": "fieldGoalsMade",
                   "abbreviation": "FGM",
                   "displayValue": "1106",
-                  "rankDisplayValue": "8th"
+                  "rankDisplayValue": "9th"
                 },
                 {
                   "name": "fieldGoalPct",
@@ -16858,7 +17311,7 @@
                   "name": "threePointFieldGoalsMade",
                   "abbreviation": "3PM",
                   "displayValue": "344",
-                  "rankDisplayValue": "Tied-4th"
+                  "rankDisplayValue": "5th"
                 },
                 {
                   "name": "avgPoints",
@@ -16874,7 +17327,7 @@
                   "name": "threePointFieldGoalPct",
                   "abbreviation": "3P%",
                   "displayValue": "33.6",
-                  "rankDisplayValue": "Tied-1st"
+                  "rankDisplayValue": "1st"
                 }
               ],
               "records": [
@@ -17143,7 +17596,7 @@
                   "name": "rebounds",
                   "abbreviation": "REB",
                   "displayValue": "1274",
-                  "rankDisplayValue": "14th"
+                  "rankDisplayValue": "16th"
                 },
                 {
                   "name": "avgRebounds",
@@ -17154,7 +17607,7 @@
                   "name": "assists",
                   "abbreviation": "AST",
                   "displayValue": "778",
-                  "rankDisplayValue": "4th"
+                  "rankDisplayValue": "6th"
                 },
                 {
                   "name": "fieldGoalsAttempted",
@@ -17190,13 +17643,13 @@
                   "name": "freeThrowsMade",
                   "abbreviation": "FTM",
                   "displayValue": "543",
-                  "rankDisplayValue": "8th"
+                  "rankDisplayValue": "9th"
                 },
                 {
                   "name": "points",
                   "abbreviation": "PTS",
                   "displayValue": "3242",
-                  "rankDisplayValue": "2nd"
+                  "rankDisplayValue": "3rd"
                 },
                 {
                   "name": "threePointPct",
@@ -17460,7 +17913,7 @@
           "tickets": [
             {
               "summary": "Tickets as low as $24",
-              "numberAvailable": 1982,
+              "numberAvailable": 1985,
               "links": [
                 {
                   "href": "https://www.vividseats.com/phoenix-mercury-tickets-footprint-center-9-2-2025--sports-wnba/production/5394166?wsUser=717"
@@ -17688,84 +18141,84 @@
                 {
                   "name": "rebounds",
                   "abbreviation": "REB",
-                  "displayValue": "1346",
-                  "rankDisplayValue": "7th"
+                  "displayValue": "1389",
+                  "rankDisplayValue": "4th"
                 },
                 {
                   "name": "avgRebounds",
                   "abbreviation": "REB",
-                  "displayValue": "36.4"
+                  "displayValue": "36.6"
                 },
                 {
                   "name": "assists",
                   "abbreviation": "AST",
-                  "displayValue": "773",
-                  "rankDisplayValue": "5th"
+                  "displayValue": "793",
+                  "rankDisplayValue": "4th"
                 },
                 {
                   "name": "fieldGoalsAttempted",
                   "abbreviation": "FGA",
-                  "displayValue": "2480",
-                  "rankDisplayValue": "9th"
+                  "displayValue": "2555",
+                  "rankDisplayValue": "5th"
                 },
                 {
                   "name": "fieldGoalsMade",
                   "abbreviation": "FGM",
-                  "displayValue": "1085",
-                  "rankDisplayValue": "9th"
+                  "displayValue": "1115",
+                  "rankDisplayValue": "7th"
                 },
                 {
                   "name": "fieldGoalPct",
                   "abbreviation": "FG%",
-                  "displayValue": "43.8",
+                  "displayValue": "43.6",
                   "rankDisplayValue": "7th"
                 },
                 {
                   "name": "freeThrowPct",
                   "abbreviation": "FT%",
-                  "displayValue": "77.6",
+                  "displayValue": "77.7",
                   "rankDisplayValue": "7th"
                 },
                 {
                   "name": "freeThrowsAttempted",
                   "abbreviation": "FTA",
-                  "displayValue": "728",
+                  "displayValue": "741",
                   "rankDisplayValue": "4th"
                 },
                 {
                   "name": "freeThrowsMade",
                   "abbreviation": "FTM",
-                  "displayValue": "565",
-                  "rankDisplayValue": "Tied-6th"
+                  "displayValue": "576",
+                  "rankDisplayValue": "5th"
                 },
                 {
                   "name": "points",
                   "abbreviation": "PTS",
-                  "displayValue": "3079",
-                  "rankDisplayValue": "8th"
+                  "displayValue": "3154",
+                  "rankDisplayValue": "7th"
                 },
                 {
                   "name": "threePointPct",
                   "abbreviation": "3P%",
-                  "displayValue": "33.0",
-                  "rankDisplayValue": "9th"
+                  "displayValue": "32.7",
+                  "rankDisplayValue": "10th"
                 },
                 {
                   "name": "threePointFieldGoalsAttempted",
                   "abbreviation": "3PA",
-                  "displayValue": "1041",
-                  "rankDisplayValue": "3rd"
+                  "displayValue": "1065",
+                  "rankDisplayValue": "2nd"
                 },
                 {
                   "name": "threePointFieldGoalsMade",
                   "abbreviation": "3PM",
-                  "displayValue": "344",
-                  "rankDisplayValue": "Tied-4th"
+                  "displayValue": "348",
+                  "rankDisplayValue": "4th"
                 },
                 {
                   "name": "avgPoints",
                   "abbreviation": "PTS",
-                  "displayValue": "83.2"
+                  "displayValue": "83.0"
                 },
                 {
                   "name": "avgAssists",
@@ -17775,8 +18228,8 @@
                 {
                   "name": "threePointFieldGoalPct",
                   "abbreviation": "3P%",
-                  "displayValue": "33.0",
-                  "rankDisplayValue": "Tied-1st"
+                  "displayValue": "32.7",
+                  "rankDisplayValue": "2nd"
                 }
               ],
               "records": [
@@ -17805,8 +18258,8 @@
                   "abbreviation": "PTS",
                   "leaders": [
                     {
-                      "displayValue": "18.8",
-                      "value": 18.756755828857422,
+                      "displayValue": "18.7",
+                      "value": 18.657894134521484,
                       "athlete": {
                         "id": "3058901",
                         "fullName": "Allisha Gray",
@@ -17846,7 +18299,7 @@
                   "leaders": [
                     {
                       "displayValue": "7.2",
-                      "value": 7.243243217468262,
+                      "value": 7.210526466369629,
                       "athlete": {
                         "id": "3058895",
                         "fullName": "Brionna Jones",
@@ -17885,8 +18338,8 @@
                   "abbreviation": "AST",
                   "leaders": [
                     {
-                      "displayValue": "4.5",
-                      "value": 4.5,
+                      "displayValue": "4.6",
+                      "value": 4.592592716217041,
                       "athlete": {
                         "id": "4398674",
                         "fullName": "Rhyne Howard",
@@ -17925,8 +18378,8 @@
                   "abbreviation": "RAT",
                   "leaders": [
                     {
-                      "displayValue": "18.8 PPG, 5.4 RPG, 3.6 APG, 1.2 SPG, 0.4 BPG",
-                      "value": 31.231082916259766,
+                      "displayValue": "18.7 PPG, 5.4 RPG, 3.6 APG, 1.2 SPG, 0.4 BPG",
+                      "value": 30.92500114440918,
                       "athlete": {
                         "id": "3058901",
                         "fullName": "Allisha Gray",
@@ -18056,7 +18509,7 @@
                   "name": "assists",
                   "abbreviation": "AST",
                   "displayValue": "751",
-                  "rankDisplayValue": "8th"
+                  "rankDisplayValue": "9th"
                 },
                 {
                   "name": "fieldGoalsAttempted",
@@ -18068,7 +18521,7 @@
                   "name": "fieldGoalsMade",
                   "abbreviation": "FGM",
                   "displayValue": "1108",
-                  "rankDisplayValue": "7th"
+                  "rankDisplayValue": "8th"
                 },
                 {
                   "name": "fieldGoalPct",
@@ -18092,13 +18545,13 @@
                   "name": "freeThrowsMade",
                   "abbreviation": "FTM",
                   "displayValue": "569",
-                  "rankDisplayValue": "5th"
+                  "rankDisplayValue": "6th"
                 },
                 {
                   "name": "points",
                   "abbreviation": "PTS",
                   "displayValue": "3108",
-                  "rankDisplayValue": "6th"
+                  "rankDisplayValue": "8th"
                 },
                 {
                   "name": "threePointPct",
@@ -18354,7 +18807,7 @@
           "tickets": [
             {
               "summary": "Tickets as low as $47",
-              "numberAvailable": 483,
+              "numberAvailable": 482,
               "links": [
                 {
                   "href": "https://www.vividseats.com/atlanta-dream-tickets-gateway-center-arena-at-college-park-9-3-2025--sports-wnba/production/5394156?wsUser=717"
@@ -18553,7 +19006,7 @@
                   "name": "rebounds",
                   "abbreviation": "REB",
                   "displayValue": "1329",
-                  "rankDisplayValue": "8th"
+                  "rankDisplayValue": "9th"
                 },
                 {
                   "name": "avgRebounds",
@@ -18576,7 +19029,7 @@
                   "name": "fieldGoalsMade",
                   "abbreviation": "FGM",
                   "displayValue": "1044",
-                  "rankDisplayValue": "11th"
+                  "rankDisplayValue": "12th"
                 },
                 {
                   "name": "fieldGoalPct",
@@ -18606,13 +19059,13 @@
                   "name": "points",
                   "abbreviation": "PTS",
                   "displayValue": "2809",
-                  "rankDisplayValue": "12th"
+                  "rankDisplayValue": "13th"
                 },
                 {
                   "name": "threePointPct",
                   "abbreviation": "3P%",
                   "displayValue": "32.9",
-                  "rankDisplayValue": "10th"
+                  "rankDisplayValue": "9th"
                 },
                 {
                   "name": "threePointFieldGoalsAttempted",
@@ -18907,8 +19360,8 @@
                 {
                   "name": "rebounds",
                   "abbreviation": "REB",
-                  "displayValue": "1164",
-                  "rankDisplayValue": "5th"
+                  "displayValue": "1196",
+                  "rankDisplayValue": "21st"
                 },
                 {
                   "name": "avgRebounds",
@@ -18918,83 +19371,83 @@
                 {
                   "name": "assists",
                   "abbreviation": "AST",
-                  "displayValue": "652",
+                  "displayValue": "674",
                   "rankDisplayValue": "13th"
                 },
                 {
                   "name": "fieldGoalsAttempted",
                   "abbreviation": "FGA",
-                  "displayValue": "2484",
-                  "rankDisplayValue": "8th"
+                  "displayValue": "2553",
+                  "rankDisplayValue": "6th"
                 },
                 {
                   "name": "fieldGoalsMade",
                   "abbreviation": "FGM",
-                  "displayValue": "1023",
-                  "rankDisplayValue": "12th"
+                  "displayValue": "1056",
+                  "rankDisplayValue": "11th"
                 },
                 {
                   "name": "fieldGoalPct",
                   "abbreviation": "FG%",
-                  "displayValue": "41.2",
+                  "displayValue": "41.4",
                   "rankDisplayValue": "12th"
                 },
                 {
                   "name": "freeThrowPct",
                   "abbreviation": "FT%",
-                  "displayValue": "79.2",
+                  "displayValue": "79.8",
                   "rankDisplayValue": "5th"
                 },
                 {
                   "name": "freeThrowsAttempted",
                   "abbreviation": "FTA",
-                  "displayValue": "660",
+                  "displayValue": "689",
                   "rankDisplayValue": "9th"
                 },
                 {
                   "name": "freeThrowsMade",
                   "abbreviation": "FTM",
-                  "displayValue": "523",
-                  "rankDisplayValue": "9th"
+                  "displayValue": "550",
+                  "rankDisplayValue": "8th"
                 },
                 {
                   "name": "points",
                   "abbreviation": "PTS",
-                  "displayValue": "2805",
-                  "rankDisplayValue": "13th"
+                  "displayValue": "2906",
+                  "rankDisplayValue": "11th"
                 },
                 {
                   "name": "threePointPct",
                   "abbreviation": "3P%",
-                  "displayValue": "30.6",
+                  "displayValue": "30.8",
                   "rankDisplayValue": "13th"
                 },
                 {
                   "name": "threePointFieldGoalsAttempted",
                   "abbreviation": "3PA",
-                  "displayValue": "770",
+                  "displayValue": "791",
                   "rankDisplayValue": "11th"
                 },
                 {
                   "name": "threePointFieldGoalsMade",
                   "abbreviation": "3PM",
-                  "displayValue": "236",
+                  "displayValue": "244",
                   "rankDisplayValue": "12th"
                 },
                 {
                   "name": "avgPoints",
                   "abbreviation": "PTS",
-                  "displayValue": "75.8"
+                  "displayValue": "76.5"
                 },
                 {
                   "name": "avgAssists",
                   "abbreviation": "AST",
-                  "displayValue": "17.6"
+                  "displayValue": "17.7"
                 },
                 {
                   "name": "threePointFieldGoalPct",
                   "abbreviation": "3P%",
-                  "displayValue": "30.6",
+                  "displayValue": "30.8",
                   "rankDisplayValue": "1st"
                 }
               ],
@@ -19024,8 +19477,8 @@
                   "abbreviation": "PTS",
                   "leaders": [
                     {
-                      "displayValue": "16.2",
-                      "value": 16.22222137451172,
+                      "displayValue": "16.3",
+                      "value": 16.2702693939209,
                       "athlete": {
                         "id": "918",
                         "fullName": "Tina Charles",
@@ -19064,8 +19517,8 @@
                   "abbreviation": "REB",
                   "leaders": [
                     {
-                      "displayValue": "6.4",
-                      "value": 6.382352828979492,
+                      "displayValue": "6.5",
+                      "value": 6.514285564422607,
                       "athlete": {
                         "id": "4684384",
                         "fullName": "Aneesah Morrow",
@@ -19104,8 +19557,8 @@
                   "abbreviation": "AST",
                   "leaders": [
                     {
-                      "displayValue": "4.1",
-                      "value": 4.0714287757873535,
+                      "displayValue": "4.0",
+                      "value": 4.0,
                       "athlete": {
                         "id": "3904576",
                         "fullName": "Marina Mabrey",
@@ -19144,8 +19597,8 @@
                   "abbreviation": "RAT",
                   "leaders": [
                     {
-                      "displayValue": "16.2 PPG, 5.9 RPG, 1.7 APG, 0.9 SPG, 0.4 BPG",
-                      "value": 24.8527774810791,
+                      "displayValue": "16.3 PPG, 5.9 RPG, 1.7 APG, 0.9 SPG, 0.5 BPG",
+                      "value": 24.986486434936523,
                       "athlete": {
                         "id": "918",
                         "fullName": "Tina Charles",
@@ -19218,7 +19671,7 @@
           "tickets": [
             {
               "summary": "Tickets as low as $8",
-              "numberAvailable": 1271,
+              "numberAvailable": 1269,
               "links": [
                 {
                   "href": "https://www.vividseats.com/chicago-sky-tickets-wintrust-arena-9-3-2025--sports-wnba/production/5393627?wsUser=717"

@@ -3,108 +3,216 @@
     "date": "2025-08-29",
     "home_team": "Liberty",
     "away_team": "Mystics",
-    "proba_home_win": 0.010909460122690425
+    "proba_home_win": 0.010909460122690425,
+    "elo_home_win_prob": 0.36920244216369547,
+    "elo_rating_diff": -93.05017527051405,
+    "rolling_5_win_rate_diff": -0.6,
+    "rolling_10_win_rate_diff": -0.30000000000000004,
+    "ewm_win_rate_diff": -0.4801731107691012,
+    "rest_days_diff": 3.0
   },
   {
     "date": "2025-08-29",
     "home_team": "Lynx",
     "away_team": "Storm",
-    "proba_home_win": 0.036721552542308765
+    "proba_home_win": 0.036721552542308765,
+    "elo_home_win_prob": 0.31661042215022595,
+    "elo_rating_diff": -133.65725776264776,
+    "rolling_5_win_rate_diff": -0.6,
+    "rolling_10_win_rate_diff": -0.5,
+    "ewm_win_rate_diff": -0.6856324106011016,
+    "rest_days_diff": 9.0
   },
   {
     "date": "2025-08-29",
     "home_team": "Mercury",
     "away_team": "Sky",
-    "proba_home_win": 0.707350272701899
+    "proba_home_win": 0.707350272701899,
+    "elo_home_win_prob": 0.5573873862795089,
+    "elo_rating_diff": 40.05333997396224,
+    "rolling_5_win_rate_diff": 0.2,
+    "rolling_10_win_rate_diff": 0.39999999999999997,
+    "ewm_win_rate_diff": 0.2047162503004074,
+    "rest_days_diff": -2.0
   },
   {
     "date": "2025-08-30",
     "home_team": "Dream",
     "away_team": "Wings",
-    "proba_home_win": 0.047918890505276354
+    "proba_home_win": 0.047918890505276354,
+    "elo_home_win_prob": 0.49970265255947405,
+    "elo_rating_diff": -0.2066181885631977,
+    "rolling_5_win_rate_diff": 0.4,
+    "rolling_10_win_rate_diff": 0.09999999999999998,
+    "ewm_win_rate_diff": 0.21998822938621743,
+    "rest_days_diff": 2.0
   },
   {
     "date": "2025-08-30",
     "home_team": "Sparks",
     "away_team": "Fever",
-    "proba_home_win": 0.866478919728589
+    "proba_home_win": 0.866478919728589,
+    "elo_home_win_prob": 0.6659215098055064,
+    "elo_rating_diff": 119.82981156238293,
+    "rolling_5_win_rate_diff": 0.2,
+    "rolling_10_win_rate_diff": 0.4,
+    "ewm_win_rate_diff": 0.11080234969267622,
+    "rest_days_diff": -6.0
   },
   {
     "date": "2025-08-31",
     "home_team": "Sun",
     "away_team": "Lynx",
-    "proba_home_win": 0.7952403661459747
+    "proba_home_win": 0.7952403661459747,
+    "elo_home_win_prob": 0.48648286593211315,
+    "elo_rating_diff": -9.394955998208388,
+    "rolling_5_win_rate_diff": 0.0,
+    "rolling_10_win_rate_diff": 0.09999999999999998,
+    "ewm_win_rate_diff": 0.1176260938445921,
+    "rest_days_diff": -2.0
   },
   {
     "date": "2025-08-31",
     "home_team": "Valkyries",
     "away_team": "Mystics",
-    "proba_home_win": 0.5814703278784528
+    "proba_home_win": 0.5814703278784528,
+    "elo_home_win_prob": 0.5612836634951137,
+    "elo_rating_diff": 42.79943817703088,
+    "rolling_5_win_rate_diff": -0.09999999999999998,
+    "rolling_10_win_rate_diff": 0.09999999999999998,
+    "ewm_win_rate_diff": -0.007706988468271447,
+    "rest_days_diff": -1803.0
   },
   {
     "date": "2025-08-31",
     "home_team": "Storm",
     "away_team": "Sky",
-    "proba_home_win": 0.956759515446798
+    "proba_home_win": 0.956759515446798,
+    "elo_home_win_prob": 0.7215764631189723,
+    "elo_rating_diff": 165.43056501214346,
+    "rolling_5_win_rate_diff": 0.8,
+    "rolling_10_win_rate_diff": 0.6000000000000001,
+    "ewm_win_rate_diff": 0.6517901216138853,
+    "rest_days_diff": -21.0
   },
   {
     "date": "2025-08-31",
     "home_team": "Mercury",
     "away_team": "Liberty",
-    "proba_home_win": 0.8882784822815842
+    "proba_home_win": 0.8882784822815842,
+    "elo_home_win_prob": 0.7236159994270146,
+    "elo_rating_diff": 167.19810475733175,
+    "rolling_5_win_rate_diff": 0.4,
+    "rolling_10_win_rate_diff": 0.6,
+    "ewm_win_rate_diff": 0.47310226982517634,
+    "rest_days_diff": -4.0
   },
   {
     "date": "2025-09-01",
     "home_team": "Sparks",
     "away_team": "Mystics",
-    "proba_home_win": 0.7653664297391536
+    "proba_home_win": 0.7653664297391536,
+    "elo_home_win_prob": 0.6182504170866482,
+    "elo_rating_diff": 83.7543387142698,
+    "rolling_5_win_rate_diff": -0.19999999999999996,
+    "rolling_10_win_rate_diff": 0.09999999999999998,
+    "ewm_win_rate_diff": -0.18463665131275775,
+    "rest_days_diff": -2.0
   },
   {
     "date": "2025-09-01",
     "home_team": "Valkyries",
     "away_team": "Fever",
-    "proba_home_win": 0.9730074910382934
+    "proba_home_win": 0.9730074910382934,
+    "elo_home_win_prob": 0.6115994650966077,
+    "elo_rating_diff": 78.874911025144,
+    "rolling_5_win_rate_diff": 0.3,
+    "rolling_10_win_rate_diff": 0.4,
+    "ewm_win_rate_diff": 0.2877320125371625,
+    "rest_days_diff": -1808.0
   },
   {
     "date": "2025-09-01",
     "home_team": "Sun",
     "away_team": "Dream",
-    "proba_home_win": 0.19415013007126433
+    "proba_home_win": 0.19415013007126433,
+    "elo_home_win_prob": 0.5801213469823249,
+    "elo_rating_diff": 56.1580205536427,
+    "rolling_5_win_rate_diff": -0.4,
+    "rolling_10_win_rate_diff": 0.0,
+    "ewm_win_rate_diff": -0.2771470096267876,
+    "rest_days_diff": -18.0
   },
   {
     "date": "2025-09-02",
     "home_team": "Lynx",
     "away_team": "Wings",
-    "proba_home_win": 0.3266727067792146
+    "proba_home_win": 0.3266727067792146,
+    "elo_home_win_prob": 0.5929475444537814,
+    "elo_rating_diff": 65.34635836328789,
+    "rolling_5_win_rate_diff": 0.0,
+    "rolling_10_win_rate_diff": 0.0,
+    "ewm_win_rate_diff": -0.1747848740851623,
+    "rest_days_diff": -14.0
   },
   {
     "date": "2025-09-02",
     "home_team": "Storm",
     "away_team": "Sparks",
-    "proba_home_win": 0.8419888517340255
+    "proba_home_win": 0.8419888517340255,
+    "elo_home_win_prob": 0.6607034028589673,
+    "elo_rating_diff": 115.77081581072912,
+    "rolling_5_win_rate_diff": 0.6,
+    "rolling_10_win_rate_diff": 0.4,
+    "ewm_win_rate_diff": 0.6246396816823108,
+    "rest_days_diff": -18.0
   },
   {
     "date": "2025-09-03",
     "home_team": "Valkyries",
     "away_team": "Liberty",
-    "proba_home_win": 0.9759364113022891
+    "proba_home_win": 0.9759364113022891,
+    "elo_home_win_prob": 0.6861138503275678,
+    "elo_rating_diff": 135.84961344754493,
+    "rolling_5_win_rate_diff": 0.5,
+    "rolling_10_win_rate_diff": 0.4,
+    "ewm_win_rate_diff": 0.47246612230082974,
+    "rest_days_diff": -1809.0
   },
   {
     "date": "2025-09-03",
     "home_team": "Mercury",
     "away_team": "Fever",
-    "proba_home_win": 0.9348843331314328
+    "proba_home_win": 0.9348843331314328,
+    "elo_home_win_prob": 0.6535084219314073,
+    "elo_rating_diff": 110.22340233493082,
+    "rolling_5_win_rate_diff": 0.2,
+    "rolling_10_win_rate_diff": 0.6,
+    "ewm_win_rate_diff": 0.2883681600615091,
+    "rest_days_diff": -5.0
   },
   {
     "date": "2025-09-04",
     "home_team": "Dream",
     "away_team": "Sparks",
-    "proba_home_win": 0.07375728958603901
+    "proba_home_win": 0.07375728958603901,
+    "elo_home_win_prob": 0.3821775321039594,
+    "elo_rating_diff": -83.43941850376973,
+    "rolling_5_win_rate_diff": 0.4,
+    "rolling_10_win_rate_diff": 0.0,
+    "ewm_win_rate_diff": 0.3337803745525889,
+    "rest_days_diff": 7.0
   },
   {
     "date": "2025-09-04",
     "home_team": "Sky",
     "away_team": "Sun",
-    "proba_home_win": 0.15985717060322266
+    "proba_home_win": 0.15985717060322266,
+    "elo_home_win_prob": 0.4678394258578489,
+    "elo_rating_diff": -22.378351251287313,
+    "rolling_5_win_rate_diff": -0.2,
+    "rolling_10_win_rate_diff": -0.2,
+    "ewm_win_rate_diff": -0.0837838048573758,
+    "rest_days_diff": 14.0
   }
 ]

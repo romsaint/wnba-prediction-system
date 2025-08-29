@@ -75,8 +75,8 @@ def validate_and_filter(df: pd.DataFrame) -> tuple[pd.DataFrame, Dict[str, Any]]
     )
 
     clean = df[mask_ok].copy()
-    # Normalize date to YYYY-MM-DD
-    clean['date'] = pd.to_datetime(clean['date'], errors='coerce').dt.strftime('%Y-%m-%d')
+    # Normalize date to YYYY-MM-DD from parsed source
+    clean['date'] = pd.to_datetime(clean['__date_parsed'], errors='coerce').dt.strftime('%Y-%m-%d')
 
     summary = {
         'input_rows': int(len(df)),

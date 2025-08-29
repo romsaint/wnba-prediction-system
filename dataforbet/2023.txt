@@ -1,13 +1,3 @@
-Поле	Значение
-Date	Дата проведения матча (Fri May 19 2023 — пятница, 19 мая 2023)
-Visitor/Neutral	Гостевая команда (Connecticut Sun)
-PTS	Очки, набранные гостевой командой (70)
-Home/Neutral	Домашняя команда (Indiana Fever)
-PTS	Очки, набранные домашней командой (61)
-Пустое поле (похоже на дополнительное разделение или пропуск)
-Notes	Примечания (Box Score — ссылка на подробную статистику, Commissioner's Cup Game — игра Кубка комиссионера)
-
-
 Date,Visitor/Neutral,PTS,Home/Neutral,PTS,,Notes
 Fri May 19 2023,Connecticut Sun,70,Indiana Fever,61,Box Score,Commissioner's Cup Game
 Fri May 19 2023,Phoenix Mercury,71,Los Angeles Sparks,94,Box Score,Commissioner's Cup Game

@@ -1,0 +1,22 @@
+# 2023-05-21: New York Liberty vs Indiana Fever
+
+## H2H summary (since 2022-01-01)
+- total_games: 3
+- home_wins (New York Liberty): 2
+- away_wins (Indiana Fever): 1
+- avg_home_pts: 90.0
+- avg_away_pts: 83.0
+- avg_margin_home: 7.0
+
+## Predictors
+- p_h2h_home: 0.667
+- p_form_home_adj: 0.750
+- weights: w_h2h=0.25, w_form=0.75
+- p_final_home: 0.729
+
+Actual winner: New York Liberty
+
+## H2H matches
+- 2022-05-13: New York Liberty 86 - 92 Indiana Fever
+- 2022-06-01: New York Liberty 87 - 74 Indiana Fever
+- 2022-06-10: Indiana Fever 83 - 97 New York Liberty

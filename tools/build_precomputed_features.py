@@ -4,6 +4,8 @@ from __future__ import annotations
 import os
 from pathlib import Path
 from typing import Dict, Any, List, Optional
+import argparse
+import time
 
 import pandas as pd
 import numpy as np
@@ -244,6 +246,15 @@ def merge_wehoop_into_matches(sdf: pd.DataFrame, season: int) -> pd.DataFrame:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description='Build precomputed WNBA features')
+    parser.add_argument('--season', type=int, help='Build only this season')
+    parser.add_argument('--min-season', type=int, help='Minimum season to include')
+    parser.add_argument('--max-season', type=int, help='Maximum season to include')
+    parser.add_argument('--disable-wehoop', action='store_true', help='Skip WeHoop enrichment')
+    parser.add_argument('--disable-odds', action='store_true', help='Skip Odds enrichment')
+    parser.add_argument('--batch-size', type=int, default=0, help='Cumulative batch size (0=all)')
+    args = parser.parse_args()
+
     clean_path = Path('data') / 'clean' / 'matches_clean.parquet'
     if not clean_path.exists():
         print('missing_clean_dataset')
@@ -253,6 +264,13 @@ def main() -> None:
         print('empty_clean_dataset')
         return
     # Normalize expected columns for the feature engineer
+    # Rebuild date from __date_parsed if missing/NaT
+    if 'date' not in df.columns or pd.to_datetime(df['date'], errors='coerce').isna().any():
+        if '__date_parsed' in df.columns:
+            df['date'] = pd.to_datetime(df['__date_parsed'], errors='coerce')
+        else:
+            df['date'] = pd.to_datetime(df['date'], errors='coerce')
+    df['date'] = pd.to_datetime(df['date'], errors='coerce')
     if 'home_pts' not in df.columns and 'home_score' in df.columns:
         df = df.rename(columns={'home_score': 'home_pts'})
     if 'away_pts' not in df.columns and 'away_score' in df.columns:
@@ -266,7 +284,13 @@ def main() -> None:
     out_dir = Path('data') / 'features'
     ensure_dir(out_dir)
 
-    seasons = sorted([int(x) for x in df['season'].dropna().unique().tolist()])
+    seasons_all = sorted([int(x) for x in df['season'].dropna().unique().tolist()])
+    # Apply season filters
+    if args.season is not None:
+        seasons = [args.season] if args.season in seasons_all else []
+    else:
+        seasons = [s for s in seasons_all if (args.min_season is None or s >= args.min_season) and (args.max_season is None or s <= args.max_season)]
+
     all_feats: List[pd.DataFrame] = []
     # Reasonable defaults to balance fidelity and compute
     engineer_cfg: Dict[str, Any] = {
@@ -276,27 +300,66 @@ def main() -> None:
     }
 
     for s in seasons:
-        sdf = df[df['season'] == s].copy().sort_values('date')
+        t0 = time.perf_counter()
+        sdf = df[df['season'] == s].copy()
+        sdf['date'] = pd.to_datetime(sdf['date'], errors='coerce')
+        sdf = sdf.dropna(subset=['date']).sort_values('date').reset_index(drop=True)
         if sdf.empty:
             continue
-        # Integrate wehoop season-level enrichments (team per-possession, advanced, player-advanced aggregated)
-        try:
-            sdf = merge_wehoop_into_matches(sdf, s)
-        except Exception as e:
-            print(f"wehoop_merge_error[{s}]: {e}")
-        # Attempt to load offline odds and attach basic implied probabilities before diffs
-        try:
-            from src.external_apis import ExternalAPIs  # type: ignore
-            api = ExternalAPIs()
-            odds_df = api.load_odds_dataframe() or None
-        except Exception:
-            odds_df = None
-        eng = WNBAFeatureEngineer(config=engineer_cfg)
-        feats = eng.create_features(sdf, odds_df=odds_df, require_target=True)
+        batch_size = max(0, args.batch_size or 0)
+        edges = [len(sdf)] if batch_size == 0 else list(range(batch_size, len(sdf)+batch_size, batch_size))
+        last_rows_written = 0
+
         feats_path = out_dir / f'features_{s}.parquet'
-        feats.to_parquet(feats_path, index=False)
-        print(str(feats_path))
-        all_feats.append(feats.assign(season=int(s)))
+        if feats_path.exists():
+            feats_path.unlink()
+
+        for edge in edges:
+            t_batch0 = time.perf_counter()
+            sdf_batch = sdf.iloc[:min(edge, len(sdf))].copy()
+
+            # Integrate wehoop season-level enrichments when enabled
+            if not args.disable_wehoop:
+                t_wehoop0 = time.perf_counter()
+                try:
+                    sdf_batch = merge_wehoop_into_matches(sdf_batch, s)
+                except Exception as e:
+                    print(f"wehoop_merge_error[{s}]: {e}")
+                print(f"[season {s}] wehoop_merge_seconds={time.perf_counter()-t_wehoop0:.3f}")
+
+            # Attempt to load offline odds when enabled
+            odds_df = None
+            if not args.disable_odds:
+                try:
+                    from src.external_apis import ExternalAPIs  # type: ignore
+                    api = ExternalAPIs()
+                    odds_df = api.load_odds_dataframe() or None
+                except Exception:
+                    odds_df = None
+
+            eng = WNBAFeatureEngineer(config=engineer_cfg)
+            t_feat0 = time.perf_counter()
+            feats_all = eng.create_features(sdf_batch, odds_df=odds_df, require_target=True)
+            print(f"[season {s}] create_features_seconds={time.perf_counter()-t_feat0:.3f}")
+
+            # Emit only newly created rows for this batch
+            feats = feats_all.iloc[last_rows_written:].copy()
+            last_rows_written = len(feats_all)
+            if feats.empty:
+                print(f"[season {s}] batch_rows=0 batch_seconds={time.perf_counter()-t_batch0:.3f}")
+                continue
+
+            if feats_path.exists():
+                existing = pd.read_parquet(feats_path)
+                out = pd.concat([existing, feats], ignore_index=True)
+                out.to_parquet(feats_path, index=False)
+            else:
+                feats.to_parquet(feats_path, index=False)
+
+            print(f"[season {s}] batch_rows={len(feats)} batch_seconds={time.perf_counter()-t_batch0:.3f}")
+
+        print(f"[season {s}] total_seconds={time.perf_counter()-t0:.3f}")
+        all_feats.append(pd.read_parquet(feats_path).assign(season=int(s)))
 
     if all_feats:
         all_df = pd.concat(all_feats, ignore_index=True)

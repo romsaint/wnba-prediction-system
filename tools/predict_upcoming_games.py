@@ -141,6 +141,50 @@ def _build_from_clean_history(upcoming: pd.DataFrame, feature_columns: List[str]
             ratings[away] = ra_new
         return ratings
     rows: List[Dict[str, Any]] = []
+
+    # Helper: recent head-to-head last N meetings prior to date
+    def compute_h2h_summary(cur_home: str, cur_away: str, upto_date: pd.Timestamp, n: int = 10) -> Dict[str, Any]:
+        try:
+            mask = (
+                ((hist['home_team'] == cur_home) & (hist['away_team'] == cur_away)) |
+                ((hist['home_team'] == cur_away) & (hist['away_team'] == cur_home))
+            ) & (hist['date'] < upto_date)
+            h2h = hist[mask].sort_values('date', ascending=False).head(n)
+            total = int(len(h2h))
+            wins_home_side = 0
+            wins_away_side = 0
+            margins: List[float] = []
+            lines: List[str] = []
+            for _, gm in h2h.sort_values('date', ascending=False).iterrows():
+                d = gm['date']
+                h = str(gm['home_team']); a = str(gm['away_team'])
+                hp = float(gm['home_pts']); ap = float(gm['away_pts'])
+                home_win = bool(gm['home_win']) if 'home_win' in gm else (hp > ap)
+                winner = h if home_win else a
+                margin = abs(hp - ap)
+                margins.append(margin)
+                if winner == cur_home:
+                    wins_home_side += 1
+                elif winner == cur_away:
+                    wins_away_side += 1
+                lines.append(f"{d.date()}: {winner} {max(hp, ap):.0f}-{min(hp, ap):.0f}")
+            avg_margin = float(np.mean(margins)) if margins else float('nan')
+            summary = {
+                'h2h_last_n_total': total,
+                'h2h_last_n_home_wins': wins_home_side,
+                'h2h_last_n_away_wins': wins_away_side,
+                'h2h_last_n_avg_margin': avg_margin,
+                'h2h_last_n_lines': lines,
+            }
+            return summary
+        except Exception:
+            return {
+                'h2h_last_n_total': 0,
+                'h2h_last_n_home_wins': 0,
+                'h2h_last_n_away_wins': 0,
+                'h2h_last_n_avg_margin': float('nan'),
+                'h2h_last_n_lines': [],
+            }
     for _, g in upcoming.iterrows():
         date_g = pd.to_datetime(g.get('date'), errors='coerce')
         home = map_team_name(g.get('home_team')); away = map_team_name(g.get('away_team'))
@@ -246,6 +290,19 @@ def _build_from_clean_history(upcoming: pd.DataFrame, feature_columns: List[str]
         set_if('home_rest_days', rd_home)
         set_if('away_rest_days', rd_away)
         set_if('rest_days_diff', rd_home - rd_away)
+
+        # Attach H2H summary for explanations only (not model features)
+        h2h = compute_h2h_summary(home, away, date_g, n=10)
+        row['h2h_last10_total'] = h2h['h2h_last_n_total']
+        row['h2h_last10_home_wins'] = h2h['h2h_last_n_home_wins']
+        row['h2h_last10_away_wins'] = h2h['h2h_last_n_away_wins']
+        row['h2h_last10_avg_margin'] = h2h['h2h_last_n_avg_margin']
+        # Keep a compact preview string for downstream report
+        preview = ''
+        if h2h['h2h_last_n_total'] > 0:
+            head_lines = h2h['h2h_last_n_lines'][:5]
+            preview = ' | '.join(head_lines)
+        row['h2h_last10_preview'] = preview
         rows.append(row)
     X = pd.DataFrame(rows)
     return X.reindex(columns=feature_columns, fill_value=0.0)
@@ -336,13 +393,30 @@ def main() -> None:
     if len(p) > 0 and np.allclose(p, p[0]):
         print('WARNING: Flat upcoming predictions detected:', float(p[0]))
     out_rows: List[Dict[str, Any]] = []
+    # Helper to safely pull feature signals for explanations
+    def get_val(idx: int, col: str, default: float = 0.0) -> float:
+        try:
+            if 0 <= idx < len(X) and col in X.columns and pd.notna(X.iloc[idx][col]):
+                return float(X.iloc[idx][col])
+        except Exception:
+            pass
+        return default
+
     for i, (_, r) in enumerate(sched.iterrows()):
-        out_rows.append({
+        row = {
             'date': str(r.get('date')),
             'home_team': r.get('home_team'),
             'away_team': r.get('away_team'),
             'proba_home_win': float(p[i]) if i < len(p) else None
-        })
+        }
+        # Attach key explanatory features if available
+        row['elo_home_win_prob'] = get_val(i, 'elo_home_win_prob', default=np.nan)
+        row['elo_rating_diff'] = get_val(i, 'elo_rating_diff', default=np.nan)
+        row['rolling_5_win_rate_diff'] = get_val(i, 'rolling_5_win_rate_diff', default=np.nan)
+        row['rolling_10_win_rate_diff'] = get_val(i, 'rolling_10_win_rate_diff', default=np.nan)
+        row['ewm_win_rate_diff'] = get_val(i, 'ewm_win_rate_diff', default=np.nan)
+        row['rest_days_diff'] = get_val(i, 'rest_days_diff', default=np.nan)
+        out_rows.append(row)
     out_dir = Path('reports') / 'predictions'
     ensure_dir(out_dir)
     with (out_dir / 'upcoming.json').open('w', encoding='utf-8') as f:

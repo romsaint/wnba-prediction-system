@@ -1,13 +1,3 @@
-Поле	Значение
-Date	Дата проведения матча (Fri May 19 2023 — пятница, 19 мая 2023)
-Visitor/Neutral	Гостевая команда (Connecticut Sun)
-PTS	Очки, набранные гостевой командой (70)
-Home/Neutral	Домашняя команда (Indiana Fever)
-PTS	Очки, набранные домашней командой (61)
-Пустое поле (похоже на дополнительное разделение или пропуск)
-Notes	Примечания (Box Score — ссылка на подробную статистику, Commissioner's Cup Game — игра Кубка комиссионера)
-
-
 Date,Visitor/Neutral,PTS,Home/Neutral,PTS,,Notes
 Fri May 16 2025,Minnesota Lynx,99,Dallas Wings,84,Box Score,
 Fri May 16 2025,Los Angeles Sparks,84,Golden State Valkyries,67,Box Score,
@@ -246,15 +236,15 @@ Fri Aug 22 2025,Golden State Valkyries,72,Phoenix Mercury,81,Box Score,
 Sat Aug 23 2025,New York Liberty,62,Atlanta Dream,78,Box Score,
 Sat Aug 23 2025,Connecticut Sun,94,Chicago Sky,84,Box Score,
 Sat Aug 23 2025,Las Vegas Aces,91,Washington Mystics,81,Box Score,
-Sun Aug 24 2025,Golden State Valkyries,,Dallas Wings,,,
-Sun Aug 24 2025,Indiana Fever,,Minnesota Lynx,,,
-Sun Aug 24 2025,Seattle Storm,,Washington Mystics,,,
-Mon Aug 25 2025,Las Vegas Aces,,Chicago Sky,,,
-Mon Aug 25 2025,Connecticut Sun,,New York Liberty,,,
-Tue Aug 26 2025,Seattle Storm,,Indiana Fever,,,
-Tue Aug 26 2025,Phoenix Mercury,,Los Angeles Sparks,,,
-Wed Aug 27 2025,Las Vegas Aces,,Atlanta Dream,,,
-Wed Aug 27 2025,Connecticut Sun,,Dallas Wings,,,
+Sun Aug 24 2025,Golden State Valkyries,90,Dallas Wings,81,Box Score,
+Sun Aug 24 2025,Indiana Fever,84,Minnesota Lynx,97,Box Score,
+Sun Aug 24 2025,Seattle Storm,84,Washington Mystics,82,Box Score,
+Mon Aug 25 2025,Las Vegas Aces,79,Chicago Sky,74,Box Score,
+Mon Aug 25 2025,Connecticut Sun,79,New York Liberty,81,Box Score,
+Tue Aug 26 2025,Seattle Storm,75,Indiana Fever,95,Box Score,
+Tue Aug 26 2025,Phoenix Mercury,92,Los Angeles Sparks,84,Box Score,
+Wed Aug 27 2025,Las Vegas Aces,81,Atlanta Dream,75,Box Score,
+Wed Aug 27 2025,Connecticut Sun,101,Dallas Wings,95,Box Score,
 Thu Aug 28 2025,Seattle Storm,,Minnesota Lynx,,,
 Thu Aug 28 2025,Washington Mystics,,New York Liberty,,,
 Thu Aug 28 2025,Chicago Sky,,Phoenix Mercury,,,
