@@ -1,24 +1,72 @@
 {
-  "timestamp": "2025-08-29T12:36:58.762454",
+  "timestamp": "2025-08-29T18:54:58.294570",
   "summary": {
-    "total_matches": 100,
-    "features_count": 42,
-    "date_range": "2020-01-01 00:00:00 to 2020-04-09 00:00:00",
+    "total_matches": 1004,
+    "features_count": 111,
+    "date_range": "2022-05-06 00:00:00 to 2025-08-27 00:00:00",
     "seasons": {
-      "2020": 100
+      "2024": 261,
+      "2023": 260,
+      "2025": 245,
+      "2022": 238
     },
-    "teams_count": 2
+    "teams_count": 13
   },
   "features": {
     "basic_features": [
       "date",
-      "home_team",
       "away_team",
-      "home_pts",
+      "home_team",
       "away_pts",
+      "home_pts",
       "home_win"
     ],
     "rolling_features": [
+      "rolling_3_pts_scored",
+      "rolling_3_pts_allowed",
+      "rolling_3_win_rate",
+      "rolling_3_pts_scored_std",
+      "rolling_3_pts_allowed_std",
+      "rolling_3_total_pts",
+      "rolling_5_pts_scored",
+      "rolling_5_pts_allowed",
+      "rolling_5_win_rate",
+      "rolling_5_pts_scored_std",
+      "rolling_5_pts_allowed_std",
+      "rolling_5_total_pts",
+      "rolling_10_pts_scored",
+      "rolling_10_pts_allowed",
+      "rolling_10_win_rate",
+      "rolling_10_pts_scored_std",
+      "rolling_10_pts_allowed_std",
+      "rolling_10_total_pts",
+      "rolling_3_pts_scored_away",
+      "rolling_3_pts_allowed_away",
+      "rolling_3_win_rate_away",
+      "rolling_3_pts_scored_std_away",
+      "rolling_3_pts_allowed_std_away",
+      "rolling_3_total_pts_away",
+      "rolling_5_pts_scored_away",
+      "rolling_5_pts_allowed_away",
+      "rolling_5_win_rate_away",
+      "rolling_5_pts_scored_std_away",
+      "rolling_5_pts_allowed_std_away",
+      "rolling_5_total_pts_away",
+      "rolling_10_pts_scored_away",
+      "rolling_10_pts_allowed_away",
+      "rolling_10_win_rate_away",
+      "rolling_10_pts_scored_std_away",
+      "rolling_10_pts_allowed_std_away",
+      "rolling_10_total_pts_away",
+      "rolling_3_pts_diff",
+      "rolling_3_pts_allowed_diff",
+      "rolling_3_win_rate_diff",
+      "rolling_5_pts_diff",
+      "rolling_5_pts_allowed_diff",
+      "rolling_5_win_rate_diff",
+      "rolling_10_pts_diff",
+      "rolling_10_pts_allowed_diff",
+      "rolling_10_win_rate_diff",
       "rolling_3_home_pts",
       "rolling_3_home_pts_std",
       "rolling_5_home_pts",
@@ -35,25 +83,39 @@
     "h2h_features": [
       "h2h_home_wins",
       "h2h_away_wins",
+      "h2h_home_avg_pts",
+      "h2h_away_avg_pts",
       "h2h_total_games",
+      "h2h_wins_diff",
+      "h2h_avg_pts_diff",
       "h2h_home_winrate",
-      "h2h_away_winrate",
-      "h2h_wins_diff"
+      "h2h_away_winrate"
     ],
     "elo_features": [
       "elo_home_rating",
       "elo_away_rating",
       "elo_home_win_prob",
-      "elo_rating_diff"
+      "elo_away_win_prob",
+      "elo_rating_diff",
+      "elo_home_advantage"
     ],
     "rest_features": [
       "home_rest_days",
       "away_rest_days",
-      "rest_days_diff",
       "home_back_to_back",
-      "away_back_to_back"
+      "away_back_to_back",
+      "rest_days_diff"
     ],
     "ewm_features": [
+      "ewm_pts_scored",
+      "ewm_pts_allowed",
+      "ewm_win_rate",
+      "ewm_pts_scored_away",
+      "ewm_pts_allowed_away",
+      "ewm_win_rate_away",
+      "ewm_pts_diff",
+      "ewm_pts_allowed_diff",
+      "ewm_win_rate_diff",
       "ewm_home_pts",
       "ewm_away_pts"
     ]
@@ -62,6 +124,6 @@
     "null_dates": 0,
     "null_scores": 0,
     "duplicates": 0,
-    "rolling_nulls": 6
+    "rolling_nulls": 828
   }
 }

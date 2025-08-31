@@ -148,21 +148,21 @@ class ESPNManager:
             self.logger.error(f"API request failed for dates {dates}: {e}")
             return None
     
-    def get_7_day_schedule(self, start_date: Optional[datetime] = None) -> pd.DataFrame:
+    def get_3_day_schedule(self, start_date: Optional[datetime] = None) -> pd.DataFrame:
         """
-        Get match schedule for the next 7 days starting from start_date
+        Get match schedule for the next 3 days starting from start_date
         Returns a DataFrame with match information including daylight saving time adjustment
         """
         if start_date is None:
             start_date = datetime.now()
         
         # Format dates for ESPN API (YYYYMMDD-YYYYMMDD)
-        end_date = start_date + timedelta(days=6)
+        end_date = start_date + timedelta(days=2)  # Only 3 days total
         start_str = start_date.strftime('%Y%m%d')
         end_str = end_date.strftime('%Y%m%d')
         dates_param = f"{start_str}-{end_str}"
         
-        self.logger.info(f"Fetching 7-day schedule from {start_str} to {end_str}")
+        self.logger.info(f"Fetching 3-day schedule from {start_str} to {end_str}")
         
         # Fetch data from ESPN API
         data = self._make_request(dates_param)
@@ -264,6 +264,123 @@ class ESPNManager:
         else:
             self.logger.warning("No matches found in ESPN API response")
             return pd.DataFrame()
+    
+    def get_7_day_schedule(self, start_date: Optional[datetime] = None) -> pd.DataFrame:
+        """
+        Get match schedule for the next 7 days starting from start_date
+        Returns a DataFrame with match information including daylight saving time adjustment
+        """
+        if start_date is None:
+            start_date = datetime.now()
+        
+        # Format dates for ESPN API (YYYYMMDD-YYYYMMDD)
+        end_date = start_date + timedelta(days=6)
+        start_str = start_date.strftime('%Y%m%d')
+        end_str = end_date.strftime('%Y%m%d')
+        dates_param = f"{start_str}-{end_str}"
+        
+        self.logger.info(f"Fetching 7-day schedule from {start_str} to {end_str}")
+        
+        # Fetch data from ESPN API
+        data = self._make_request(dates_param)
+        
+        if not data or 'events' not in data:
+            self.logger.warning("No events data received from ESPN API")
+            return pd.DataFrame()
+        
+        all_matches = []
+        
+        for event in data['events']:
+            try:
+                # Extract basic event info
+                event_id = event.get('id')
+                name = event.get('name', '')
+                short_name = event.get('shortName', '')
+                status = event.get('status', {})
+                
+                # Extract date and time
+                date_obj = event.get('date')
+                if not date_obj:
+                    continue
+                
+                # Adjust for daylight saving time (+5 hours)
+                adjusted_datetime = self._adjust_for_daylight_saving(date_obj)
+                
+                # Extract teams
+                competitions = event.get('competitions', [])
+                if not competitions:
+                    continue
+                
+                competition = competitions[0]
+                competitors = competition.get('competitors', [])
+                
+                home_team = None
+                away_team = None
+                
+                for competitor in competitors:
+                    if competitor.get('homeAway') == 'home':
+                        home_team = {
+                            'name': competitor.get('team', {}).get('name', ''),
+                            'abbreviation': competitor.get('team', {}).get('abbreviation', ''),
+                            'id': competitor.get('team', {}).get('id', ''),
+                            'score': competitor.get('score', '0')
+                        }
+                    elif competitor.get('homeAway') == 'away':
+                        away_team = {
+                            'name': competitor.get('team', {}).get('name', ''),
+                            'abbreviation': competitor.get('team', {}).get('abbreviation', ''),
+                            'id': competitor.get('team', {}).get('id', ''),
+                            'score': competitor.get('score', '0')
+                        }
+                
+                if not home_team or not away_team:
+                    continue
+                
+                # Extract venue information
+                venue = competition.get('venue', {})
+                venue_name = venue.get('fullName', '')
+                venue_city = venue.get('address', {}).get('city', '')
+                venue_state = venue.get('address', {}).get('state', '')
+                
+                # Create match data
+                match_data = {
+                    'date': adjusted_datetime.strftime('%Y-%m-%d'),
+                    'datetime': adjusted_datetime,
+                    'time': adjusted_datetime.strftime('%H:%M'),
+                    'game_id': event_id,
+                    'home_team': home_team['name'],
+                    'away_team': away_team['name'],
+                    'home_abbreviation': home_team['abbreviation'],
+                    'away_abbreviation': away_team['abbreviation'],
+                    'home_team_id': home_team['id'],
+                    'away_team_id': away_team['id'],
+                    'home_score': home_team['score'],
+                    'away_score': away_team['score'],
+                    'venue': venue_name,
+                    'city': venue_city,
+                    'state': venue_state,
+                    'status': status.get('type', {}).get('name', 'scheduled'),
+                    'status_description': status.get('type', {}).get('description', ''),
+                    'short_name': short_name,
+                    'full_name': name
+                }
+                
+                all_matches.append(match_data)
+            
+            except Exception as e:
+                self.logger.error(f"Error processing event {event_id}: {e}")
+                continue
+        
+        if not all_matches:
+            self.logger.warning("No valid matches found in ESPN API response")
+            return pd.DataFrame()
+        
+        # Create DataFrame and sort by datetime
+        df = pd.DataFrame(all_matches)
+        df = df.sort_values('datetime').reset_index(drop=True)
+        
+        self.logger.info(f"Successfully processed {len(df)} matches for 7-day schedule")
+        return df
     
     def get_today_schedule(self) -> pd.DataFrame:
         """Get today's match schedule"""

@@ -1,0 +1,11 @@
+season,date,away_team,home_team,away_score,home_score,total_points,winner,away_win,__source_file,__date_parsed
+2025,2025-08-03,Washington Mystics,Atlanta Dream,83,99,182,Atlanta Dream,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-03
+2025,2025-08-07,Atlanta Dream,Chicago Sky,86,65,151,Atlanta Dream,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-07
+2025,2025-08-10,Atlanta Dream,Phoenix Mercury,74,66,140,Atlanta Dream,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-10
+2025,2025-08-13,Atlanta Dream,Seattle Storm,85,75,160,Atlanta Dream,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-13
+2025,2025-08-15,Seattle Storm,Atlanta Dream,80,78,158,Seattle Storm,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-15
+2025,2025-08-17,Atlanta Dream,Golden State Valkyries,79,63,142,Atlanta Dream,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-17
+2025,2025-08-19,Atlanta Dream,Las Vegas Aces,72,74,146,Las Vegas Aces,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-19
+2025,2025-08-21,Minnesota Lynx,Atlanta Dream,73,75,148,Atlanta Dream,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-21
+2025,2025-08-23,New York Liberty,Atlanta Dream,62,78,140,Atlanta Dream,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-23
+2025,2025-08-27,Las Vegas Aces,Atlanta Dream,81,75,156,Las Vegas Aces,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-27

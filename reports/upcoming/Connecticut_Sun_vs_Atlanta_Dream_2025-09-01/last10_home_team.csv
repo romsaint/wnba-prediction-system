@@ -1,0 +1,11 @@
+season,date,away_team,home_team,away_score,home_score,total_points,winner,away_win,__source_file,__date_parsed
+2025,2025-08-07,Connecticut Sun,Los Angeles Sparks,91,102,193,Los Angeles Sparks,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-07
+2025,2025-08-10,Connecticut Sun,Las Vegas Aces,86,94,180,Las Vegas Aces,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-10
+2025,2025-08-11,Connecticut Sun,Golden State Valkyries,57,74,131,Golden State Valkyries,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-11
+2025,2025-08-13,Chicago Sky,Connecticut Sun,62,71,133,Connecticut Sun,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-13
+2025,2025-08-17,Indiana Fever,Connecticut Sun,99,93,192,Indiana Fever,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-17
+2025,2025-08-19,Connecticut Sun,Washington Mystics,80,69,149,Connecticut Sun,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-19
+2025,2025-08-21,Washington Mystics,Connecticut Sun,56,67,123,Connecticut Sun,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-21
+2025,2025-08-23,Connecticut Sun,Chicago Sky,94,84,178,Connecticut Sun,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-23
+2025,2025-08-25,Connecticut Sun,New York Liberty,79,81,160,New York Liberty,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-25
+2025,2025-08-27,Connecticut Sun,Dallas Wings,101,95,196,Connecticut Sun,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-27

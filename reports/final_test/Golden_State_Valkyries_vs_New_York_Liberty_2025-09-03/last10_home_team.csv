@@ -1,0 +1,11 @@
+season,date,away_team,home_team,away_score,home_score,total_points,winner,away_win,__source_file,__date_parsed
+2025,2025-08-03,Golden State Valkyries,Las Vegas Aces,77,101,178,Las Vegas Aces,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-03
+2025,2025-08-06,Las Vegas Aces,Golden State Valkyries,78,72,150,Las Vegas Aces,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-06
+2025,2025-08-09,Los Angeles Sparks,Golden State Valkyries,59,72,131,Golden State Valkyries,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-09
+2025,2025-08-11,Connecticut Sun,Golden State Valkyries,57,74,131,Golden State Valkyries,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-11
+2025,2025-08-13,Golden State Valkyries,Washington Mystics,88,83,171,Golden State Valkyries,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-13
+2025,2025-08-15,Golden State Valkyries,Chicago Sky,90,59,149,Golden State Valkyries,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-15
+2025,2025-08-17,Atlanta Dream,Golden State Valkyries,79,63,142,Atlanta Dream,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-17
+2025,2025-08-19,Phoenix Mercury,Golden State Valkyries,98,91,189,Phoenix Mercury,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-19
+2025,2025-08-22,Golden State Valkyries,Phoenix Mercury,72,81,153,Phoenix Mercury,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-22
+2025,2025-08-24,Golden State Valkyries,Dallas Wings,90,81,171,Golden State Valkyries,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-24

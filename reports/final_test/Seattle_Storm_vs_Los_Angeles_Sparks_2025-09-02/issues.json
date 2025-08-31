@@ -1,0 +1,14 @@
+{
+  "match_dir": "reports\\final_test\\Seattle_Storm_vs_Los_Angeles_Sparks_2025-09-02",
+  "timestamp": "2025-08-31T00:56:58.928355",
+  "data_sources": {
+    "matches_clean_csv": "Loaded 1007 matches",
+    "player_data": "Loaded 3 player records",
+    "sportradar_api": "Not available"
+  },
+  "h2h_games_found": 14,
+  "last10_home_games": 10,
+  "last10_away_games": 10,
+  "home_players_found": 0,
+  "away_players_found": 0
+}

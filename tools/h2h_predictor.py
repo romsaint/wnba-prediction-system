@@ -114,6 +114,30 @@ def predict_h2h_first(clean_df: pd.DataFrame, season_filter: Optional[int], sinc
         df = df[df['season'] == season_filter]
     df = df.sort_values('date').reset_index(drop=True)
 
+    # Preload player stats parquet if available (optional)
+    player_stats_df: Optional[pd.DataFrame] = None
+    try:
+        cand_dirs = [Path('data') / 'parquet' / 'player_stats', Path('data') / 'parquet' / 'boxscores', Path('data') / 'parquet' / 'players']
+        frames: List[pd.DataFrame] = []
+        for d in cand_dirs:
+            if d.exists():
+                for fp in sorted(d.rglob('*.parquet')):
+                    try:
+                        frames.append(pd.read_parquet(fp))
+                    except Exception:
+                        continue
+        if frames:
+            player_stats_df = pd.concat(frames, ignore_index=True)
+            # Normalize common columns if present
+            for c in ['team', 'player', 'player_name', 'team_name']:
+                if c in player_stats_df.columns:
+                    player_stats_df[c] = player_stats_df[c].astype(str).str.strip()
+            # Standardize date
+            if 'date' in player_stats_df.columns:
+                player_stats_df['date'] = pd.to_datetime(player_stats_df['date'], errors='coerce')
+    except Exception:
+        player_stats_df = None
+
     for idx, game in df.iterrows():
         date = pd.to_datetime(game['date'])
         home = str(game['home_team'])
@@ -152,12 +176,14 @@ def predict_h2h_first(clean_df: pd.DataFrame, season_filter: Optional[int], sinc
             'p_final_home': float(p_final),
         })
 
-        # Write per-match markdown report with H2H list
-        rep_dir = out_dir / f"season={rows[-1]['season'] or 'NA'}"
-        ensure_dir(rep_dir)
+        # Create per-match folder and write markdown report
+        rep_season_dir = out_dir / f"season={rows[-1]['season'] or 'NA'}"
+        ensure_dir(rep_season_dir)
         safe_home = home.replace(' ', '_')
         safe_away = away.replace(' ', '_')
-        rep_path = rep_dir / f"{rows[-1]['date']}_{safe_home}_vs_{safe_away}.md"
+        match_folder = out_dir / 'matches' / f"{safe_home}_vs_{safe_away}_{rows[-1]['date']}"
+        ensure_dir(match_folder)
+        rep_path = rep_season_dir / f"{rows[-1]['date']}_{safe_home}_vs_{safe_away}.md"
         with rep_path.open('w', encoding='utf-8') as f:
             f.write(f"# {rows[-1]['date']}: {home} vs {away}\n\n")
             f.write("## H2H summary (since %s)\n" % since.date().isoformat())
@@ -180,6 +206,72 @@ def predict_h2h_first(clean_df: pd.DataFrame, season_filter: Optional[int], sinc
                     f.write(f"- {r['date'].date().isoformat()}: {r['home_team']} {int(r['home_score'])} - {int(r['away_score'])} {r['away_team']}\n")
             else:
                 f.write("- none\n")
+
+        # Duplicate H2H markdown into match folder as h2h_report.md
+        try:
+            (match_folder / 'h2h_report.md').write_text(rep_path.read_text(encoding='utf-8'), encoding='utf-8')
+        except Exception:
+            pass
+
+        # Save last 10 matches for each team (as of current game date)
+        def last_n_games(team: str, as_of: pd.Timestamp, n: int = 10) -> pd.DataFrame:
+            hist = clean_df[((clean_df['home_team'] == team) | (clean_df['away_team'] == team)) & (clean_df['date'] < as_of)].copy()
+            hist = hist.sort_values('date').tail(n)
+            return hist
+        last10_home = last_n_games(home, date, 10)
+        last10_away = last_n_games(away, date, 10)
+        try:
+            last10_home.to_csv(match_folder / 'last10_home_team.csv', index=False)
+            last10_away.to_csv(match_folder / 'last10_away_team.csv', index=False)
+        except Exception:
+            pass
+
+        # Player stats aggregations (if player_stats_df available)
+        def aggregate_player_stats(games: pd.DataFrame, team: str) -> pd.DataFrame:
+            if player_stats_df is None or games.empty:
+                return pd.DataFrame()
+            # Expect a join key, try on date and team name
+            stats = player_stats_df.copy()
+            if 'team' in stats.columns:
+                stats['team_norm'] = stats['team'].astype(str)
+            elif 'team_name' in stats.columns:
+                stats['team_norm'] = stats['team_name'].astype(str)
+            else:
+                return pd.DataFrame()
+            if 'date' not in stats.columns:
+                return pd.DataFrame()
+            # Build set of game dates for speed
+            dates = set(games['date'].dt.normalize().tolist())
+            stats['date_norm'] = pd.to_datetime(stats['date'], errors='coerce').dt.normalize()
+            sel = stats[(stats['team_norm'] == team) & (stats['date_norm'].isin(dates))].copy()
+            if sel.empty:
+                return pd.DataFrame()
+            # Choose common columns if present
+            value_cols = [c for c in ['MIN','MP','PTS','TRB','REB','AST','BLK','STL','TOV','FG%','3P%','FT%','+/-'] if c in sel.columns]
+            id_cols = [c for c in ['player','player_name'] if c in sel.columns]
+            if not id_cols or not value_cols:
+                return pd.DataFrame()
+            grp = sel.groupby(id_cols, dropna=False)[value_cols].mean().reset_index()
+            grp = grp.rename(columns={'MP':'MIN'})
+            return grp
+
+        # Players H2H
+        players_h2h_home = aggregate_player_stats(h2h.matches, home)
+        players_h2h_away = aggregate_player_stats(h2h.matches, away)
+        try:
+            players_h2h_home.to_csv(match_folder / 'players_h2h_home.csv', index=False)
+            players_h2h_away.to_csv(match_folder / 'players_h2h_away.csv', index=False)
+        except Exception:
+            pass
+
+        # Players last 10
+        players_last10_home = aggregate_player_stats(last10_home, home)
+        players_last10_away = aggregate_player_stats(last10_away, away)
+        try:
+            players_last10_home.to_csv(match_folder / 'players_last10_home.csv', index=False)
+            players_last10_away.to_csv(match_folder / 'players_last10_away.csv', index=False)
+        except Exception:
+            pass
 
     out_df = pd.DataFrame(rows)
     out_csv = out_dir / 'h2h_predictions.csv'

@@ -1,0 +1,13 @@
+{
+  "issues": [],
+  "statistics": {
+    "requests_made": 0,
+    "cache_hits": 274,
+    "rate_limit_hits": 0,
+    "errors": 0,
+    "successful_fetches": 0,
+    "game_ids_found": 137,
+    "game_ids_not_found": 0
+  },
+  "timestamp": "2025-08-31T14:50:28.684452"
+}

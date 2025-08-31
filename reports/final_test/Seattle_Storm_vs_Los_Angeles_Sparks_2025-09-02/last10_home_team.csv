@@ -1,0 +1,11 @@
+season,date,away_team,home_team,away_score,home_score,total_points,winner,away_win,__source_file,__date_parsed
+2025,2025-08-05,Minnesota Lynx,Seattle Storm,91,87,178,Minnesota Lynx,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-05
+2025,2025-08-08,Seattle Storm,Las Vegas Aces,86,90,176,Las Vegas Aces,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-08
+2025,2025-08-10,Seattle Storm,Los Angeles Sparks,91,94,185,Los Angeles Sparks,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-10
+2025,2025-08-13,Atlanta Dream,Seattle Storm,85,75,160,Atlanta Dream,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-13
+2025,2025-08-15,Seattle Storm,Atlanta Dream,80,78,158,Seattle Storm,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-15
+2025,2025-08-17,Phoenix Mercury,Seattle Storm,85,82,167,Phoenix Mercury,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-17
+2025,2025-08-19,Seattle Storm,Chicago Sky,94,88,182,Seattle Storm,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-19
+2025,2025-08-22,Seattle Storm,Dallas Wings,95,60,155,Seattle Storm,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-22
+2025,2025-08-24,Seattle Storm,Washington Mystics,84,82,166,Seattle Storm,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-24
+2025,2025-08-26,Seattle Storm,Indiana Fever,75,95,170,Indiana Fever,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-26

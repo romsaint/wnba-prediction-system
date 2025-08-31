@@ -1,0 +1,14 @@
+{
+  "match_dir": "reports\\upcoming\\Golden_State_Valkyries_vs_New_York_Liberty_2025-09-03",
+  "timestamp": "2025-08-31T15:45:52.502646",
+  "data_sources": {
+    "matches_clean_csv": "Loaded 1007 matches",
+    "player_data": "Loaded 3 player records",
+    "sportradar_api": "Not available"
+  },
+  "h2h_games_found": 3,
+  "last10_home_games": 10,
+  "last10_away_games": 10,
+  "home_players_found": 0,
+  "away_players_found": 0
+}

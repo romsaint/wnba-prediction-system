@@ -59,7 +59,7 @@ Thumbs.db
 *~
 
 # Reports and outputs
-reports/
+
 *.md
 !README*.md
 

@@ -1,0 +1,11 @@
+season,date,away_team,home_team,away_score,home_score,total_points,winner,away_win,__source_file,__date_parsed
+2025,2025-08-05,Dallas Wings,New York Liberty,76,85,161,New York Liberty,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-05
+2025,2025-08-08,New York Liberty,Dallas Wings,88,77,165,New York Liberty,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-08
+2025,2025-08-10,Minnesota Lynx,New York Liberty,83,71,154,Minnesota Lynx,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-10
+2025,2025-08-12,New York Liberty,Los Angeles Sparks,105,97,202,New York Liberty,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-12
+2025,2025-08-13,New York Liberty,Las Vegas Aces,77,83,160,Las Vegas Aces,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-13
+2025,2025-08-16,New York Liberty,Minnesota Lynx,80,86,166,Minnesota Lynx,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-16
+2025,2025-08-19,Minnesota Lynx,New York Liberty,75,85,160,New York Liberty,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-19
+2025,2025-08-21,Chicago Sky,New York Liberty,91,85,176,Chicago Sky,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-21
+2025,2025-08-23,New York Liberty,Atlanta Dream,62,78,140,Atlanta Dream,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-23
+2025,2025-08-25,Connecticut Sun,New York Liberty,79,81,160,New York Liberty,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-25
