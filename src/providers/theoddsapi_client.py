@@ -117,12 +117,17 @@ class TheOddsApiClient:
         return data
 
     def get_odds(self, sport_key: str, params: Optional[Dict[str, Any]] = None, use_cache: bool = True) -> List[Dict[str, Any]]:
-        key = f"odds_{sport_key}_{json.dumps(params or {}, sort_keys=True)}"
+        # Set default parameters for odds endpoint
+        default_params = {"regions": "us", "markets": "h2h,spreads,totals"}
+        if params:
+            default_params.update(params)
+        
+        key = f"odds_{sport_key}_{json.dumps(default_params, sort_keys=True)}"
         if use_cache:
             cached = self._read_cache(key)
             if cached is not None:
                 return cached
-        data, headers = self._request(f"/sports/{sport_key}/odds", params or {})
+        data, headers = self._request(f"/sports/{sport_key}/odds", default_params)
         # Save headers alongside data to monitor quota (optional)
         self._write_cache(key, {"data": data, "headers": headers})
         return data
@@ -138,12 +143,17 @@ class TheOddsApiClient:
         return data
 
     def get_event_odds(self, sport_key: str, event_id: str, params: Optional[Dict[str, Any]] = None, use_cache: bool = True) -> Dict[str, Any]:
-        key = f"event_odds_{sport_key}_{event_id}_{json.dumps(params or {}, sort_keys=True)}"
+        # Set default parameters for event odds endpoint
+        default_params = {"regions": "us", "markets": "h2h,spreads,totals"}
+        if params:
+            default_params.update(params)
+        
+        key = f"event_odds_{sport_key}_{event_id}_{json.dumps(default_params, sort_keys=True)}"
         if use_cache:
             cached = self._read_cache(key)
             if cached is not None:
                 return cached
-        data, headers = self._request(f"/sports/{sport_key}/events/{event_id}/odds", params or {})
+        data, headers = self._request(f"/sports/{sport_key}/events/{event_id}/odds", default_params)
         self._write_cache(key, {"data": data, "headers": headers})
         return data
 

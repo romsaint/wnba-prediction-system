@@ -28,7 +28,7 @@ def main():
         processor = EnhancedWNBADataProcessor()
         
         # Run the complete processing pipeline
-        processor.run_complete_processing()
+        results = processor.process_data()
         
         logger.info("Enhanced WNBA Data Processing completed successfully!")
         
