@@ -1,25 +1,76 @@
-# 2025-09-02: Seattle Storm vs Los Angeles Sparks
+# Head-to-Head Analysis: Seattle Storm vs Los Angeles Sparks
 
-## H2H summary (since 2022-01-01)
-- total_games: 14
-- home_wins (Seattle Storm): 9
-- away_wins (Los Angeles Sparks): 5
-- avg_home_pts: 88.4
-- avg_away_pts: 81.5
-- avg_margin_home: 6.9
+## Overall Statistics
 
-## H2H matches
-- 2022-05-20: Seattle Storm 83 - 80 Los Angeles Sparks
-- 2022-06-25: Seattle Storm 77 - 85 Los Angeles Sparks
-- 2022-07-07: Los Angeles Sparks 69 - 106 Seattle Storm
-- 2023-06-03: Los Angeles Sparks 92 - 85 Seattle Storm
-- 2023-06-06: Seattle Storm 66 - 63 Los Angeles Sparks
-- 2023-08-31: Los Angeles Sparks 61 - 72 Seattle Storm
-- 2023-09-10: Seattle Storm 89 - 91 Los Angeles Sparks
-- 2024-06-11: Seattle Storm 95 - 79 Los Angeles Sparks
-- 2024-07-16: Los Angeles Sparks 83 - 89 Seattle Storm
-- 2024-09-11: Los Angeles Sparks 82 - 90 Seattle Storm
-- 2024-09-15: Seattle Storm 90 - 87 Los Angeles Sparks
-- 2025-06-17: Los Angeles Sparks 67 - 98 Seattle Storm
-- 2025-08-01: Seattle Storm 106 - 108 Los Angeles Sparks
-- 2025-08-10: Los Angeles Sparks 94 - 91 Seattle Storm
+- **Total Matches**: 19
+- **Seattle Storm Wins**: 8
+- **Los Angeles Sparks Wins**: 11
+- **Seattle Storm Average Points**: 86.6
+- **Los Angeles Sparks Average Points**: 90.9
+- **Average Margin**: 0.4 points
+
+## Win Percentages
+
+- **Seattle Storm**: 42.1%
+- **Los Angeles Sparks**: 57.9%
+
+## Recent Matches
+
+**2025-09-12**: Los Angeles Sparks 97 - Seattle Storm 99
+  - Winner: Seattle Storm
+  - Margin: 2 points
+  - Total Points: 196
+
+**2025-08-18**: Los Angeles Sparks 89 - Seattle Storm 86
+  - Winner: Los Angeles Sparks
+  - Margin: -3 points
+  - Total Points: 175
+
+**2025-06-26**: Seattle Storm 74 - Los Angeles Sparks 82
+  - Winner: Los Angeles Sparks
+  - Margin: -8 points
+  - Total Points: 156
+
+**2025-06-13**: Seattle Storm 107 - Los Angeles Sparks 74
+  - Winner: Seattle Storm
+  - Margin: 33 points
+  - Total Points: 181
+
+**2025-06-03**: Seattle Storm 70 - Los Angeles Sparks 81
+  - Winner: Los Angeles Sparks
+  - Margin: -11 points
+  - Total Points: 151
+
+**2024-08-26**: Los Angeles Sparks 73 - Seattle Storm 72
+  - Winner: Los Angeles Sparks
+  - Margin: -1 points
+  - Total Points: 145
+
+**2024-06-28**: Los Angeles Sparks 86 - Seattle Storm 96
+  - Winner: Seattle Storm
+  - Margin: 10 points
+  - Total Points: 182
+
+**2024-06-24**: Los Angeles Sparks 97 - Seattle Storm 101
+  - Winner: Seattle Storm
+  - Margin: 4 points
+  - Total Points: 198
+
+**2023-09-17**: Los Angeles Sparks 97 - Seattle Storm 104
+  - Winner: Seattle Storm
+  - Margin: 7 points
+  - Total Points: 201
+
+**2023-09-11**: Seattle Storm 82 - Los Angeles Sparks 92
+  - Winner: Los Angeles Sparks
+  - Margin: -10 points
+  - Total Points: 174
+
+## Season Breakdown
+
+- **2025**: 5 matches
+- **2024**: 3 matches
+- **2023**: 5 matches
+- **2022**: 6 matches
+
+*Showing 10 most recent matches. Total: 19 matches across 4 seasons.*

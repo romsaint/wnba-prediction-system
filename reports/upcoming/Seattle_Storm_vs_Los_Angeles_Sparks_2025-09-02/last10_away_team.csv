@@ -1,11 +1,11 @@
-season,date,away_team,home_team,away_score,home_score,total_points,winner,away_win,__source_file,__date_parsed
-2025,2025-08-01,Los Angeles Sparks,Seattle Storm,108,106,214,Los Angeles Sparks,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-01
-2025,2025-08-05,Indiana Fever,Los Angeles Sparks,91,100,191,Los Angeles Sparks,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-05
-2025,2025-08-07,Connecticut Sun,Los Angeles Sparks,91,102,193,Los Angeles Sparks,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-07
-2025,2025-08-09,Los Angeles Sparks,Golden State Valkyries,59,72,131,Golden State Valkyries,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-09
-2025,2025-08-10,Seattle Storm,Los Angeles Sparks,91,94,185,Los Angeles Sparks,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-10
-2025,2025-08-12,New York Liberty,Los Angeles Sparks,105,97,202,New York Liberty,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-12
-2025,2025-08-15,Los Angeles Sparks,Dallas Wings,97,96,193,Los Angeles Sparks,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-15
-2025,2025-08-17,Los Angeles Sparks,Washington Mystics,86,95,181,Washington Mystics,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-17
-2025,2025-08-20,Dallas Wings,Los Angeles Sparks,80,81,161,Los Angeles Sparks,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-20
-2025,2025-08-26,Phoenix Mercury,Los Angeles Sparks,92,84,176,Phoenix Mercury,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-26
+season,date,team,opponent,home_away,team_score,opponent_score,total_points,team_win
+2025,2025-09-29,Los Angeles Sparks,Washington Mystics,home,94,91,185,True
+2025,2025-09-29,Los Angeles Sparks,Washington Mystics,home,94,91,185,True
+2025,2025-09-27,Los Angeles Sparks,Golden State Valkyries,home,101,110,211,False
+2025,2025-09-27,Los Angeles Sparks,Golden State Valkyries,home,101,110,211,False
+2025,2025-09-12,Los Angeles Sparks,Seattle Storm,home,97,99,196,False
+2025,2025-09-12,Los Angeles Sparks,Seattle Storm,home,97,99,196,False
+2025,2025-09-07,Los Angeles Sparks,Phoenix Mercury,away,91,90,181,True
+2025,2025-09-07,Los Angeles Sparks,Phoenix Mercury,away,91,90,181,True
+2025,2025-09-01,Los Angeles Sparks,Indiana Fever,away,97,106,203,False
+2025,2025-09-01,Los Angeles Sparks,Indiana Fever,away,97,106,203,False

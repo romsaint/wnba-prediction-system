@@ -248,7 +248,13 @@ class ESPNManager:
                     'full_name': name
                 }
                 
-                all_matches.append(match_data)
+                # Only include matches that are scheduled (not started/finished)
+                match_status = status.get('type', {}).get('name', '')
+                # ESPN API returns STATUS_SCHEDULED, STATUS_FINAL, etc.
+                if match_status in ['STATUS_SCHEDULED', 'STATUS_PRE_GAME', 'STATUS_WARMUP', 'scheduled', 'pre-game', 'warmup']:
+                    all_matches.append(match_data)
+                else:
+                    self.logger.debug(f"Skipping match {event_id} with status: {match_status}")
                 
             except Exception as e:
                 self.logger.error(f"Failed to parse event {event.get('id', 'unknown')}: {e}")

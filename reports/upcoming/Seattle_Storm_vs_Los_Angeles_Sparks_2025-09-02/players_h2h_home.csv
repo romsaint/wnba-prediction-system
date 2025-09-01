@@ -1,1 +1,6 @@
-game_id,game_date_utc,team_id,team_name,opponent_id,opponent_name,home_away,player_id,player_name,starter,position,MIN,PTS,REB,AST,STL,BLK,TOV,FGM,FGA,TPM,TPA,FTM,FTA,FG_PCT,TP_PCT,FT_PCT,PPG,APG,RPG,MPG,EFFICIENCY
+player_name,MIN,PTS,REB,AST,STL,BLK,TO,FG%,3P%,FT%,+/-
+Alysha Clark,28.98,11.66,3.45,1.59,0.59,0.0,1.59,50.48,35.02,81.8,0.2
+Breanna Stewart,26.9,18.27,8.55,3.45,0.55,1.55,1.66,48.83,33.57,81.72,-1.02
+Jewell Loyd,27.12,11.25,3.61,1.45,0.39,0.0,1.39,52.21,35.22,84.33,-0.16
+Jordin Canada,27.43,11.91,3.41,1.48,0.52,0.0,1.68,50.64,34.34,83.83,1.43
+Sue Bird,27.49,11.61,3.68,1.55,0.48,0.0,1.64,50.3,35.52,82.74,0.27

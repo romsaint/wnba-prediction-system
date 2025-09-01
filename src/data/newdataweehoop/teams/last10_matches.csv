@@ -1,0 +1,101 @@
+season,date,team,opponent,home_away,team_score,opponent_score,total_points,team_win
+2025,2025-09-27,Atlanta Dream,New York Liberty,away,101,89,190,True
+2025,2025-09-27,Atlanta Dream,New York Liberty,away,101,89,190,True
+2025,2025-09-23,Atlanta Dream,New York Liberty,away,82,86,168,False
+2025,2025-09-23,Atlanta Dream,New York Liberty,away,82,86,168,False
+2025,2025-09-21,Atlanta Dream,Phoenix Mercury,away,83,75,158,True
+2025,2025-09-21,Atlanta Dream,Phoenix Mercury,away,83,75,158,True
+2025,2025-09-21,Atlanta Dream,Washington Mystics,away,73,72,145,True
+2025,2025-09-21,Atlanta Dream,Washington Mystics,away,73,72,145,True
+2025,2025-09-20,Atlanta Dream,Indiana Fever,home,101,95,196,True
+2025,2025-09-20,Atlanta Dream,Indiana Fever,home,101,95,196,True
+2025,2025-09-27,Connecticut Sun,Dallas Wings,away,73,101,174,False
+2025,2025-09-27,Connecticut Sun,Dallas Wings,away,73,101,174,False
+2025,2025-09-25,Connecticut Sun,Dallas Wings,home,104,78,182,True
+2025,2025-09-25,Connecticut Sun,Dallas Wings,home,104,78,182,True
+2025,2025-09-24,Connecticut Sun,Seattle Storm,home,107,71,178,True
+2025,2025-09-24,Connecticut Sun,Seattle Storm,home,107,71,178,True
+2025,2025-09-24,Connecticut Sun,Washington Mystics,away,106,79,185,True
+2025,2025-09-24,Connecticut Sun,Washington Mystics,away,106,79,185,True
+2025,2025-09-16,Connecticut Sun,Golden State Valkyries,home,90,82,172,True
+2025,2025-09-16,Connecticut Sun,Golden State Valkyries,home,90,82,172,True
+2025,2025-09-27,Dallas Wings,Seattle Storm,away,107,83,190,True
+2025,2025-09-27,Dallas Wings,Connecticut Sun,home,101,73,174,True
+2025,2025-09-27,Dallas Wings,Connecticut Sun,home,101,73,174,True
+2025,2025-09-27,Dallas Wings,Seattle Storm,away,107,83,190,True
+2025,2025-09-25,Dallas Wings,Connecticut Sun,away,78,104,182,False
+2025,2025-09-25,Dallas Wings,Connecticut Sun,away,78,104,182,False
+2025,2025-09-14,Dallas Wings,Indiana Fever,home,91,75,166,True
+2025,2025-09-14,Dallas Wings,Indiana Fever,home,91,75,166,True
+2025,2025-09-07,Dallas Wings,Indiana Fever,away,93,100,193,False
+2025,2025-09-07,Dallas Wings,Indiana Fever,away,93,100,193,False
+2025,2025-09-27,Golden State Valkyries,Los Angeles Sparks,away,110,101,211,True
+2025,2025-09-27,Golden State Valkyries,Phoenix Mercury,home,71,110,181,False
+2025,2025-09-27,Golden State Valkyries,Phoenix Mercury,home,71,110,181,False
+2025,2025-09-27,Golden State Valkyries,Los Angeles Sparks,away,110,101,211,True
+2025,2025-09-21,Golden State Valkyries,Washington Mystics,home,72,90,162,False
+2025,2025-09-21,Golden State Valkyries,Washington Mystics,home,72,90,162,False
+2025,2025-09-19,Golden State Valkyries,Chicago Sky,away,72,88,160,False
+2025,2025-09-19,Golden State Valkyries,Chicago Sky,away,72,88,160,False
+2025,2025-09-17,Golden State Valkyries,Minnesota Lynx,away,109,109,218,False
+2025,2025-09-17,Golden State Valkyries,Minnesota Lynx,away,109,109,218,False
+2025,2025-09-30,Indiana Fever,Phoenix Mercury,home,94,91,185,True
+2025,2025-09-30,Indiana Fever,Phoenix Mercury,home,94,91,185,True
+2025,2025-09-29,Indiana Fever,New York Liberty,home,107,90,197,True
+2025,2025-09-29,Indiana Fever,New York Liberty,home,107,90,197,True
+2025,2025-09-26,Indiana Fever,Minnesota Lynx,home,76,107,183,False
+2025,2025-09-26,Indiana Fever,Minnesota Lynx,home,76,107,183,False
+2025,2025-09-22,Indiana Fever,Washington Mystics,home,110,73,183,True
+2025,2025-09-22,Indiana Fever,Washington Mystics,home,110,73,183,True
+2025,2025-09-20,Indiana Fever,Chicago Sky,away,110,109,219,True
+2025,2025-09-20,Indiana Fever,Atlanta Dream,away,95,101,196,False
+2025,2025-09-29,Los Angeles Sparks,Washington Mystics,home,94,91,185,True
+2025,2025-09-29,Los Angeles Sparks,Washington Mystics,home,94,91,185,True
+2025,2025-09-27,Los Angeles Sparks,Golden State Valkyries,home,101,110,211,False
+2025,2025-09-27,Los Angeles Sparks,Golden State Valkyries,home,101,110,211,False
+2025,2025-09-12,Los Angeles Sparks,Seattle Storm,home,97,99,196,False
+2025,2025-09-12,Los Angeles Sparks,Seattle Storm,home,97,99,196,False
+2025,2025-09-07,Los Angeles Sparks,Phoenix Mercury,away,91,90,181,True
+2025,2025-09-07,Los Angeles Sparks,Phoenix Mercury,away,91,90,181,True
+2025,2025-09-01,Los Angeles Sparks,Indiana Fever,away,97,106,203,False
+2025,2025-09-01,Los Angeles Sparks,Indiana Fever,away,97,106,203,False
+2025,2025-09-29,New York Liberty,Indiana Fever,away,90,107,197,False
+2025,2025-09-29,New York Liberty,Indiana Fever,away,90,107,197,False
+2025,2025-09-27,New York Liberty,Atlanta Dream,home,89,101,190,False
+2025,2025-09-27,New York Liberty,Atlanta Dream,home,89,101,190,False
+2025,2025-09-24,New York Liberty,Minnesota Lynx,away,90,94,184,False
+2025,2025-09-24,New York Liberty,Minnesota Lynx,away,90,94,184,False
+2025,2025-09-23,New York Liberty,Phoenix Mercury,away,105,101,206,True
+2025,2025-09-23,New York Liberty,Atlanta Dream,home,86,82,168,True
+2025,2025-09-23,New York Liberty,Phoenix Mercury,away,105,101,206,True
+2025,2025-09-23,New York Liberty,Atlanta Dream,home,86,82,168,True
+2025,2025-09-30,Phoenix Mercury,Indiana Fever,away,91,94,185,False
+2025,2025-09-30,Phoenix Mercury,Indiana Fever,away,91,94,185,False
+2025,2025-09-27,Phoenix Mercury,Golden State Valkyries,away,110,71,181,True
+2025,2025-09-27,Phoenix Mercury,Golden State Valkyries,away,110,71,181,True
+2025,2025-09-23,Phoenix Mercury,New York Liberty,home,101,105,206,False
+2025,2025-09-23,Phoenix Mercury,New York Liberty,home,101,105,206,False
+2025,2025-09-21,Phoenix Mercury,Atlanta Dream,home,75,83,158,False
+2025,2025-09-21,Phoenix Mercury,Atlanta Dream,home,75,83,158,False
+2025,2025-09-20,Phoenix Mercury,Chicago Sky,away,80,89,169,False
+2025,2025-09-20,Phoenix Mercury,Chicago Sky,away,80,89,169,False
+2025,2025-09-27,Seattle Storm,Dallas Wings,home,83,107,190,False
+2025,2025-09-27,Seattle Storm,Dallas Wings,home,83,107,190,False
+2025,2025-09-26,Seattle Storm,Chicago Sky,away,97,92,189,True
+2025,2025-09-26,Seattle Storm,Chicago Sky,away,97,92,189,True
+2025,2025-09-24,Seattle Storm,Connecticut Sun,away,71,107,178,False
+2025,2025-09-24,Seattle Storm,Connecticut Sun,away,71,107,178,False
+2025,2025-09-19,Seattle Storm,New York Liberty,home,96,88,184,True
+2025,2025-09-19,Seattle Storm,New York Liberty,home,96,88,184,True
+2025,2025-09-12,Seattle Storm,Los Angeles Sparks,away,99,97,196,True
+2025,2025-09-12,Seattle Storm,Los Angeles Sparks,away,99,97,196,True
+2025,2025-09-29,Washington Mystics,Los Angeles Sparks,away,91,94,185,False
+2025,2025-09-29,Washington Mystics,Los Angeles Sparks,away,91,94,185,False
+2025,2025-09-26,Washington Mystics,Las Vegas Aces,home,103,86,189,True
+2025,2025-09-26,Washington Mystics,Las Vegas Aces,home,103,86,189,True
+2025,2025-09-24,Washington Mystics,Connecticut Sun,home,79,106,185,False
+2025,2025-09-24,Washington Mystics,Connecticut Sun,home,79,106,185,False
+2025,2025-09-22,Washington Mystics,Indiana Fever,away,73,110,183,False
+2025,2025-09-22,Washington Mystics,Indiana Fever,away,73,110,183,False
+2025,2025-09-21,Washington Mystics,Atlanta Dream,home,72,73,145,False
+2025,2025-09-21,Washington Mystics,Golden State Valkyries,away,90,72,162,True

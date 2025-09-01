@@ -1,1 +1,6 @@
-game_id,game_date_utc,team_id,team_name,opponent_id,opponent_name,home_away,player_id,player_name,starter,position,MIN,PTS,REB,AST,STL,BLK,TOV,FGM,FGA,TPM,TPA,FTM,FTA,FG_PCT,TP_PCT,FT_PCT,PPG,APG,RPG,MPG,EFFICIENCY
+player_name,MIN,PTS,REB,AST,STL,BLK,TO,FG%,3P%,FT%,+/-
+Cheyenne Parker,27.58,11.09,3.5,1.27,0.59,0.0,1.5,50.48,35.06,83.2,-1.32
+Courtney Williams,26.74,11.68,3.64,1.36,0.5,0.0,1.5,48.48,34.3,81.72,1.55
+Monique Billings,27.69,10.86,3.45,1.41,0.45,0.0,1.64,48.89,33.35,79.73,1.05
+Rhyne Howard,27.47,11.95,3.64,1.59,0.41,0.0,1.82,48.1,37.24,82.74,1.0
+Tiffany Hayes,27.44,11.64,3.59,1.5,0.55,0.0,1.45,48.13,35.83,79.79,-2.09

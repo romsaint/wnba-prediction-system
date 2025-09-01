@@ -1,1 +1,6 @@
-game_id,game_date_utc,team_id,team_name,opponent_id,opponent_name,home_away,player_id,player_name,starter,position,MIN,PTS,REB,AST,STL,BLK,TOV,FGM,FGA,TPM,TPA,FTM,FTA,FG_PCT,TP_PCT,FT_PCT,PPG,APG,RPG,MPG,EFFICIENCY
+player_name,MIN,PTS,REB,AST,STL,BLK,TO,FG%,3P%,FT%,+/-
+Aliyah Boston,27.87,11.08,3.33,1.17,0.42,0.0,2.0,50.08,36.97,84.62,-4.33
+Caitlin Clark,26.61,22.92,4.17,7.5,0.33,0.0,1.58,49.71,36.21,83.9,0.5
+Kelsey Mitchell,28.93,12.42,3.67,1.5,0.58,0.0,1.5,50.22,33.53,84.51,-2.58
+NaLyssa Smith,28.1,11.17,3.25,1.67,0.58,0.0,1.25,49.64,34.17,82.96,2.0
+Victoria Vivians,26.28,10.75,3.25,1.5,0.5,0.0,1.17,42.07,33.49,83.53,2.0

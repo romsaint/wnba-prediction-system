@@ -1,1 +1,6 @@
-game_id,game_date_utc,team_id,team_name,opponent_id,opponent_name,home_away,player_id,player_name,starter,position,MIN,PTS,REB,AST,STL,BLK,TOV,FGM,FGA,TPM,TPA,FTM,FTA,FG_PCT,TP_PCT,FT_PCT,PPG,APG,RPG,MPG,EFFICIENCY
+player_name,MIN,PTS,REB,AST,STL,BLK,TO,FG%,3P%,FT%,+/-
+Aja Wilson,25.48,10.92,3.54,1.46,0.5,0.0,1.5,51.66,35.41,82.25,-2.33
+Chelsea Gray,26.88,10.62,3.67,1.46,0.42,0.0,1.33,48.93,35.19,82.88,2.17
+Dearica Hamby,27.79,12.0,3.67,1.5,0.46,0.0,1.33,51.92,35.68,85.33,-1.46
+Jackie Young,26.71,11.04,3.0,1.46,0.75,0.0,1.71,51.92,35.43,84.37,0.42
+Kelsey Plum,25.84,10.92,3.5,1.46,0.46,0.0,1.75,49.9,33.87,79.77,1.88

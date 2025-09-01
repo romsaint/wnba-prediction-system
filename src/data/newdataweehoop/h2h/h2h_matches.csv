@@ -1,0 +1,157 @@
+season,date,home_team,away_team,home_score,away_score,total_points,winner,away_win
+2025,2025-09-30,Indiana Fever,Phoenix Mercury,94,91,185,Indiana Fever,False
+2025,2025-09-30,Indiana Fever,Phoenix Mercury,94,91,185,Indiana Fever,False
+2025,2025-09-29,Los Angeles Sparks,Washington Mystics,94,91,185,Los Angeles Sparks,False
+2025,2025-09-29,Los Angeles Sparks,Washington Mystics,94,91,185,Los Angeles Sparks,False
+2025,2025-09-19,Indiana Fever,Phoenix Mercury,77,96,173,Phoenix Mercury,True
+2025,2025-09-19,Indiana Fever,Phoenix Mercury,77,96,173,Phoenix Mercury,True
+2025,2025-09-12,Los Angeles Sparks,Seattle Storm,97,99,196,Seattle Storm,True
+2025,2025-09-12,Los Angeles Sparks,Seattle Storm,97,99,196,Seattle Storm,True
+2025,2025-09-04,Connecticut Sun,Atlanta Dream,102,102,204,Atlanta Dream,False
+2025,2025-09-04,Connecticut Sun,Atlanta Dream,102,102,204,Atlanta Dream,False
+2025,2025-08-22,Golden State Valkyries,New York Liberty,102,101,203,Golden State Valkyries,False
+2025,2025-08-22,Golden State Valkyries,New York Liberty,102,101,203,Golden State Valkyries,False
+2025,2025-08-18,Los Angeles Sparks,Seattle Storm,89,86,175,Los Angeles Sparks,False
+2025,2025-08-18,Los Angeles Sparks,Seattle Storm,89,86,175,Los Angeles Sparks,False
+2025,2025-08-07,Phoenix Mercury,Indiana Fever,98,90,188,Phoenix Mercury,False
+2025,2025-08-07,Phoenix Mercury,Indiana Fever,98,90,188,Phoenix Mercury,False
+2025,2025-07-20,Washington Mystics,Los Angeles Sparks,72,78,150,Los Angeles Sparks,True
+2025,2025-07-20,Washington Mystics,Los Angeles Sparks,72,78,150,Los Angeles Sparks,True
+2025,2025-07-17,New York Liberty,Golden State Valkyries,109,109,218,Golden State Valkyries,False
+2025,2025-07-17,New York Liberty,Golden State Valkyries,109,109,218,Golden State Valkyries,False
+2025,2025-06-26,Seattle Storm,Los Angeles Sparks,74,82,156,Los Angeles Sparks,True
+2025,2025-06-26,Seattle Storm,Los Angeles Sparks,74,82,156,Los Angeles Sparks,True
+2025,2025-06-23,Atlanta Dream,Connecticut Sun,100,79,179,Atlanta Dream,False
+2025,2025-06-23,Atlanta Dream,Connecticut Sun,100,79,179,Atlanta Dream,False
+2025,2025-06-13,Seattle Storm,Los Angeles Sparks,107,74,181,Seattle Storm,False
+2025,2025-06-13,Seattle Storm,Los Angeles Sparks,107,74,181,Seattle Storm,False
+2025,2025-06-05,Golden State Valkyries,New York Liberty,77,82,159,New York Liberty,True
+2025,2025-06-05,Golden State Valkyries,New York Liberty,77,82,159,New York Liberty,True
+2025,2025-06-03,Seattle Storm,Los Angeles Sparks,70,81,151,Los Angeles Sparks,True
+2025,2025-06-03,Washington Mystics,Los Angeles Sparks,75,90,165,Los Angeles Sparks,True
+2025,2025-06-03,Washington Mystics,Los Angeles Sparks,75,90,165,Los Angeles Sparks,True
+2025,2025-06-03,Seattle Storm,Los Angeles Sparks,70,81,151,Los Angeles Sparks,True
+2025,2025-05-05,Indiana Fever,Phoenix Mercury,100,92,192,Indiana Fever,False
+2025,2025-05-05,Indiana Fever,Phoenix Mercury,100,92,192,Indiana Fever,False
+2024,2024-09-29,Connecticut Sun,Atlanta Dream,86,73,159,Connecticut Sun,False
+2024,2024-09-29,Connecticut Sun,Atlanta Dream,86,73,159,Connecticut Sun,False
+2024,2024-09-19,Indiana Fever,Golden State Valkyries,80,74,154,Indiana Fever,False
+2024,2024-09-19,Indiana Fever,Golden State Valkyries,80,74,154,Indiana Fever,False
+2024,2024-09-17,Washington Mystics,Los Angeles Sparks,88,91,179,Los Angeles Sparks,True
+2024,2024-09-17,Washington Mystics,Los Angeles Sparks,88,91,179,Los Angeles Sparks,True
+2024,2024-09-03,Indiana Fever,Golden State Valkyries,109,106,215,Indiana Fever,False
+2024,2024-09-03,Indiana Fever,Golden State Valkyries,109,106,215,Indiana Fever,False
+2024,2024-08-29,New York Liberty,Golden State Valkyries,106,91,197,New York Liberty,False
+2024,2024-08-29,New York Liberty,Golden State Valkyries,106,91,197,New York Liberty,False
+2024,2024-08-26,Los Angeles Sparks,Seattle Storm,73,72,145,Los Angeles Sparks,False
+2024,2024-08-26,Los Angeles Sparks,Seattle Storm,73,72,145,Los Angeles Sparks,False
+2024,2024-08-25,Golden State Valkyries,Indiana Fever,72,71,143,Golden State Valkyries,False
+2024,2024-08-25,Golden State Valkyries,Indiana Fever,72,71,143,Golden State Valkyries,False
+2024,2024-08-21,Phoenix Mercury,Indiana Fever,87,84,171,Phoenix Mercury,False
+2024,2024-08-21,Phoenix Mercury,Indiana Fever,87,84,171,Phoenix Mercury,False
+2024,2024-08-15,Connecticut Sun,Atlanta Dream,93,73,166,Connecticut Sun,False
+2024,2024-08-15,Connecticut Sun,Atlanta Dream,93,73,166,Connecticut Sun,False
+2024,2024-08-05,Indiana Fever,Golden State Valkyries,79,78,157,Indiana Fever,False
+2024,2024-08-05,Indiana Fever,Golden State Valkyries,79,78,157,Indiana Fever,False
+2024,2024-08-01,Los Angeles Sparks,Washington Mystics,89,86,175,Los Angeles Sparks,False
+2024,2024-08-01,Los Angeles Sparks,Washington Mystics,89,86,175,Los Angeles Sparks,False
+2024,2024-07-30,Indiana Fever,Phoenix Mercury,95,95,190,Phoenix Mercury,False
+2024,2024-07-30,Indiana Fever,Phoenix Mercury,95,95,190,Phoenix Mercury,False
+2024,2024-07-29,Golden State Valkyries,Indiana Fever,107,106,213,Golden State Valkyries,False
+2024,2024-07-29,Golden State Valkyries,Indiana Fever,107,106,213,Golden State Valkyries,False
+2024,2024-07-28,Los Angeles Sparks,Washington Mystics,95,81,176,Los Angeles Sparks,False
+2024,2024-07-28,Los Angeles Sparks,Washington Mystics,95,81,176,Los Angeles Sparks,False
+2024,2024-07-20,Los Angeles Sparks,Washington Mystics,70,70,140,Washington Mystics,False
+2024,2024-07-20,Los Angeles Sparks,Washington Mystics,70,70,140,Washington Mystics,False
+2024,2024-06-28,Los Angeles Sparks,Seattle Storm,86,96,182,Seattle Storm,True
+2024,2024-06-28,Los Angeles Sparks,Seattle Storm,86,96,182,Seattle Storm,True
+2024,2024-06-24,Los Angeles Sparks,Seattle Storm,97,101,198,Seattle Storm,True
+2024,2024-06-24,Los Angeles Sparks,Seattle Storm,97,101,198,Seattle Storm,True
+2024,2024-06-23,Connecticut Sun,Atlanta Dream,101,75,176,Connecticut Sun,False
+2024,2024-06-23,Connecticut Sun,Atlanta Dream,101,75,176,Connecticut Sun,False
+2024,2024-06-12,New York Liberty,Golden State Valkyries,72,108,180,Golden State Valkyries,True
+2024,2024-06-12,New York Liberty,Golden State Valkyries,72,108,180,Golden State Valkyries,True
+2024,2024-05-24,Indiana Fever,Phoenix Mercury,105,88,193,Indiana Fever,False
+2024,2024-05-24,Indiana Fever,Phoenix Mercury,105,88,193,Indiana Fever,False
+2024,2024-05-14,New York Liberty,Golden State Valkyries,91,104,195,Golden State Valkyries,True
+2024,2024-05-14,New York Liberty,Golden State Valkyries,91,104,195,Golden State Valkyries,True
+2024,2024-05-08,Washington Mystics,Los Angeles Sparks,100,80,180,Washington Mystics,False
+2024,2024-05-08,Washington Mystics,Los Angeles Sparks,100,80,180,Washington Mystics,False
+2023,2023-09-25,Indiana Fever,Phoenix Mercury,110,74,184,Indiana Fever,False
+2023,2023-09-25,Atlanta Dream,Connecticut Sun,108,110,218,Connecticut Sun,True
+2023,2023-09-25,Indiana Fever,Phoenix Mercury,110,74,184,Indiana Fever,False
+2023,2023-09-25,Atlanta Dream,Connecticut Sun,108,110,218,Connecticut Sun,True
+2023,2023-09-23,Indiana Fever,Phoenix Mercury,80,81,161,Phoenix Mercury,True
+2023,2023-09-23,Indiana Fever,Phoenix Mercury,80,81,161,Phoenix Mercury,True
+2023,2023-09-17,Los Angeles Sparks,Washington Mystics,71,94,165,Washington Mystics,True
+2023,2023-09-17,Los Angeles Sparks,Seattle Storm,97,104,201,Seattle Storm,True
+2023,2023-09-17,Los Angeles Sparks,Washington Mystics,71,94,165,Washington Mystics,True
+2023,2023-09-17,Los Angeles Sparks,Seattle Storm,97,104,201,Seattle Storm,True
+2023,2023-09-11,Seattle Storm,Los Angeles Sparks,82,92,174,Los Angeles Sparks,True
+2023,2023-09-11,Seattle Storm,Los Angeles Sparks,82,92,174,Los Angeles Sparks,True
+2023,2023-09-05,Seattle Storm,Los Angeles Sparks,83,100,183,Los Angeles Sparks,True
+2023,2023-09-05,Seattle Storm,Los Angeles Sparks,83,100,183,Los Angeles Sparks,True
+2023,2023-09-02,Los Angeles Sparks,Washington Mystics,92,106,198,Washington Mystics,True
+2023,2023-09-02,Los Angeles Sparks,Washington Mystics,92,106,198,Washington Mystics,True
+2023,2023-08-29,Washington Mystics,Los Angeles Sparks,72,88,160,Los Angeles Sparks,True
+2023,2023-08-29,Washington Mystics,Los Angeles Sparks,72,88,160,Los Angeles Sparks,True
+2023,2023-08-16,Los Angeles Sparks,Seattle Storm,72,71,143,Los Angeles Sparks,False
+2023,2023-08-16,Los Angeles Sparks,Seattle Storm,72,71,143,Los Angeles Sparks,False
+2023,2023-07-21,Los Angeles Sparks,Washington Mystics,87,84,171,Los Angeles Sparks,False
+2023,2023-07-21,Los Angeles Sparks,Washington Mystics,87,84,171,Los Angeles Sparks,False
+2023,2023-07-08,Phoenix Mercury,Indiana Fever,77,71,148,Phoenix Mercury,False
+2023,2023-07-08,Phoenix Mercury,Indiana Fever,77,71,148,Phoenix Mercury,False
+2023,2023-06-16,New York Liberty,Golden State Valkyries,91,93,184,Golden State Valkyries,True
+2023,2023-06-16,New York Liberty,Golden State Valkyries,91,93,184,Golden State Valkyries,True
+2023,2023-06-13,New York Liberty,Golden State Valkyries,85,81,166,New York Liberty,False
+2023,2023-06-13,New York Liberty,Golden State Valkyries,85,81,166,New York Liberty,False
+2023,2023-06-09,Los Angeles Sparks,Seattle Storm,87,82,169,Los Angeles Sparks,False
+2023,2023-06-09,Los Angeles Sparks,Seattle Storm,87,82,169,Los Angeles Sparks,False
+2023,2023-06-07,Golden State Valkyries,Indiana Fever,107,79,186,Golden State Valkyries,False
+2023,2023-06-07,Golden State Valkyries,Indiana Fever,107,79,186,Golden State Valkyries,False
+2023,2023-06-06,Golden State Valkyries,New York Liberty,74,103,177,New York Liberty,True
+2023,2023-06-06,Golden State Valkyries,New York Liberty,74,103,177,New York Liberty,True
+2023,2023-05-19,Indiana Fever,Golden State Valkyries,75,77,152,Golden State Valkyries,True
+2023,2023-05-19,Indiana Fever,Golden State Valkyries,75,77,152,Golden State Valkyries,True
+2023,2023-05-15,Atlanta Dream,Connecticut Sun,78,102,180,Connecticut Sun,True
+2023,2023-05-15,Atlanta Dream,Connecticut Sun,78,102,180,Connecticut Sun,True
+2023,2023-05-13,Atlanta Dream,Connecticut Sun,85,72,157,Atlanta Dream,False
+2023,2023-05-13,Atlanta Dream,Connecticut Sun,85,72,157,Atlanta Dream,False
+2022,2022-09-19,Washington Mystics,Los Angeles Sparks,89,76,165,Washington Mystics,False
+2022,2022-09-19,Washington Mystics,Los Angeles Sparks,89,76,165,Washington Mystics,False
+2022,2022-08-13,Seattle Storm,Los Angeles Sparks,101,105,206,Los Angeles Sparks,True
+2022,2022-08-13,Seattle Storm,Los Angeles Sparks,101,105,206,Los Angeles Sparks,True
+2022,2022-08-09,Los Angeles Sparks,Seattle Storm,78,108,186,Seattle Storm,True
+2022,2022-08-09,Los Angeles Sparks,Seattle Storm,78,108,186,Seattle Storm,True
+2022,2022-08-07,Connecticut Sun,Atlanta Dream,91,81,172,Connecticut Sun,False
+2022,2022-08-07,Connecticut Sun,Atlanta Dream,91,81,172,Connecticut Sun,False
+2022,2022-08-05,Golden State Valkyries,New York Liberty,84,82,166,Golden State Valkyries,False
+2022,2022-08-05,Golden State Valkyries,New York Liberty,84,82,166,Golden State Valkyries,False
+2022,2022-07-25,Los Angeles Sparks,Washington Mystics,78,110,188,Washington Mystics,True
+2022,2022-07-25,Los Angeles Sparks,Washington Mystics,78,110,188,Washington Mystics,True
+2022,2022-07-24,Los Angeles Sparks,Seattle Storm,78,82,160,Seattle Storm,True
+2022,2022-07-24,Los Angeles Sparks,Seattle Storm,78,82,160,Seattle Storm,True
+2022,2022-07-11,Golden State Valkyries,Indiana Fever,101,83,184,Golden State Valkyries,False
+2022,2022-07-11,Golden State Valkyries,Indiana Fever,101,83,184,Golden State Valkyries,False
+2022,2022-07-07,Seattle Storm,Los Angeles Sparks,99,88,187,Seattle Storm,False
+2022,2022-07-07,Seattle Storm,Los Angeles Sparks,99,88,187,Seattle Storm,False
+2022,2022-07-05,Golden State Valkyries,New York Liberty,93,80,173,Golden State Valkyries,False
+2022,2022-07-05,Golden State Valkyries,New York Liberty,93,80,173,Golden State Valkyries,False
+2022,2022-07-04,Los Angeles Sparks,Washington Mystics,73,75,148,Washington Mystics,True
+2022,2022-07-04,Los Angeles Sparks,Washington Mystics,73,75,148,Washington Mystics,True
+2022,2022-06-24,Los Angeles Sparks,Seattle Storm,103,101,204,Los Angeles Sparks,False
+2022,2022-06-24,Washington Mystics,Los Angeles Sparks,102,105,207,Los Angeles Sparks,True
+2022,2022-06-24,Washington Mystics,Los Angeles Sparks,102,105,207,Los Angeles Sparks,True
+2022,2022-06-24,Los Angeles Sparks,Seattle Storm,103,101,204,Los Angeles Sparks,False
+2022,2022-06-15,Phoenix Mercury,Indiana Fever,91,96,187,Indiana Fever,True
+2022,2022-06-15,Phoenix Mercury,Indiana Fever,91,96,187,Indiana Fever,True
+2022,2022-06-11,Golden State Valkyries,New York Liberty,89,76,165,Golden State Valkyries,False
+2022,2022-06-11,Golden State Valkyries,New York Liberty,89,76,165,Golden State Valkyries,False
+2022,2022-06-10,Washington Mystics,Los Angeles Sparks,98,104,202,Los Angeles Sparks,True
+2022,2022-06-10,Washington Mystics,Los Angeles Sparks,98,104,202,Los Angeles Sparks,True
+2022,2022-06-09,Phoenix Mercury,Indiana Fever,85,80,165,Phoenix Mercury,False
+2022,2022-06-09,Phoenix Mercury,Indiana Fever,85,80,165,Phoenix Mercury,False
+2022,2022-05-26,Seattle Storm,Los Angeles Sparks,73,104,177,Los Angeles Sparks,True
+2022,2022-05-26,Seattle Storm,Los Angeles Sparks,73,104,177,Los Angeles Sparks,True
+2022,2022-05-22,Connecticut Sun,Atlanta Dream,97,75,172,Connecticut Sun,False
+2022,2022-05-22,Connecticut Sun,Atlanta Dream,97,75,172,Connecticut Sun,False

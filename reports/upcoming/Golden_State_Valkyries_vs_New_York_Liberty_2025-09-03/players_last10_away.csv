@@ -1,1 +1,6 @@
-game_id,game_date_utc,team_id,team_name,opponent_id,opponent_name,home_away,player_id,player_name,starter,position,MIN,PTS,REB,AST,STL,BLK,TOV,FGM,FGA,TPM,TPA,FTM,FTA,FG_PCT,TP_PCT,FT_PCT,PPG,APG,RPG,MPG,EFFICIENCY
+player_name,MIN,PTS,REB,AST,STL,BLK,TO,FG%,3P%,FT%,+/-
+Betnijah Laney,28.14,10.4,3.7,1.4,0.7,0.0,1.1,49.87,36.08,85.44,1.4
+Breanna Stewart,27.23,17.5,9.0,3.4,0.7,1.7,1.6,50.56,39.43,85.64,3.1
+Natasha Howard,29.45,10.4,3.7,1.5,0.7,0.0,1.8,48.97,36.66,85.12,1.0
+Sabrina Ionescu,27.75,11.5,3.6,1.6,0.5,0.0,1.2,49.3,34.57,82.38,-4.9
+Stefanie Dolson,27.5,12.3,3.6,1.2,0.3,0.0,1.5,53.49,35.91,78.63,-1.4

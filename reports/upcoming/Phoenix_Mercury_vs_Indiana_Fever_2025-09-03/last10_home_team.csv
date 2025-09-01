@@ -1,11 +1,11 @@
-season,date,away_team,home_team,away_score,home_score,total_points,winner,away_win,__source_file,__date_parsed
-2025,2025-08-03,Phoenix Mercury,Chicago Sky,83,67,150,Phoenix Mercury,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-03
-2025,2025-08-05,Connecticut Sun,Phoenix Mercury,66,82,148,Phoenix Mercury,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-05
-2025,2025-08-07,Indiana Fever,Phoenix Mercury,60,95,155,Phoenix Mercury,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-07
-2025,2025-08-10,Atlanta Dream,Phoenix Mercury,74,66,140,Atlanta Dream,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-10
-2025,2025-08-15,Las Vegas Aces,Phoenix Mercury,86,83,169,Las Vegas Aces,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-15
-2025,2025-08-17,Phoenix Mercury,Seattle Storm,85,82,167,Phoenix Mercury,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-17
-2025,2025-08-19,Phoenix Mercury,Golden State Valkyries,98,91,189,Phoenix Mercury,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-19
-2025,2025-08-21,Phoenix Mercury,Las Vegas Aces,61,83,144,Las Vegas Aces,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-21
-2025,2025-08-22,Golden State Valkyries,Phoenix Mercury,72,81,153,Phoenix Mercury,False,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-22
-2025,2025-08-26,Phoenix Mercury,Los Angeles Sparks,92,84,176,Phoenix Mercury,True,data\parquet\matches\season=2025\matches_2025.parquet,2025-08-26
+season,date,team,opponent,home_away,team_score,opponent_score,total_points,team_win
+2025,2025-09-30,Phoenix Mercury,Indiana Fever,away,91,94,185,False
+2025,2025-09-30,Phoenix Mercury,Indiana Fever,away,91,94,185,False
+2025,2025-09-27,Phoenix Mercury,Golden State Valkyries,away,110,71,181,True
+2025,2025-09-27,Phoenix Mercury,Golden State Valkyries,away,110,71,181,True
+2025,2025-09-23,Phoenix Mercury,New York Liberty,home,101,105,206,False
+2025,2025-09-23,Phoenix Mercury,New York Liberty,home,101,105,206,False
+2025,2025-09-21,Phoenix Mercury,Atlanta Dream,home,75,83,158,False
+2025,2025-09-21,Phoenix Mercury,Atlanta Dream,home,75,83,158,False
+2025,2025-09-20,Phoenix Mercury,Chicago Sky,away,80,89,169,False
+2025,2025-09-20,Phoenix Mercury,Chicago Sky,away,80,89,169,False

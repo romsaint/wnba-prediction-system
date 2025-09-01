@@ -1,2 +1,6 @@
-game_id,game_date_utc,team_id,team_name,opponent_id,opponent_name,home_away,player_id,player_name,starter,position,MIN,PTS,REB,AST,STL,BLK,TOV,FGM,FGA,TPM,TPA,FTM,FTA,FG_PCT,TP_PCT,FT_PCT,PPG,APG,RPG,MPG,EFFICIENCY
-N/A,N/A,N/A,Los Angeles Sparks,N/A,N/A,away,N/A,Barker,Yes,G,383.0,3.1,2.0,0.9,0.4,0.2,1.3,1.0,3.1,0.6,1.9,0.5,0.7,0.313,0.32,0.778,0.1192307692307692,0.0346153846153846,0.0769230769230769,14.73076923076923,0.3038461538461539
+player_name,MIN,PTS,REB,AST,STL,BLK,TO,FG%,3P%,FT%,+/-
+Amanda Zahui B,28.11,11.8,3.3,1.3,0.6,0.0,1.5,56.73,31.47,83.4,-4.9
+Chelsea Gray,27.34,11.6,3.7,1.3,0.4,0.0,1.6,43.86,34.41,79.41,-3.1
+Kristi Toliver,27.83,11.6,3.2,1.4,0.3,0.0,1.1,54.83,33.16,82.33,-4.7
+Nneka Ogwumike,26.53,19.0,7.6,2.6,0.3,0.2,0.9,49.78,35.44,82.03,-4.2
+Riquna Williams,26.96,12.0,3.1,1.6,0.4,0.0,0.8,50.69,37.58,82.62,2.4
