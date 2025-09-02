@@ -1,76 +1,27 @@
-# Head-to-Head Analysis: Phoenix Mercury vs Indiana Fever
+# Head-to-Head Report: Phoenix Mercury vs Indiana Fever
 
-## Overall Statistics
+**Total Games**: 12
 
-- **Total Matches**: 12
-- **Phoenix Mercury Wins**: 6
-- **Indiana Fever Wins**: 6
-- **Phoenix Mercury Average Points**: 91.6
-- **Indiana Fever Average Points**: 86.5
-- **Average Margin**: -2.2 points
+**Phoenix Mercury**: 6 wins (50.0%)
+**Indiana Fever**: 6 wins (50.0%)
 
-## Win Percentages
+**Average Total Points**: 168.2
+**Last Meeting**: 2025-08-08
+**Last Winner**: Phoenix Mercury
 
-- **Phoenix Mercury**: 50.0%
-- **Indiana Fever**: 50.0%
+## Detailed H2H Matches
 
-## Recent Matches
-
-**2025-09-30**: Indiana Fever 94 - Phoenix Mercury 91
-  - Winner: Indiana Fever
-  - Margin: -3 points
-  - Total Points: 185
-
-**2025-09-19**: Indiana Fever 77 - Phoenix Mercury 96
-  - Winner: Phoenix Mercury
-  - Margin: 19 points
-  - Total Points: 173
-
-**2025-08-07**: Phoenix Mercury 98 - Indiana Fever 90
-  - Winner: Phoenix Mercury
-  - Margin: 8 points
-  - Total Points: 188
-
-**2025-05-05**: Indiana Fever 100 - Phoenix Mercury 92
-  - Winner: Indiana Fever
-  - Margin: -8 points
-  - Total Points: 192
-
-**2024-08-21**: Phoenix Mercury 87 - Indiana Fever 84
-  - Winner: Phoenix Mercury
-  - Margin: 3 points
-  - Total Points: 171
-
-**2024-07-30**: Indiana Fever 95 - Phoenix Mercury 95
-  - Winner: Phoenix Mercury
-  - Margin: 0 points
-  - Total Points: 190
-
-**2024-05-24**: Indiana Fever 105 - Phoenix Mercury 88
-  - Winner: Indiana Fever
-  - Margin: -17 points
-  - Total Points: 193
-
-**2023-09-25**: Indiana Fever 110 - Phoenix Mercury 74
-  - Winner: Indiana Fever
-  - Margin: -36 points
-  - Total Points: 184
-
-**2023-09-23**: Indiana Fever 80 - Phoenix Mercury 81
-  - Winner: Phoenix Mercury
-  - Margin: 1 points
-  - Total Points: 161
-
-**2023-07-08**: Phoenix Mercury 77 - Indiana Fever 71
-  - Winner: Phoenix Mercury
-  - Margin: 6 points
-  - Total Points: 148
-
-## Season Breakdown
-
-- **2025**: 4 matches
-- **2024**: 3 matches
-- **2023**: 3 matches
-- **2022**: 2 matches
-
-*Showing 10 most recent matches. Total: 12 matches across 4 seasons.*
+| Date | Home Team | Away Team | Home Score | Away Score | Winner | Total Points |
+|------|-----------|-----------|------------|------------|--------|--------------|
+| 2025-08-08 | Phoenix Mercury | Indiana Fever | 95.0 | 60.0 | Phoenix Mercury | 155.0 |
+| 2025-07-30 | Indiana Fever | Phoenix Mercury | 107.0 | 101.0 | Indiana Fever | 208.0 |
+| 2024-08-16 | Indiana Fever | Phoenix Mercury | 98.0 | 89.0 | Indiana Fever | 187.0 |
+| 2024-07-12 | Indiana Fever | Phoenix Mercury | 95.0 | 86.0 | Indiana Fever | 181.0 |
+| 2024-06-30 | Phoenix Mercury | Indiana Fever | 82.0 | 88.0 | Indiana Fever | 170.0 |
+| 2023-08-20 | Phoenix Mercury | Indiana Fever | 73.0 | 83.0 | Indiana Fever | 156.0 |
+| 2023-08-01 | Indiana Fever | Phoenix Mercury | 72.0 | 71.0 | Indiana Fever | 143.0 |
+| 2023-06-30 | Phoenix Mercury | Indiana Fever | 85.0 | 63.0 | Phoenix Mercury | 148.0 |
+| 2023-06-11 | Indiana Fever | Phoenix Mercury | 82.0 | 85.0 | Phoenix Mercury | 167.0 |
+| 2022-06-30 | Phoenix Mercury | Indiana Fever | 99.0 | 78.0 | Phoenix Mercury | 177.0 |
+| 2022-06-28 | Phoenix Mercury | Indiana Fever | 83.0 | 71.0 | Phoenix Mercury | 154.0 |
+| 2022-06-15 | Indiana Fever | Phoenix Mercury | 80.0 | 93.0 | Phoenix Mercury | 173.0 |

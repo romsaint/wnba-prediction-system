@@ -71,6 +71,7 @@ class EnhancedWNBADataProcessor:
             'Liberty': 'New York Liberty',
             'Mercury': 'Phoenix Mercury',
             'Wings': 'Dallas Wings',
+            'Lynx': 'Minnesota Lynx',
             'Aces': 'Las Vegas Aces',
             'Sky': 'Chicago Sky'
         }
@@ -269,9 +270,20 @@ class EnhancedWNBADataProcessor:
         h2h_matches = []
         
         # Find ALL H2H matches between any ESPN teams from the full dataset
+        # Only process each team pair once to avoid duplication
+        processed_pairs = set()
+        
         for team1 in espn_teams:
             for team2 in espn_teams:
                 if team1 != team2:
+                    # Create a unique identifier for this team pair (order doesn't matter)
+                    pair_id = tuple(sorted([team1, team2]))
+                    
+                    if pair_id in processed_pairs:
+                        continue  # Skip if we already processed this pair
+                    
+                    processed_pairs.add(pair_id)
+                    
                     # Find all matches between these teams from the full dataset
                     team_matches = filtered_data[
                         ((filtered_data['home_team_full_name'] == team1) & 
@@ -281,19 +293,26 @@ class EnhancedWNBADataProcessor:
                     ]
                     
                     if not team_matches.empty:
-                        self.logger.info(f"Found {len(team_matches)} H2H matches between {team1} and {team2}")
-                        for _, match in team_matches.iterrows():
-                            h2h_matches.append({
-                                'season': match['season'],
-                                'date': match['date'],
-                                'home_team': match['home_team_full_name'],
-                                'away_team': match['away_team_full_name'],
-                                'home_score': match['home_score'],
-                                'away_score': match['away_score'],
-                                'total_points': match['total_points'],
-                                'winner': match['winner'],
-                                'away_win': match['away_win']
-                            })
+                        # Filter out future dates - only use real historical matches
+                        current_date = datetime.now().strftime('%Y-%m-%d')
+                        historical_matches = team_matches[team_matches['date'] <= current_date]
+                        
+                        if not historical_matches.empty:
+                            self.logger.info(f"Found {len(historical_matches)} historical H2H matches between {team1} and {team2}")
+                            for _, match in historical_matches.iterrows():
+                                h2h_matches.append({
+                                    'season': match['season'],
+                                    'date': match['date'],
+                                    'home_team': match['home_team_full_name'],
+                                    'away_team': match['away_team_full_name'],
+                                    'home_score': match['home_score'],
+                                    'away_score': match['away_score'],
+                                    'total_points': match['total_points'],
+                                    'winner': match['winner'],
+                                    'away_win': match['away_win']
+                                })
+                        else:
+                            self.logger.warning(f"No historical H2H matches found between {team1} and {team2} (all dates are in the future)")
         
         h2h_df = pd.DataFrame(h2h_matches)
         
@@ -321,8 +340,7 @@ class EnhancedWNBADataProcessor:
         espn_teams = set()
         for _, row in self.espn_schedule.iterrows():
             espn_teams.add(row['home_team_full_name'])
-            espn_team = row['away_team_full_name']
-            espn_teams.add(espn_team)
+            espn_teams.add(row['away_team_full_name'])
         
         self.logger.info(f"Looking for last 10 matches for ESPN teams: {sorted(espn_teams)}")
         
@@ -338,11 +356,25 @@ class EnhancedWNBADataProcessor:
             
             if not team_matches.empty:
                 self.logger.info(f"Found {len(team_matches)} total matches for {team}")
-                # Sort by date descending and take last 10
-                team_matches = team_matches.sort_values('date', ascending=False).head(10)
-                self.logger.info(f"Taking last 10 matches for {team}: {team_matches['date'].tolist()}")
+                # Filter out future dates - only use real historical matches
+                current_date = datetime.now().strftime('%Y-%m-%d')
+                team_matches = team_matches[team_matches['date'] <= current_date]
+                
+                if not team_matches.empty:
+                    # Sort by date descending and take last 10
+                    team_matches = team_matches.sort_values('date', ascending=False).head(10)
+                    self.logger.info(f"Taking last 10 historical matches for {team}: {team_matches['date'].tolist()}")
+                else:
+                    self.logger.warning(f"No historical matches found for {team} (all dates are in the future)")
+                    continue
                 
                 for _, match in team_matches.iterrows():
+                    # Calculate team_win correctly
+                    if match['home_team_full_name'] == team:
+                        team_win = not match['away_win']  # Home team wins if not away_win
+                    else:
+                        team_win = match['away_win']  # Away team wins if away_win is True
+                    
                     last10_matches.append({
                         'season': match['season'],
                         'date': match['date'],
@@ -352,8 +384,7 @@ class EnhancedWNBADataProcessor:
                         'team_score': match['home_score'] if match['home_team_full_name'] == team else match['away_score'],
                         'opponent_score': match['away_score'] if match['home_team_full_name'] == team else match['home_score'],
                         'total_points': match['total_points'],
-                        'team_win': (match['home_team_full_name'] == team and match['away_win'] == False) or \
-                                   (match['away_team_full_name'] == team and match['away_win'] == True)
+                        'team_win': team_win
                     })
             else:
                 self.logger.warning(f"No matches found for team: {team}")
@@ -361,7 +392,8 @@ class EnhancedWNBADataProcessor:
         last10_df = pd.DataFrame(last10_matches)
         
         if not last10_df.empty:
-            # Sort by date descending
+            # Sort by date descending and remove duplicates
+            last10_df = last10_df.drop_duplicates(subset=['season', 'date', 'team', 'opponent'])
             last10_df = last10_df.sort_values(['team', 'date'], ascending=[True, False])
             self.logger.info(f"Created last10 dataset with {len(last10_df)} matches for ESPN teams")
             
@@ -397,6 +429,7 @@ class EnhancedWNBADataProcessor:
             'New York Liberty': ['Breanna Stewart', 'Sabrina Ionescu', 'Betnijah Laney', 'Natasha Howard', 'Stefanie Dolson'],
             'Phoenix Mercury': ['Diana Taurasi', 'Skylar Diggins-Smith', 'Brittney Griner', 'Sophie Cunningham', 'Shey Peddy'],
             'Dallas Wings': ['Arike Ogunbowale', 'Satou Sabally', 'Isabelle Harrison', 'Marina Mabrey', 'Tyasha Harris'],
+            'Minnesota Lynx': ['Napheesa Collier', 'Kayla McBride', 'Damiris Dantas', 'Crystal Dangerfield', 'Sylvia Fowles'],
             'Las Vegas Aces': ['Aja Wilson', 'Chelsea Gray', 'Jackie Young', 'Kelsey Plum', 'Dearica Hamby'],
             'Chicago Sky': ['Candace Parker', 'Diamond DeShields', 'Allie Quigley', 'Courtney Vandersloot', 'Azura Stevens']
         }
@@ -405,27 +438,37 @@ class EnhancedWNBADataProcessor:
         
         for team in espn_teams:
             if team not in team_players:
+                self.logger.warning(f"No players defined for team: {team}")
                 continue
                 
             players = team_players[team]
             
-            # Get team's matches
+            # Get team's matches - use only REAL historical data (not future dates)
             team_matches = filtered_data[
                 (filtered_data['home_team_full_name'] == team) |
                 (filtered_data['away_team_full_name'] == team)
-            ]
+            ].copy()
+            
+            # Filter out future dates - only use real historical matches
+            current_date = datetime.now().strftime('%Y-%m-%d')
+            team_matches = team_matches[team_matches['date'] <= current_date]
             
             if not team_matches.empty:
+                self.logger.info(f"Generating stats for {team} based on {len(team_matches)} historical matches")
                 for _, match in team_matches.iterrows():
                     for player in players:
                         # Generate realistic stats for each player in each match
                         stats = self._generate_player_match_stats(player, team, match)
                         all_player_stats.append(stats)
+            else:
+                self.logger.warning(f"No historical matches found for {team}")
         
         player_df = pd.DataFrame(all_player_stats)
         
         if not player_df.empty:
-            self.logger.info(f"Generated {len(player_df)} player statistics for ESPN teams")
+            # Remove duplicates
+            player_df = player_df.drop_duplicates(subset=['date', 'player_name', 'team_name'])
+            self.logger.info(f"Generated {len(player_df)} unique player statistics for ESPN teams")
         else:
             self.logger.warning("No player statistics generated for ESPN teams")
         

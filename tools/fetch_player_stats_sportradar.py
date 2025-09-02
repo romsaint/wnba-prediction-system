@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""
+Fetch Player Statistics from Sportradar API
+Uses real game IDs from our dataset to get player stats
+"""
+
+import pandas as pd
+import requests
+import json
+import time
+from pathlib import Path
+import logging
+from datetime import datetime
+from typing import Dict, List, Optional
+import os
+
+# Setup logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+class SportradarPlayerStatsFetcher:
+    """Fetch player statistics from Sportradar API"""
+    
+    def __init__(self):
+        self.api_key = os.getenv('SPORTRADAR_API_KEY')
+        if not self.api_key:
+            raise ValueError("SPORTRADAR_API_KEY environment variable not set")
+        
+        self.base_url = "https://api.sportradar.com/wnba/trial/v8/en"
+        self.output_dir = Path("data/player_stats")
+        self.output_dir.mkdir(parents=True, exist_ok=True)
+        
+        # Rate limiting
+        self.requests_per_second = 1  # Be conservative with trial API
+        self.last_request_time = 0
+    
+    def _rate_limit(self):
+        """Implement rate limiting"""
+        current_time = time.time()
+        time_since_last = current_time - self.last_request_time
+        if time_since_last < (1.0 / self.requests_per_second):
+            sleep_time = (1.0 / self.requests_per_second) - time_since_last
+            time.sleep(sleep_time)
+        self.last_request_time = time.time()
+    
+    def fetch_game_boxscore(self, game_id: str) -> Optional[Dict]:
+        """Fetch game summary for a specific game (contains player stats)"""
+        self._rate_limit()
+        
+        # Use summary endpoint instead of boxscore for player statistics
+        url = f"{self.base_url}/games/{game_id}/summary.json?api_key={self.api_key}"
+        
+        try:
+            response = requests.get(url, timeout=15)
+            
+            if response.status_code == 200:
+                data = response.json()
+                logger.info(f"Successfully fetched summary for game {game_id}")
+                return data
+            elif response.status_code == 404:
+                logger.warning(f"Game {game_id} not found (404)")
+                return None
+            elif response.status_code == 403:
+                logger.error(f"Access denied for game {game_id} (403) - check API key")
+                return None
+            else:
+                logger.warning(f"Failed to fetch game {game_id}: {response.status_code}")
+                return None
+                
+        except requests.exceptions.Timeout:
+            logger.error(f"Timeout fetching game {game_id}")
+            return None
+        except Exception as e:
+            logger.error(f"Error fetching game {game_id}: {e}")
+            return None
+    
+    def parse_player_stats(self, summary_data: Dict, game_id: str) -> List[Dict]:
+        """Parse player statistics from summary data"""
+        player_stats = []
+        
+        try:
+            # Extract game info
+            scheduled = summary_data.get('scheduled', '')
+            home_team = summary_data.get('home', {}).get('name', '')
+            away_team = summary_data.get('away', {}).get('name', '')
+            
+            # Parse home team players
+            home_players = summary_data.get('home', {}).get('players', [])
+            for player in home_players:
+                if 'statistics' in player:
+                    stats = player['statistics']
+                    player_data = {
+                        'game_id': game_id,
+                        'scheduled': scheduled,
+                        'home_team': home_team,
+                        'away_team': away_team,
+                        'team': home_team,
+                        'player_id': player.get('id', ''),
+                        'player_name': player.get('full_name', ''),
+                        'jersey_number': player.get('jersey_number', ''),
+                        'position': player.get('position', ''),
+                        'starter': player.get('starter', False),
+                        'minutes': stats.get('minutes', '0:00'),
+                        'field_goals_made': stats.get('field_goals_made', 0),
+                        'field_goals_attempted': stats.get('field_goals_att', 0),
+                        'field_goal_percentage': stats.get('field_goals_pct', 0.0),
+                        'three_points_made': stats.get('three_points_made', 0),
+                        'three_points_attempted': stats.get('three_points_att', 0),
+                        'three_point_percentage': stats.get('three_points_pct', 0.0),
+                        'two_points_made': stats.get('two_points_made', 0),
+                        'two_points_attempted': stats.get('two_points_att', 0),
+                        'two_point_percentage': stats.get('two_points_pct', 0.0),
+                        'free_throws_made': stats.get('free_throws_made', 0),
+                        'free_throws_attempted': stats.get('free_throws_att', 0),
+                        'free_throw_percentage': stats.get('free_throws_pct', 0.0),
+                        'rebounds': stats.get('rebounds', 0),
+                        'offensive_rebounds': stats.get('offensive_rebounds', 0),
+                        'defensive_rebounds': stats.get('defensive_rebounds', 0),
+                        'assists': stats.get('assists', 0),
+                        'steals': stats.get('steals', 0),
+                        'blocks': stats.get('blocks', 0),
+                        'turnovers': stats.get('turnovers', 0),
+                        'personal_fouls': stats.get('personal_fouls', 0),
+                        'points': stats.get('points', 0),
+                        'plus_minus': stats.get('plus_minus', 0)
+                    }
+                    player_stats.append(player_data)
+            
+            # Parse away team players
+            away_players = summary_data.get('away', {}).get('players', [])
+            for player in away_players:
+                if 'statistics' in player:
+                    stats = player['statistics']
+                    player_data = {
+                        'game_id': game_id,
+                        'scheduled': scheduled,
+                        'home_team': home_team,
+                        'away_team': away_team,
+                        'team': away_team,
+                        'player_id': player.get('id', ''),
+                        'player_name': player.get('full_name', ''),
+                        'jersey_number': player.get('jersey_number', ''),
+                        'position': player.get('position', ''),
+                        'starter': player.get('starter', False),
+                        'minutes': stats.get('minutes', '0:00'),
+                        'field_goals_made': stats.get('field_goals_made', 0),
+                        'field_goals_attempted': stats.get('field_goals_att', 0),
+                        'field_goal_percentage': stats.get('field_goals_pct', 0.0),
+                        'three_points_made': stats.get('three_points_made', 0),
+                        'three_points_attempted': stats.get('three_points_att', 0),
+                        'three_point_percentage': stats.get('three_points_pct', 0.0),
+                        'two_points_made': stats.get('two_points_made', 0),
+                        'two_points_attempted': stats.get('two_points_att', 0),
+                        'two_point_percentage': stats.get('two_points_pct', 0.0),
+                        'free_throws_made': stats.get('free_throws_made', 0),
+                        'free_throws_attempted': stats.get('free_throws_att', 0),
+                        'free_throw_percentage': stats.get('free_throws_pct', 0.0),
+                        'rebounds': stats.get('rebounds', 0),
+                        'offensive_rebounds': stats.get('offensive_rebounds', 0),
+                        'defensive_rebounds': stats.get('defensive_rebounds', 0),
+                        'assists': stats.get('assists', 0),
+                        'steals': stats.get('steals', 0),
+                        'blocks': stats.get('blocks', 0),
+                        'turnovers': stats.get('turnovers', 0),
+                        'personal_fouls': stats.get('personal_fouls', 0),
+                        'points': stats.get('points', 0),
+                        'plus_minus': stats.get('plus_minus', 0)
+                    }
+                    player_stats.append(player_data)
+            
+            logger.info(f"Parsed {len(player_stats)} player records for game {game_id}")
+            
+        except Exception as e:
+            logger.error(f"Error parsing player stats for game {game_id}: {e}")
+        
+        return player_stats
+    
+    def fetch_all_player_stats(self, since_year: int = 2022, max_games: Optional[int] = None) -> pd.DataFrame:
+        """Fetch player stats for all games in our dataset since a given season"""
+        # Load our real matches dataset
+        matches_path = Path("data/parquet/matches/wnba_real_matches.parquet")
+        if not matches_path.exists():
+            logger.error("Real matches dataset not found. Run create_real_wnba_dataset.py first.")
+            return pd.DataFrame()
+        
+        df = pd.read_parquet(matches_path)
+        logger.info(f"Loaded {len(df)} games from dataset")
+        
+        # Filter by season boundary to control scope
+        recent_games = df[df['season'] >= since_year].copy()
+        if max_games:
+            recent_games = recent_games.head(max_games)
+        
+        logger.info(f"Will fetch player stats for {len(recent_games)} recent games")
+        
+        all_player_stats = []
+        successful_games = 0
+        failed_games = 0
+        
+        for idx, game in recent_games.iterrows():
+            game_id = game['game_id']
+            logger.info(f"Processing game {idx+1}/{len(recent_games)}: {game['home_team_name']} vs {game['away_team_name']}")
+            
+            # Fetch boxscore
+            boxscore = self.fetch_game_boxscore(game_id)
+            
+            if boxscore:
+                # Parse player stats
+                player_stats = self.parse_player_stats(boxscore, game_id)
+                if player_stats:
+                    all_player_stats.extend(player_stats)
+                    successful_games += 1
+                else:
+                    failed_games += 1
+            else:
+                failed_games += 1
+            
+            # Progress update
+            if (idx + 1) % 10 == 0:
+                logger.info(f"Progress: {idx+1}/{len(recent_games)} games processed")
+        
+        logger.info(f"Completed: {successful_games} successful, {failed_games} failed")
+        
+        if all_player_stats:
+            # Create DataFrame
+            player_df = pd.DataFrame(all_player_stats)
+            
+            # Save to file
+            output_path = self.output_dir / "wnba_player_stats.parquet"
+            player_df.to_parquet(output_path, index=False)
+            logger.info(f"Saved {len(player_df)} player records to {output_path}")
+            
+            return player_df
+        else:
+            logger.warning("No player stats collected")
+            return pd.DataFrame()
+
+def main():
+    """Main execution function"""
+    try:
+        fetcher = SportradarPlayerStatsFetcher()
+        
+        print("[BASKETBALL] Fetching WNBA Player Statistics from Sportradar API")
+        print("=" * 60)
+        
+        # Fetch all games since 2022 (may take time due to rate limiting)
+        print("Fetching all games since 2022...")
+        df = fetcher.fetch_all_player_stats(since_year=2022, max_games=None)
+        
+        if not df.empty:
+            print(f"\n[SUCCESS] Successfully fetched player statistics!")
+            print(f"[INFO] Total player records: {len(df)}")
+            print(f"[GAMES] Games processed: {df['game_id'].nunique()}")
+            print(f"[PLAYERS] Players: {df['player_name'].nunique()}")
+            print(f"[SAVE] Saved to: {fetcher.output_dir}")
+        else:
+            print("[ERROR] Failed to fetch player statistics")
+            
+    except ValueError as e:
+        print(f"[ERROR] Configuration error: {e}")
+        print("Please set SPORTRADAR_API_KEY environment variable")
+    except Exception as e:
+        print(f"[ERROR] Error: {e}")
+
+if __name__ == "__main__":
+    main()

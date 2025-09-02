@@ -1,63 +1,30 @@
-# Head-to-Head Analysis: Chicago Sky vs Connecticut Sun
+# Head-to-Head Report: Chicago Sky vs Connecticut Sun
 
-## Overall Statistics
+**Total Games**: 15
 
-- **Total Matches**: 9
-- **Chicago Sky Wins**: 6
-- **Connecticut Sun Wins**: 3
-- **Chicago Sky Average Points**: 94.6
-- **Connecticut Sun Average Points**: 94.8
-- **Average Margin**: 3.1 points
+**Chicago Sky**: 6 wins (40.0%)
+**Connecticut Sun**: 9 wins (60.0%)
 
-## Win Percentages
+**Average Total Points**: 164.1
+**Last Meeting**: 2025-08-23
+**Last Winner**: Connecticut Sun
 
-- **Chicago Sky**: 66.7%
-- **Connecticut Sun**: 33.3%
+## Detailed H2H Matches
 
-## Recent Matches
-
-**2025-06-05**: Connecticut Sun 110 - Chicago Sky 108
-  - Winner: Connecticut Sun
-  - Margin: -2 points
-  - Total Points: 218
-
-**2025-05-17**: Connecticut Sun 107 - Chicago Sky 111
-  - Winner: Chicago Sky
-  - Margin: 4 points
-  - Total Points: 218
-
-**2024-09-24**: Connecticut Sun 79 - Chicago Sky 97
-  - Winner: Chicago Sky
-  - Margin: 18 points
-  - Total Points: 176
-
-**2024-08-28**: Chicago Sky 82 - Connecticut Sun 78
-  - Winner: Chicago Sky
-  - Margin: 4 points
-  - Total Points: 160
-
-**2024-08-06**: Connecticut Sun 103 - Chicago Sky 109
-  - Winner: Chicago Sky
-  - Margin: 6 points
-  - Total Points: 212
-
-**2024-07-19**: Chicago Sky 91 - Connecticut Sun 82
-  - Winner: Chicago Sky
-  - Margin: 9 points
-  - Total Points: 173
-
-**2024-07-11**: Connecticut Sun 84 - Chicago Sky 79
-  - Winner: Connecticut Sun
-  - Margin: -5 points
-  - Total Points: 163
-
-**2023-08-25**: Connecticut Sun 108 - Chicago Sky 93
-  - Winner: Connecticut Sun
-  - Margin: -15 points
-  - Total Points: 201
-
-**2022-05-18**: Connecticut Sun 87 - Chicago Sky 96
-  - Winner: Chicago Sky
-  - Margin: 9 points
-  - Total Points: 183
-
+| Date | Home Team | Away Team | Home Score | Away Score | Winner | Total Points |
+|------|-----------|-----------|------------|------------|--------|--------------|
+| 2025-08-23 | Chicago Sky | Connecticut Sun | 84.0 | 94.0 | Connecticut Sun | 178.0 |
+| 2025-08-13 | Connecticut Sun | Chicago Sky | 71.0 | 62.0 | Connecticut Sun | 133.0 |
+| 2025-06-15 | Connecticut Sun | Chicago Sky | 66.0 | 78.0 | Chicago Sky | 144.0 |
+| 2024-09-19 | Connecticut Sun | Chicago Sky | 87.0 | 54.0 | Connecticut Sun | 141.0 |
+| 2024-08-23 | Connecticut Sun | Chicago Sky | 82.0 | 80.0 | Connecticut Sun | 162.0 |
+| 2024-06-13 | Chicago Sky | Connecticut Sun | 75.0 | 83.0 | Connecticut Sun | 158.0 |
+| 2024-05-26 | Chicago Sky | Connecticut Sun | 82.0 | 86.0 | Connecticut Sun | 168.0 |
+| 2023-09-10 | Connecticut Sun | Chicago Sky | 91.0 | 102.0 | Chicago Sky | 193.0 |
+| 2023-08-20 | Chicago Sky | Connecticut Sun | 73.0 | 79.0 | Connecticut Sun | 152.0 |
+| 2023-07-12 | Chicago Sky | Connecticut Sun | 72.0 | 84.0 | Connecticut Sun | 156.0 |
+| 2023-06-25 | Connecticut Sun | Chicago Sky | 96.0 | 72.0 | Connecticut Sun | 168.0 |
+| 2022-08-07 | Chicago Sky | Connecticut Sun | 94.0 | 91.0 | Chicago Sky | 185.0 |
+| 2022-07-31 | Connecticut Sun | Chicago Sky | 92.0 | 95.0 | Chicago Sky | 187.0 |
+| 2022-06-29 | Chicago Sky | Connecticut Sun | 91.0 | 83.0 | Chicago Sky | 174.0 |
+| 2022-06-10 | Connecticut Sun | Chicago Sky | 79.0 | 83.0 | Chicago Sky | 162.0 |
