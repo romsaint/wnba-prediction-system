@@ -1,0 +1,18 @@
+{
+  "system_info": {
+    "name": "Ultimate WNBA Explain System",
+    "version": "1.0.0",
+    "timestamp": "20250909_115313",
+    "total_matches_analyzed": 0,
+    "features_analyzed": 0,
+    "models_used": [],
+    "shap_available": false
+  },
+  "matches_analysis": [],
+  "summary_statistics": {
+    "total_reports": 0,
+    "successful_analyses": 0,
+    "average_confidence": 0,
+    "recommendations_distribution": {}
+  }
+}

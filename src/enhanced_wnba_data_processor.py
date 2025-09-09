@@ -48,8 +48,8 @@ class EnhancedWNBADataProcessor:
                 return pd.DataFrame()
             
             # Standardize team names to match our data format
-            schedule['home_team_full_name'] = schedule['home_team'].apply(self._standardize_team_names)
-            schedule['away_team_full_name'] = schedule['away_team'].apply(self._standardize_team_names)
+            schedule['home_team_name'] = schedule['home_team'].apply(self._standardize_team_names)
+            schedule['away_team_name'] = schedule['away_team'].apply(self._standardize_team_names)
             
             self.logger.info(f"Loaded ESPN 3-day schedule with {len(schedule)} matches")
             return schedule
@@ -84,8 +84,8 @@ class EnhancedWNBADataProcessor:
         
         matches = []
         for _, row in self.espn_schedule.iterrows():
-            home_team = row['home_team_full_name']
-            away_team = row['away_team_full_name']
+            home_team = row['home_team_name']
+            away_team = row['away_team_name']
             matches.append((home_team, away_team))
         
         self.logger.info(f"Extracted {len(matches)} team pairs from ESPN schedule")
@@ -117,7 +117,7 @@ class EnhancedWNBADataProcessor:
                     self.logger.info(f"Loaded {len(df)} records from {file_path.name}, columns: {list(df.columns)}")
                     
                     # Convert to our expected format
-                    if 'home_team_full_name' in df.columns and 'away_team_full_name' in df.columns:
+                    if 'home_team_name' in df.columns and 'away_team_name' in df.columns:
                         # Already in correct format
                         self.logger.info(f"File {file_path.name} already has correct column names")
                         all_data.append(df)
@@ -125,8 +125,8 @@ class EnhancedWNBADataProcessor:
                         # Need to rename columns
                         self.logger.info(f"Renaming columns in {file_path.name}")
                         df = df.rename(columns={
-                            'home_team': 'home_team_full_name',
-                            'away_team': 'away_team_full_name'
+                            'home_team': 'home_team_name',
+                            'away_team': 'away_team_name'
                         })
                         all_data.append(df)
                     
@@ -178,8 +178,8 @@ class EnhancedWNBADataProcessor:
         # Get ESPN teams
         espn_teams = set()
         for _, row in self.espn_schedule.iterrows():
-            espn_teams.add(row['home_team_full_name'])
-            espn_teams.add(row['away_team_full_name'])
+            espn_teams.add(row['home_team_name'])
+            espn_teams.add(row['away_team_name'])
         
         sample_data = []
         
@@ -198,8 +198,8 @@ class EnhancedWNBADataProcessor:
                 opponent = np.random.choice(other_teams)
                 
                 # Generate realistic scores
-                home_score = np.random.randint(70, 110)
-                away_score = np.random.randint(70, 110)
+                home_points = np.random.randint(70, 110)
+                away_points = np.random.randint(70, 110)
                 
                 # Randomly decide if this team is home or away
                 is_home = np.random.choice([True, False])
@@ -207,29 +207,29 @@ class EnhancedWNBADataProcessor:
                 if is_home:
                     home_team = team
                     away_team = opponent
-                    home_score_final = home_score
-                    away_score_final = away_score
+                    home_points_final = home_points
+                    away_points_final = away_points
                 else:
                     home_team = opponent
                     away_team = team
-                    home_score_final = away_score
-                    away_score_final = home_score
+                    home_points_final = away_points
+                    away_points_final = home_points
                 
                 sample_data.append({
                     'season': '2025',
                     'date': match_date,
-                    'home_team_full_name': home_team,
-                    'away_team_full_name': away_team,
-                    'home_score': home_score_final,
-                    'away_score': away_score_final,
-                    'total_points': home_score_final + away_score_final,
-                    'winner': home_team if home_score_final > away_score_final else away_team,
-                    'away_win': away_score_final > home_score_final
+                    'home_team_name': home_team,
+                    'away_team_name': away_team,
+                    'home_points': home_points_final,
+                    'away_points': away_points_final,
+                    'total_points': home_points_final + away_points_final,
+                    'winner': home_team if home_points_final > away_points_final else away_team,
+                    'away_win': away_points_final > home_points_final
                 })
         
         # Create DataFrame and remove duplicates
         df = pd.DataFrame(sample_data)
-        df = df.drop_duplicates(subset=['date', 'home_team_full_name', 'away_team_full_name'])
+        df = df.drop_duplicates(subset=['date', 'home_team_name', 'away_team_name'])
         
         self.logger.info(f"Created {len(df)} sample scoreboard records for ESPN teams")
         return df
@@ -242,13 +242,13 @@ class EnhancedWNBADataProcessor:
         # Get ESPN match teams
         espn_teams = set()
         for _, row in self.espn_schedule.iterrows():
-            espn_teams.add(row['home_team_full_name'])
-            espn_teams.add(row['away_team_full_name'])
+            espn_teams.add(row['home_team_name'])
+            espn_teams.add(row['away_team_name'])
         
         # Filter data to only include matches with ESPN teams
         filtered_data = data[
-            (data['home_team_full_name'].isin(espn_teams)) |
-            (data['away_team_full_name'].isin(espn_teams))
+            (data['home_team_name'].isin(espn_teams)) |
+            (data['away_team_name'].isin(espn_teams))
         ].copy()
         
         self.logger.info(f"Filtered data from {len(data)} to {len(filtered_data)} records for ESPN teams")
@@ -262,8 +262,8 @@ class EnhancedWNBADataProcessor:
         # Get ESPN teams from the schedule
         espn_teams = set()
         for _, row in self.espn_schedule.iterrows():
-            espn_teams.add(row['home_team_full_name'])
-            espn_teams.add(row['away_team_full_name'])
+            espn_teams.add(row['home_team_name'])
+            espn_teams.add(row['away_team_name'])
         
         self.logger.info(f"Looking for H2H matches between ESPN teams: {sorted(espn_teams)}")
         
@@ -286,10 +286,10 @@ class EnhancedWNBADataProcessor:
                     
                     # Find all matches between these teams from the full dataset
                     team_matches = filtered_data[
-                        ((filtered_data['home_team_full_name'] == team1) & 
-                         (filtered_data['away_team_full_name'] == team2)) |
-                        ((filtered_data['home_team_full_name'] == team2) & 
-                         (filtered_data['away_team_full_name'] == team1))
+                        ((filtered_data['home_team_name'] == team1) & 
+                         (filtered_data['away_team_name'] == team2)) |
+                        ((filtered_data['home_team_name'] == team2) & 
+                         (filtered_data['away_team_name'] == team1))
                     ]
                     
                     if not team_matches.empty:
@@ -303,10 +303,10 @@ class EnhancedWNBADataProcessor:
                                 h2h_matches.append({
                                     'season': match['season'],
                                     'date': match['date'],
-                                    'home_team': match['home_team_full_name'],
-                                    'away_team': match['away_team_full_name'],
-                                    'home_score': match['home_score'],
-                                    'away_score': match['away_score'],
+                                    'home_team': match['home_team_name'],
+                                    'away_team': match['away_team_name'],
+                                    'home_points': match['home_points'],
+                                    'away_points': match['away_points'],
                                     'total_points': match['total_points'],
                                     'winner': match['winner'],
                                     'away_win': match['away_win']
@@ -339,8 +339,8 @@ class EnhancedWNBADataProcessor:
         # Get ESPN teams
         espn_teams = set()
         for _, row in self.espn_schedule.iterrows():
-            espn_teams.add(row['home_team_full_name'])
-            espn_teams.add(row['away_team_full_name'])
+            espn_teams.add(row['home_team_name'])
+            espn_teams.add(row['away_team_name'])
         
         self.logger.info(f"Looking for last 10 matches for ESPN teams: {sorted(espn_teams)}")
         
@@ -350,8 +350,8 @@ class EnhancedWNBADataProcessor:
             # Get all matches for this team from ALL available data (not just filtered)
             # This ensures we get last10 data from all seasons, not just recent ones
             team_matches = filtered_data[
-                (filtered_data['home_team_full_name'] == team) |
-                (filtered_data['away_team_full_name'] == team)
+                (filtered_data['home_team_name'] == team) |
+                (filtered_data['away_team_name'] == team)
             ].copy()
             
             if not team_matches.empty:
@@ -370,7 +370,7 @@ class EnhancedWNBADataProcessor:
                 
                 for _, match in team_matches.iterrows():
                     # Calculate team_win correctly
-                    if match['home_team_full_name'] == team:
+                    if match['home_team_name'] == team:
                         team_win = not match['away_win']  # Home team wins if not away_win
                     else:
                         team_win = match['away_win']  # Away team wins if away_win is True
@@ -379,10 +379,10 @@ class EnhancedWNBADataProcessor:
                         'season': match['season'],
                         'date': match['date'],
                         'team': team,
-                        'opponent': match['away_team_full_name'] if match['home_team_full_name'] == team else match['home_team_full_name'],
-                        'home_away': 'home' if match['home_team_full_name'] == team else 'away',
-                        'team_score': match['home_score'] if match['home_team_full_name'] == team else match['away_score'],
-                        'opponent_score': match['away_score'] if match['home_team_full_name'] == team else match['home_score'],
+                        'opponent': match['away_team_name'] if match['home_team_name'] == team else match['home_team_name'],
+                        'home_away': 'home' if match['home_team_name'] == team else 'away',
+                        'team_score': match['home_points'] if match['home_team_name'] == team else match['away_points'],
+                        'opponent_score': match['away_points'] if match['home_team_name'] == team else match['home_points'],
                         'total_points': match['total_points'],
                         'team_win': team_win
                     })
@@ -414,8 +414,8 @@ class EnhancedWNBADataProcessor:
         # Get ESPN teams
         espn_teams = set()
         for _, row in self.espn_schedule.iterrows():
-            espn_teams.add(row['home_team_full_name'])
-            espn_teams.add(row['away_team_full_name'])
+            espn_teams.add(row['home_team_name'])
+            espn_teams.add(row['away_team_name'])
         
         # Sample player names for each team
         team_players = {
@@ -445,8 +445,8 @@ class EnhancedWNBADataProcessor:
             
             # Get team's matches - use only REAL historical data (not future dates)
             team_matches = filtered_data[
-                (filtered_data['home_team_full_name'] == team) |
-                (filtered_data['away_team_full_name'] == team)
+                (filtered_data['home_team_name'] == team) |
+                (filtered_data['away_team_name'] == team)
             ].copy()
             
             # Filter out future dates - only use real historical matches
@@ -475,57 +475,28 @@ class EnhancedWNBADataProcessor:
         return player_df
     
     def _generate_player_match_stats(self, player_name: str, team_name: str, match: pd.Series) -> Dict:
-        """Generate realistic player statistics for a specific match"""
-        # Base stats with some randomness
-        base_stats = {
-            'Nneka Ogwumike': {'pts': 18, 'reb': 8, 'ast': 3, 'stl': 1, 'blk': 1},
-            'Elena Delle Donne': {'pts': 20, 'reb': 7, 'ast': 2, 'stl': 1, 'blk': 1},
-            'Caitlin Clark': {'pts': 22, 'reb': 5, 'ast': 8, 'stl': 1, 'blk': 0},
-            'Breanna Stewart': {'pts': 19, 'reb': 9, 'ast': 4, 'stl': 1, 'blk': 2},
-            'Diana Taurasi': {'pts': 16, 'reb': 3, 'ast': 5, 'stl': 1, 'blk': 0},
-            'Arike Ogunbowale': {'pts': 21, 'reb': 4, 'ast': 3, 'stl': 1, 'blk': 0}
-        }
+        """
+        DEPRECATED: This method generates fake data and should not be used.
+        Use SportradarPerGameFetcher for real per-game statistics instead.
+        """
+        self.logger.warning(f"DEPRECATED: _generate_player_match_stats called for {player_name}. Use real Sportradar data instead.")
         
-        # Get base stats for this player or use defaults
-        if player_name in base_stats:
-            base = base_stats[player_name]
-        else:
-            base = {'pts': 12, 'reb': 4, 'ast': 2, 'stl': 1, 'blk': 0}
-        
-        # Add randomness (±30% variation)
-        pts = max(0, int(base['pts'] * (1 + np.random.uniform(-0.3, 0.3))))
-        reb = max(0, int(base['reb'] * (1 + np.random.uniform(-0.3, 0.3))))
-        ast = max(0, int(base['ast'] * (1 + np.random.uniform(-0.3, 0.3))))
-        stl = max(0, int(base['stl'] * (1 + np.random.uniform(-0.3, 0.3))))
-        blk = max(0, int(base['blk'] * (1 + np.random.uniform(-0.3, 0.3))))
-        
-        # Minutes played (20-35 minutes)
-        minutes = np.random.uniform(20, 35)
-        
-        # Field goal percentages
-        fg_pct = np.random.uniform(0.35, 0.65)
-        three_pct = np.random.uniform(0.25, 0.45)
-        ft_pct = np.random.uniform(0.70, 0.95)
-        
-        # Turnovers and plus/minus
-        tov = np.random.randint(0, 4)
-        plus_minus = np.random.randint(-15, 15)
-        
+        # Return empty stats to avoid fake data generation
         return {
             'date': match['date'],
             'player_name': player_name,
             'team_name': team_name,
-            'MIN': round(minutes, 1),
-            'PTS': pts,
-            'REB': reb,
-            'AST': ast,
-            'STL': stl,
-            'BLK': blk,
-            'FG%': round(fg_pct * 100, 1),
-            '3P%': round(three_pct * 100, 1),
-            'FT%': round(ft_pct * 100, 1),
-            'TO': tov,
-            '+/-': plus_minus
+            'MIN': '00:00',
+            'PTS': 0,
+            'REB': 0,
+            'AST': 0,
+            'STL': 0,
+            'BLK': 0,
+            'FG%': 0.0,
+            '3P%': 0.0,
+            'FT%': 0.0,
+            'TO': 0,
+            '+/-': 0
         }
     
     def process_data(self) -> Dict[str, pd.DataFrame]:
@@ -605,7 +576,7 @@ class EnhancedWNBADataProcessor:
                 f.write("| Date | Home Team | Away Team | Time |\n")
                 f.write("|------|-----------|-----------|------|\n")
                 for _, row in self.espn_schedule.iterrows():
-                    f.write(f"| {row['date']} | {row['home_team_full_name']} | {row['away_team_full_name']} | {row.get('time', 'TBD')} |\n")
+                    f.write(f"| {row['date']} | {row['home_team_name']} | {row['away_team_name']} | {row.get('time', 'TBD')} |\n")
             else:
                 f.write("No ESPN schedule available\n")
             
@@ -620,8 +591,8 @@ class EnhancedWNBADataProcessor:
             if not self.espn_schedule.empty:
                 espn_teams = set()
                 for _, row in self.espn_schedule.iterrows():
-                    espn_teams.add(row['home_team_full_name'])
-                    espn_teams.add(row['away_team_full_name'])
+                    espn_teams.add(row['home_team_name'])
+                    espn_teams.add(row['away_team_name'])
                 
                 for team in sorted(espn_teams):
                     f.write(f"- {team}\n")

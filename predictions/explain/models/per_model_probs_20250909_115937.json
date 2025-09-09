@@ -1,0 +1,49 @@
+{
+  "timestamp": "20250909_115937",
+  "ensemble_probability": 0.5704213401486965,
+  "winner": "home",
+  "home_probability": 0.5704213401486965,
+  "away_probability": 0.4295786598513035,
+  "per_model_probabilities": {
+    "xgb": {
+      "home_prob": 0.5797252744194402,
+      "away_prob": 0.4202747255805598,
+      "confidence": 0.15945054883888043,
+      "model_name": "XGBoost"
+    },
+    "lgb": {
+      "home_prob": 0.5507416377337431,
+      "away_prob": 0.4492583622662569,
+      "confidence": 0.10148327546748614,
+      "model_name": "LightGBM"
+    },
+    "rf": {
+      "home_prob": 0.5807971082929063,
+      "away_prob": 0.4192028917070937,
+      "confidence": 0.16159421658581263,
+      "model_name": "Random Forest"
+    }
+  },
+  "feature_values": {
+    "home_win_pct": 0.5336553832688262,
+    "away_win_pct": 0.468185231914211,
+    "home_avg_points_for": 77.97002876454883,
+    "away_avg_points_for": 80.22519191634524,
+    "home_avg_points_against": 83.52821821691902,
+    "away_avg_points_against": 82.32271807184645,
+    "win_pct_diff": 0.0654701513546152,
+    "points_diff": -2.2551631517964097,
+    "total_points_expected": 158.19522068089407,
+    "home_rest_days": 2,
+    "away_rest_days": 3,
+    "travel_distance": 429.94230638140664,
+    "is_weekend": false,
+    "season_progress": 0.75,
+    "h2h_home_win_pct": 0.47554933517952036,
+    "h2h_total_games": 5,
+    "home_recent_win_pct": 0.5606690070459254,
+    "away_recent_win_pct": 0.6248435466776274,
+    "home_win_streak": 4,
+    "away_win_streak": 1
+  }
+}

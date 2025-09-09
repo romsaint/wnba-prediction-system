@@ -30,9 +30,12 @@ class SportradarPlayerStatsFetcher:
         self.output_dir = Path("data/player_stats")
         self.output_dir.mkdir(parents=True, exist_ok=True)
         
-        # Rate limiting
-        self.requests_per_second = 1  # Be conservative with trial API
+        # Rate limiting (faster with upgraded API key)
+        self.requests_per_second = 2.0  # 2 requests per second
         self.last_request_time = 0
+        # Simple on-disk cache for game summaries to avoid repeated API calls
+        self.cache_dir = self.output_dir / "cache"
+        self.cache_dir.mkdir(parents=True, exist_ok=True)
     
     def _rate_limit(self):
         """Implement rate limiting"""
@@ -43,36 +46,73 @@ class SportradarPlayerStatsFetcher:
             time.sleep(sleep_time)
         self.last_request_time = time.time()
     
-    def fetch_game_boxscore(self, game_id: str) -> Optional[Dict]:
-        """Fetch game summary for a specific game (contains player stats)"""
-        self._rate_limit()
-        
+    def fetch_game_boxscore(self, game_id: str, bypass_cache: bool = False) -> Optional[Dict]:
+        """Fetch game summary (player stats). If bypass_cache=True, do not read/write disk cache."""
+        cache_path = self.cache_dir / f"{game_id}.json"
+        if not bypass_cache and cache_path.exists():
+            try:
+                with open(cache_path, 'r', encoding='utf-8') as f:
+                    return json.load(f)
+            except Exception:
+                pass
+
         # Use summary endpoint instead of boxscore for player statistics
         url = f"{self.base_url}/games/{game_id}/summary.json?api_key={self.api_key}"
-        
-        try:
-            response = requests.get(url, timeout=15)
-            
-            if response.status_code == 200:
-                data = response.json()
-                logger.info(f"Successfully fetched summary for game {game_id}")
-                return data
-            elif response.status_code == 404:
-                logger.warning(f"Game {game_id} not found (404)")
+
+        max_retries = 4
+        backoff = 0.5
+        for attempt in range(1, max_retries + 1):
+            self._rate_limit()
+            try:
+                response = requests.get(url, timeout=20)
+                status = response.status_code
+                if status == 200:
+                    data = response.json()
+                    if not bypass_cache:
+                        try:
+                            with open(cache_path, 'w', encoding='utf-8') as f:
+                                json.dump(data, f)
+                        except Exception:
+                            pass
+                    logger.info(f"Fetched summary for game {game_id} (cached)")
+                    return data
+                if status == 404:
+                    logger.warning(f"Game {game_id} not found (404)")
+                    return None
+                if status == 403:
+                    logger.error(f"Access denied for game {game_id} (403) - check API key")
+                    return None
+                if status == 429:
+                    # Respect Retry-After if provided
+                    retry_after = response.headers.get('Retry-After')
+                    if retry_after:
+                        try:
+                            sleep_s = float(retry_after)
+                        except Exception:
+                            sleep_s = backoff
+                    else:
+                        sleep_s = backoff
+                    logger.warning(f"Rate limited (429) for game {game_id}, attempt {attempt}/{max_retries}, sleeping {sleep_s:.2f}s")
+                    time.sleep(sleep_s)
+                    backoff = min(backoff * 2.0, 8.0)
+                    continue
+                if 500 <= status < 600:
+                    logger.warning(f"Server error {status} for game {game_id}, attempt {attempt}/{max_retries}")
+                    time.sleep(backoff)
+                    backoff = min(backoff * 2.0, 8.0)
+                    continue
+                logger.warning(f"Failed to fetch game {game_id}: {status}")
                 return None
-            elif response.status_code == 403:
-                logger.error(f"Access denied for game {game_id} (403) - check API key")
-                return None
-            else:
-                logger.warning(f"Failed to fetch game {game_id}: {response.status_code}")
-                return None
-                
-        except requests.exceptions.Timeout:
-            logger.error(f"Timeout fetching game {game_id}")
-            return None
-        except Exception as e:
-            logger.error(f"Error fetching game {game_id}: {e}")
-            return None
+            except requests.exceptions.Timeout:
+                logger.error(f"Timeout fetching game {game_id}, attempt {attempt}/{max_retries}")
+                time.sleep(backoff)
+                backoff = min(backoff * 2.0, 8.0)
+            except Exception as e:
+                logger.error(f"Error fetching game {game_id}: {e}")
+                time.sleep(backoff)
+                backoff = min(backoff * 2.0, 8.0)
+        logger.error(f"Exhausted retries for game {game_id}")
+        return None
     
     def parse_player_stats(self, summary_data: Dict, game_id: str) -> List[Dict]:
         """Parse player statistics from summary data"""

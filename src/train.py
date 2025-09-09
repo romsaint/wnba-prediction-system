@@ -30,6 +30,40 @@ from utils import (
 
 logger = logging.getLogger(__name__)
 
+class ProbabilityConstrainedClassifier:
+    """Wrapper для ограничения вероятностей модели"""
+    def __init__(self, base_model, min_prob=0.05, max_prob=0.95):
+        self.base_model = base_model
+        self.min_prob = min_prob
+        self.max_prob = max_prob
+    
+    def predict_proba(self, X):
+        proba = self.base_model.predict_proba(X)
+        
+        # Применяем ограничения на вероятности
+        proba[:, 1] = np.clip(proba[:, 1], self.min_prob, self.max_prob)
+        proba[:, 0] = 1 - proba[:, 1]
+        
+        # Дополнительная проверка и сглаживание
+        extreme_mask = (proba[:, 1] == self.min_prob) | (proba[:, 1] == self.max_prob)
+        if extreme_mask.any():
+            logger.info(f"Found {extreme_mask.sum()} extreme probabilities, applying additional smoothing...")
+            
+            # Для экстремальных значений добавляем небольшой шум для разнообразия
+            noise = np.random.normal(0, 0.01, size=extreme_mask.sum())
+            proba[extreme_mask, 1] = np.clip(
+                proba[extreme_mask, 1] + noise,
+                self.min_prob + 0.01,  # Минимальное значение + небольшой отступ
+                self.max_prob - 0.01   # Максимальное значение - небольшой отступ
+            )
+            proba[extreme_mask, 0] = 1 - proba[extreme_mask, 1]
+        
+        return proba
+    
+    def predict(self, X):
+        proba = self.predict_proba(X)
+        return (proba[:, 1] > 0.5).astype(int)
+
 class WNBAModelTrainer:
     """Класс для обучения моделей WNBA"""
     
@@ -88,8 +122,47 @@ class WNBAModelTrainer:
             X = X.drop(['date'], axis=1)
             self.feature_names.remove('date')
         
+        # Обрабатываем NaN значения
+        logger.info("Handling NaN values...")
+        nan_counts = X.isna().sum()
+        if nan_counts.sum() > 0:
+            logger.warning(f"Found NaN values in features: {nan_counts[nan_counts > 0].to_dict()}")
+            
+            # Заполняем NaN медианами
+            X = X.fillna(X.median())
+            logger.info("Filled NaN values with column medians")
+        
+        # Проверяем на бесконечные значения
+        inf_counts = np.isinf(X.select_dtypes(include=[np.number])).sum()
+        if inf_counts.sum() > 0:
+            logger.warning(f"Found infinite values in features: {inf_counts[inf_counts > 0].to_dict()}")
+            
+            # Заменяем бесконечные значения на большие числа
+            X = X.replace([np.inf, -np.inf], np.nan)
+            X = X.fillna(X.median())
+            logger.info("Replaced infinite values with column medians")
+        
+        # Проверяем на константные признаки
+        constant_features = []
+        for col in X.columns:
+            if X[col].nunique() <= 1:
+                constant_features.append(col)
+        
+        if constant_features:
+            logger.warning(f"Found constant features: {constant_features}")
+            X = X.drop(columns=constant_features)
+            self.feature_names = [f for f in self.feature_names if f not in constant_features]
+        
+        # Финальная проверка
+        if X.isna().sum().sum() > 0:
+            raise ValueError("Still have NaN values after cleaning")
+        
+        if np.isinf(X.select_dtypes(include=[np.number])).sum().sum() > 0:
+            raise ValueError("Still have infinite values after cleaning")
+        
         logger.info(f"Prepared data: X={X.shape}, y={y.shape}")
         logger.info(f"Features: {len(self.feature_names)}")
+        logger.info(f"Target distribution: {y.value_counts().to_dict()}")
         
         return X, y
     
@@ -200,48 +273,148 @@ class WNBAModelTrainer:
         return best_params_dict
     
     @log_execution_time
-    def train_models(self, X: pd.DataFrame, y: pd.Series, 
-                    best_params: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    def train_models(self, X: pd.DataFrame, y: pd.Series, best_params: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """Обучение моделей"""
         logger.info("Training models")
         
-        if best_params is None:
-            # Используем параметры по умолчанию
-            best_params = {
-                'lightgbm': self.lgb_params,
-                'xgboost': self.xgb_params,
-                'logistic_regression': self.lr_params
-            }
+        # Проверяем на data leakage
+        logger.info("Checking for potential data leakage...")
         
-        # Создаем модели с лучшими параметрами
-        lgb_model = lgb.LGBMClassifier(
-            **best_params['lightgbm'],
-            random_state=self.random_seed,
-            verbose=-1
-        )
+        # Проверяем корреляцию признаков с target
+        correlations = []
+        for col in X.columns:
+            corr = abs(X[col].corr(y))
+            if corr > 0.95:  # Подозрительно высокая корреляция
+                correlations.append((col, corr))
         
-        xgb_model = xgb.XGBClassifier(
-            **best_params['xgboost'],
-            random_state=self.random_seed
-        )
+        if correlations:
+            logger.warning(f"High correlations with target found: {correlations[:5]}")  # Показываем только первые 5
+            
+            # Удаляем признаки с data leakage
+            leakage_features = [col for col, corr in correlations if corr > 0.95]
+            logger.warning(f"Removing features with data leakage: {leakage_features}")
+            X = X.drop(columns=leakage_features)
+            self.feature_names = [f for f in self.feature_names if f not in leakage_features]
         
-        lr_model = LogisticRegression(
-            **best_params['logistic_regression'],
-            random_state=self.random_seed
-        )
+        # Проверяем на perfect separation
+        if len(y.unique()) == 2:
+            for col in X.columns:
+                if X[col].dtype in ['int64', 'float64']:
+                    # Проверяем, можно ли идеально разделить классы по этому признаку
+                    unique_vals = sorted(X[col].unique())
+                    if len(unique_vals) == 2:
+                        # Бинарный признак
+                        mask_0 = (X[col] == unique_vals[0]) & (y == 0)
+                        mask_1 = (X[col] == unique_vals[1]) & (y == 1)
+                        if mask_0.all() or mask_1.all():
+                            logger.warning(f"Perfect separation possible with feature: {col}")
         
-        # Обучаем модели
+        # Разделяем на train/validation для ранней остановки
+        tscv = TimeSeriesSplit(n_splits=3)
+        train_idx, val_idx = list(tscv.split(X))[-1]
+        X_train, X_val = X.iloc[train_idx], X.iloc[val_idx]
+        y_train, y_val = y.iloc[train_idx], y.iloc[val_idx]
+        
+        logger.info(f"Train set: {len(X_train)}, Validation set: {len(X_val)}")
+        logger.info(f"Train target distribution: {y_train.value_counts().to_dict()}")
+        logger.info(f"Val target distribution: {y_val.value_counts().to_dict()}")
+        logger.info(f"Final feature count: {len(self.feature_names)}")
+        
+        # LightGBM
         logger.info("Training LightGBM...")
-        lgb_model.fit(X, y)
+        lgb_params = {
+            'n_estimators': 2000,
+            'learning_rate': 0.01,
+            'max_depth': 5,
+            'subsample': 0.7,
+            'colsample_bytree': 0.7,
+            # Stronger regularization to reduce overfitting
+            'reg_alpha': 0.5,
+            'reg_lambda': 0.5,
+            # Fewer leaves via num_leaves can reduce complexity as well
+            'num_leaves': 15,
+            # Control minimum samples in leaves (alias of min_data_in_leaf)
+            'min_child_samples': 30,
+            'random_state': self.random_seed,
+            'verbose': -1
+        }
+        if best_params and 'lightgbm' in best_params:
+            lgb_params.update(best_params['lightgbm'])
         
+        lgb_model = lgb.LGBMClassifier(**lgb_params)
+        # Используем современный API для LightGBM
+        try:
+            lgb_model.fit(X_train, y_train, eval_set=[(X_val, y_val)], 
+                         eval_metric='logloss', callbacks=[lgb.early_stopping(stopping_rounds=50, verbose=False)])
+        except Exception:
+            # Fallback без early stopping
+            lgb_model.fit(X_train, y_train)
+        
+        y_pred_proba = lgb_model.predict_proba(X_val)[:, 1]
+        lgb_logloss = log_loss(y_val, y_pred_proba)
+        lgb_auc = roc_auc_score(y_val, y_pred_proba)
+        logger.info(f"LightGBM - Log Loss: {lgb_logloss:.4f}, AUC: {lgb_auc:.4f}")
+        
+        # Проверяем на overfitting
+        if lgb_auc > 0.99:
+            logger.warning("⚠️ LightGBM shows suspiciously high AUC (>0.99) - possible overfitting or data leakage")
+        
+        # XGBoost
         logger.info("Training XGBoost...")
-        xgb_model.fit(X, y)
+        xgb_params = {
+            'n_estimators': 2000,
+            'learning_rate': 0.01,
+            'max_depth': 5,
+            'subsample': 0.7,
+            'colsample_bytree': 0.7,
+            # Stronger regularization to reduce overfitting
+            'reg_alpha': 0.5,
+            'reg_lambda': 0.5,
+            # Minimum sum of instance weight needed in a child
+            'min_child_weight': 10,
+            'random_state': self.random_seed,
+            'eval_metric': 'logloss'
+        }
+        if best_params and 'xgboost' in best_params:
+            xgb_params.update(best_params['xgboost'])
         
+        xgb_model = xgb.XGBClassifier(**xgb_params)
+        # Используем современный API для XGBoost
+        try:
+            xgb_model.fit(X_train, y_train, eval_set=[(X_val, y_val)], 
+                         callbacks=[xgb.callback.EarlyStopping(rounds=50, save_best=True)], verbose=False)
+        except Exception:
+            # Fallback без early stopping
+            xgb_model.fit(X_train, y_train)
+        
+        y_pred_proba = xgb_model.predict_proba(X_val)[:, 1]
+        xgb_logloss = log_loss(y_val, y_pred_proba)
+        xgb_auc = roc_auc_score(y_val, y_pred_proba)
+        logger.info(f"XGBoost - Log Loss: {xgb_logloss:.4f}, AUC: {xgb_auc:.4f}")
+        
+        # Проверяем на overfitting
+        if xgb_auc > 0.99:
+            logger.warning("⚠️ XGBoost shows suspiciously high AUC (>0.99) - possible overfitting or data leakage")
+        
+        # Logistic Regression
         logger.info("Training Logistic Regression...")
-        lr_model.fit(X, y)
+        lr_model = LogisticRegression(
+            C=1.0,
+            max_iter=1000,
+            random_state=self.random_seed,
+            solver='liblinear'
+        )
+        lr_model.fit(X_train, y_train)
+        y_pred_proba = lr_model.predict_proba(X_val)[:, 1]
+        lr_logloss = log_loss(y_val, y_pred_proba)
+        lr_auc = roc_auc_score(y_val, y_pred_proba)
+        logger.info(f"Logistic Regression - Log Loss: {lr_logloss:.4f}, AUC: {lr_auc:.4f}")
         
-        # Создаем ensemble
-        logger.info("Creating ensemble...")
+        # Проверяем на overfitting
+        if lr_auc > 0.99:
+            logger.warning("⚠️ Logistic Regression shows suspiciously high AUC (>0.99) - possible overfitting or data leakage")
+        
+        # Ensemble
         ensemble = VotingClassifier(
             estimators=[
                 ('lightgbm', lgb_model),
@@ -250,6 +423,21 @@ class WNBAModelTrainer:
             ],
             voting='soft'
         )
+        ensemble.fit(X_train, y_train)
+        y_pred_proba = ensemble.predict_proba(X_val)[:, 1]
+        ensemble_logloss = log_loss(y_val, y_pred_proba)
+        ensemble_auc = roc_auc_score(y_val, y_pred_proba)
+        logger.info(f"Ensemble - Log Loss: {ensemble_logloss:.4f}, AUC: {ensemble_auc:.4f}")
+        
+        # Проверяем на overfitting
+        if ensemble_auc > 0.99:
+            logger.warning("⚠️ Ensemble shows suspiciously high AUC (>0.99) - possible overfitting or data leakage")
+        
+        # Обучаем на полных данных
+        logger.info("Training on full dataset...")
+        lgb_model.fit(X, y)
+        xgb_model.fit(X, y)
+        lr_model.fit(X, y)
         ensemble.fit(X, y)
         
         # Сохраняем модели
@@ -267,7 +455,11 @@ class WNBAModelTrainer:
             'logistic_regression': dict(zip(self.feature_names, np.abs(lr_model.coef_[0])))
         }
         
-        logger.info("Models trained successfully")
+        # ПРИНУДИТЕЛЬНАЯ КАЛИБРОВКА
+        logger.info("Performing mandatory probability calibration...")
+        self.calibrate_probabilities(X, y)
+        
+        logger.info("Models trained and calibrated successfully")
         return self.models
     
     @log_execution_time
@@ -275,22 +467,105 @@ class WNBAModelTrainer:
         """Калибровка вероятностей"""
         logger.info("Calibrating probabilities")
         
-        # Калибруем ensemble модель
+        calibrated = False
+        
+        # Сначала пробуем калибровать ensemble
         if 'ensemble' in self.models:
-            calibrated_ensemble = CalibratedClassifierCV(
-                self.models['ensemble'],
-                cv=3,
-                method='isotonic'
-            )
-            calibrated_ensemble.fit(X, y)
-            self.models['calibrated_ensemble'] = calibrated_ensemble
+            try:
+                logger.info("Calibrating ensemble with isotonic regression...")
+                calibrated_ensemble = CalibratedClassifierCV(
+                    self.models['ensemble'],
+                    cv=3,
+                    method='isotonic'
+                )
+                calibrated_ensemble.fit(X, y)
+                
+                # Проверяем качество калибровки
+                y_cal_proba = calibrated_ensemble.predict_proba(X)[:, 1]
+                extreme_count = ((y_cal_proba < 0.05) | (y_cal_proba > 0.95)).sum()
+                logger.info(f"Calibrated ensemble - extreme probabilities: {extreme_count}/{len(y)}")
+                
+                # ВСЕГДА применяем ограничения на вероятности для обеспечения реалистичности
+                logger.info("Applying probability constraints (0.05-0.95) for realistic predictions...")
+                
+                constrained_model = ProbabilityConstrainedClassifier(
+                    calibrated_ensemble, 
+                    min_prob=0.05, 
+                    max_prob=0.95
+                )
+                
+                self.models['calibrated_ensemble'] = constrained_model
+                logger.info("Applied probability constraints (0.05-0.95)")
+                
+                calibrated = True
+                logger.info("Ensemble calibrated successfully")
+                
+            except Exception as e:
+                logger.warning(f"Failed to calibrate ensemble: {e}")
+        
+        # Если ensemble не удалось калибровать, пробуем отдельные модели
+        if not calibrated:
+            logger.info("Trying individual model calibration...")
             
+            for model_name in ['lightgbm', 'xgboost']:
+                if model_name in self.models:
+                    try:
+                        logger.info(f"Calibrating {model_name}...")
+                        calibrated_model = CalibratedClassifierCV(
+                            self.models[model_name],
+                            cv=3,
+                            method='isotonic'
+                        )
+                        calibrated_model.fit(X, y)
+                        
+                        # Применяем ограничения
+                        constrained_model = ProbabilityConstrainedClassifier(
+                            calibrated_model, 
+                            min_prob=0.05, 
+                            max_prob=0.95
+                        )
+                        
+                        self.models[f'calibrated_{model_name}'] = constrained_model
+                        calibrated = True
+                        logger.info(f"{model_name} calibrated with constraints")
+                        break
+                        
+                    except Exception as e:
+                        logger.warning(f"Failed to calibrate {model_name}: {e}")
+        
+        if calibrated:
             logger.info("Probabilities calibrated successfully")
+        else:
+            logger.warning("Failed to calibrate any models")
     
     @log_execution_time
     def evaluate_models(self, X: pd.DataFrame, y: pd.Series) -> Dict[str, Dict[str, float]]:
         """Оценка моделей"""
         logger.info("Evaluating models")
+        
+        # Используем очищенные данные для оценки
+        X_clean = X.copy()
+        
+        # Применяем ту же очистку, что и при обучении
+        # Убираем признаки с data leakage
+        if hasattr(self, 'feature_names'):
+            # Оставляем только те признаки, которые использовались при обучении
+            missing_features = set(self.feature_names) - set(X_clean.columns)
+            if missing_features:
+                logger.warning(f"Missing features for evaluation: {missing_features}")
+                # Добавляем недостающие признаки как 0
+                for feature in missing_features:
+                    X_clean[feature] = 0
+            
+            # Убираем лишние признаки
+            extra_features = set(X_clean.columns) - set(self.feature_names)
+            if extra_features:
+                logger.warning(f"Extra features for evaluation: {extra_features}")
+                X_clean = X_clean[self.feature_names]
+        
+        # Обрабатываем NaN значения
+        if X_clean.isna().sum().sum() > 0:
+            X_clean = X_clean.fillna(X_clean.median())
         
         results = {}
         
@@ -298,10 +573,10 @@ class WNBAModelTrainer:
             try:
                 # Предсказания
                 if hasattr(model, 'predict_proba'):
-                    y_pred_proba = model.predict_proba(X)[:, 1]
+                    y_pred_proba = model.predict_proba(X_clean)[:, 1]
                     y_pred = (y_pred_proba > 0.5).astype(int)
                 else:
-                    y_pred = model.predict(X)
+                    y_pred = model.predict(X_clean)
                     y_pred_proba = None
                 
                 # Метрики

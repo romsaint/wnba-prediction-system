@@ -20,7 +20,7 @@ try:
     import xgboost as xgb
     import lightgbm as lgb
     from sklearn.linear_model import LogisticRegression
-    from sklearn.ensemble import VotingClassifier, RandomForestClassifier
+    from sklearn.ensemble import VotingClassifier, RandomForestClassifier, StackingClassifier
     from sklearn.model_selection import cross_val_score, TimeSeriesSplit, GridSearchCV
     from sklearn.metrics import accuracy_score, log_loss, roc_auc_score, classification_report
     from sklearn.preprocessing import StandardScaler, RobustScaler
@@ -392,14 +392,37 @@ class AutomaticModelTrainer:
         # Create ensemble
         ensemble = VotingClassifier(
             estimators=[
-                ('xgb', xgb_model),
-                ('lgb', lgb_model),
-                ('lr', lr_model),
-                ('rf', rf_model)
+                ('lightgbm', lgb_model),
+                ('xgboost', xgb_model),
+                ('logistic_regression', lr_model)
             ],
-            voting='soft',
-            weights=[0.3, 0.3, 0.2, 0.2]
+            voting='soft'
         )
+        ensemble.fit(X, y)
+
+        # Stacking ensemble with meta logistic regression
+        logger.info("Creating stacking ensemble...")
+        stacking = StackingClassifier(
+            estimators=[
+                ('lightgbm', lgb_model),
+                ('xgboost', xgb_model),
+                ('logistic_regression', lr_model)
+            ],
+            final_estimator=LogisticRegression(max_iter=2000, solver='lbfgs', random_state=self.training_config["random_state"]),
+            stack_method='predict_proba',
+            passthrough=False,
+            n_jobs=-1
+        )
+        stacking.fit(X, y)
+
+        # Сохраняем модели
+        self.models = {
+            'lightgbm': lgb_model,
+            'xgboost': xgb_model,
+            'logistic_regression': lr_model,
+            'ensemble': ensemble,
+            'stacking': stacking
+        }
         
         return ensemble
     
@@ -517,8 +540,11 @@ class AutomaticModelTrainer:
             model_dir = self.models_dir / model_version
             model_dir.mkdir(exist_ok=True)
             
-            # Save ensemble model
-            joblib.dump(self.ensemble_model, model_dir / 'ensemble_model.pkl')
+            # Сохраняем каждую модель
+            for name, model in self.models.items():
+                model_path = model_dir / f"{name}.joblib"
+                joblib.dump(model, model_path)
+                logger.info(f"Saved {name} to {model_path}")
             
             # Save feature scaler
             if self.feature_scaler:
@@ -661,6 +687,40 @@ class AutomaticModelTrainer:
             return "declining"
         else:
             return "stable"
+
+    def calibrate_probabilities(self, X: pd.DataFrame, y: pd.Series) -> None:
+        """Калибровка вероятностей"""
+        logger.info("Calibrating probabilities")
+        
+        calibrated = False
+        if 'stacking' in self.models:
+            try:
+                calibrated_stacking = CalibratedClassifierCV(
+                    self.models['stacking'],
+                    cv=3,
+                    method='isotonic'
+                )
+                calibrated_stacking.fit(X, y)
+                self.models['calibrated_stacking'] = calibrated_stacking
+                logger.info("Calibrated stacking model created")
+                calibrated = True
+            except Exception as e:
+                logger.warning(f"Failed to calibrate stacking model: {e}")
+        if not calibrated and 'ensemble' in self.models:
+            try:
+                calibrated_ensemble = CalibratedClassifierCV(
+                    self.models['ensemble'],
+                    cv=3,
+                    method='isotonic'
+                )
+                calibrated_ensemble.fit(X, y)
+                self.models['calibrated_ensemble'] = calibrated_ensemble
+                logger.info("Calibrated ensemble model created")
+                calibrated = True
+            except Exception as e:
+                logger.warning(f"Failed to calibrate ensemble model: {e}")
+        if calibrated:
+            logger.info("Probabilities calibrated successfully")
 
 def main():
     """Main function for testing"""

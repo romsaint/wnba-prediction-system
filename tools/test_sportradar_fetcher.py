@@ -131,7 +131,7 @@ def test_with_real_data():
         print(f"\nConverted {len(matches)} matches to GameMatch objects")
         
         # Test game ID finding (without API key)
-        print("\nTesting game ID finding (mock mode):")
+        print("\nTesting game ID finding:")
         fetcher = SportradarPlayerStatsFetcher("test_key")
         
         for match in matches[:3]:  # Test first 3 matches

@@ -1,0 +1,62 @@
+{
+  "match": "Dream @ Mercury",
+  "timestamp": "20250909_115937",
+  "features": {
+    "home_win_pct": 0.49198194495986286,
+    "away_win_pct": 0.3263419179886143,
+    "home_avg_points_for": 84.32589909425253,
+    "away_avg_points_for": 75.88543410613619,
+    "home_avg_points_against": 75.70029705747471,
+    "away_avg_points_against": 75.3759677320626,
+    "win_pct_diff": 0.16564002697124858,
+    "points_diff": 8.440464988116346,
+    "total_points_expected": 160.2113332003887,
+    "home_rest_days": 2,
+    "away_rest_days": 3,
+    "travel_distance": 429.94230638140664,
+    "is_weekend": false,
+    "season_progress": 0.75,
+    "h2h_home_win_pct": 0.47554933517952036,
+    "h2h_total_games": 5,
+    "home_recent_win_pct": 0.5606690070459254,
+    "away_recent_win_pct": 0.6248435466776274,
+    "home_win_streak": 4,
+    "away_win_streak": 1
+  },
+  "feature_count": 20,
+  "feature_categories": {
+    "team_performance": [
+      "home_win_pct",
+      "away_win_pct",
+      "home_avg_points_for",
+      "away_avg_points_for",
+      "home_avg_points_against",
+      "away_avg_points_against",
+      "win_pct_diff",
+      "points_diff",
+      "total_points_expected",
+      "h2h_home_win_pct",
+      "home_recent_win_pct",
+      "away_recent_win_pct"
+    ],
+    "head_to_head": [
+      "h2h_total_games"
+    ],
+    "momentum": [
+      "home_win_streak",
+      "away_win_streak"
+    ],
+    "rest_travel": [
+      "home_rest_days",
+      "away_rest_days",
+      "travel_distance"
+    ],
+    "seasonal": [
+      "season_progress"
+    ],
+    "interaction": [],
+    "statistical": [
+      "is_weekend"
+    ]
+  }
+}

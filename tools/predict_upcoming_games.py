@@ -3,11 +3,12 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional, Tuple
 
 import joblib
 import numpy as np
 import pandas as pd
+from datetime import datetime, timedelta
 
 try:
     from src.espn_manager import ESPNManager  # type: ignore
@@ -24,6 +25,13 @@ try:
     HAS_ENGINEER = True
 except Exception:
     HAS_ENGINEER = False
+
+# Optional odds client
+try:
+    from src.providers.theoddsapi_client import TheOddsApiClient  # type: ignore
+    HAS_ODDS = True
+except Exception:
+    HAS_ODDS = False
 
 
 def _fallback_from_precomputed(upcoming: pd.DataFrame, feature_columns: List[str]) -> pd.DataFrame:
@@ -377,10 +385,104 @@ def build_feature_rows(upcoming: pd.DataFrame, feature_columns: List[str]) -> pd
     return X
 
 
+def _filter_next3_not_started(df: pd.DataFrame) -> pd.DataFrame:
+    now_ts = pd.Timestamp.now()
+    start_day = now_ts.normalize()
+    end_day = start_day + pd.Timedelta(days=2)
+    df = df.copy()
+    if 'date' in df.columns:
+        df['date'] = pd.to_datetime(df['date'], errors='coerce')
+        date_mask = (df['date'] >= start_day) & (df['date'] <= end_day)
+    else:
+        date_mask = pd.Series([True] * len(df))
+    if 'commence_time' in df.columns:
+        ct = pd.to_datetime(df['commence_time'], errors='coerce')
+        not_started = (ct.isna()) | (ct > now_ts)
+    else:
+        not_started = True
+    filtered = df[date_mask & not_started].reset_index(drop=True)
+    return filtered
+
+
+def _fetch_odds_map() -> Dict[Tuple[str, str], Dict[str, Any]]:
+    odds_map: Dict[Tuple[str, str], Dict[str, Any]] = {}
+    if not HAS_ODDS:
+        return odds_map
+    try:
+        client = TheOddsApiClient()
+        odds_list = client.get_odds("basketball_wnba")
+        for event in odds_list or []:
+            home_api = str(event.get('home_team', '')).strip()
+            away_api = str(event.get('away_team', '')).strip()
+            key = (home_api.upper(), away_api.upper())
+            best_book = None
+            home_ml: Optional[int] = None
+            away_ml: Optional[int] = None
+            if isinstance(event.get('bookmakers'), list):
+                # Find best odds from all bookmakers
+                best_home_ml = None
+                best_away_ml = None
+                best_home_book = None
+                best_away_book = None
+                
+                for book in event['bookmakers']:
+                    for market in book.get('markets', []):
+                        if market.get('key') == 'h2h':
+                            book_home_ml = None
+                            book_away_ml = None
+                            
+                            for oc in market.get('outcomes', []):
+                                nm = str(oc.get('name', '')).strip().upper()
+                                price = oc.get('price')
+                                if nm == key[0] and price is not None:
+                                    book_home_ml = price
+                                if nm == key[1] and price is not None:
+                                    book_away_ml = price
+                            
+                            # Keep best (highest) odds
+                            if book_home_ml is not None:
+                                if best_home_ml is None or book_home_ml > best_home_ml:
+                                    best_home_ml = book_home_ml
+                                    best_home_book = book.get('title')
+                            
+                            if book_away_ml is not None:
+                                if best_away_ml is None or book_away_ml > best_away_ml:
+                                    best_away_ml = book_away_ml
+                                    best_away_book = book.get('title')
+                
+                home_ml = best_home_ml
+                away_ml = best_away_ml
+                best_book = f"{best_home_book or 'N/A'}/{best_away_book or 'N/A'}"
+            if home_ml is not None or away_ml is not None:
+                def implied_from_american(ml: Optional[int]) -> Optional[float]:
+                    if ml is None:
+                        return None
+                    try:
+                        ml = int(ml)
+                        return 1.0 / (1.0 + abs(ml) / 100.0) if ml < 0 else 100.0 / (100.0 + ml)
+                    except Exception:
+                        return None
+                odds_map[key] = {
+                    'home_moneyline': home_ml,
+                    'away_moneyline': away_ml,
+                    'home_implied': implied_from_american(home_ml),
+                    'away_implied': implied_from_american(away_ml),
+                    'bookmaker': best_book or 'N/A',
+                }
+    except Exception:
+        return odds_map
+    return odds_map
+
+
 def main() -> None:
     em = ESPNManager()
     sched = em.get_7_day_schedule()
     if sched is None or len(sched) == 0:
+        print('no_upcoming')
+        return
+    # Filter to next 3 days and not-started
+    sched = _filter_next3_not_started(sched)
+    if len(sched) == 0:
         print('no_upcoming')
         return
     model_blob = load_model()
@@ -393,6 +495,14 @@ def main() -> None:
     if len(p) > 0 and np.allclose(p, p[0]):
         print('WARNING: Flat upcoming predictions detected:', float(p[0]))
     out_rows: List[Dict[str, Any]] = []
+    odds_map = _fetch_odds_map()
+    def match_odds_key(home_team: str, away_team: str) -> Optional[Tuple[str, str]]:
+        if not odds_map:
+            return None
+        h = str(home_team).strip().upper()
+        a = str(away_team).strip().upper()
+        key = (h, a)
+        return key if key in odds_map else None
     # Helper to safely pull feature signals for explanations
     def get_val(idx: int, col: str, default: float = 0.0) -> float:
         try:
@@ -403,11 +513,19 @@ def main() -> None:
         return default
 
     for i, (_, r) in enumerate(sched.iterrows()):
+        # Ограничиваем вероятности, чтобы избежать экстремальных значений
+        raw_prob = float(p[i]) if i < len(p) else None
+        if raw_prob is not None:
+            # Применяем ограничение: минимум 5%, максимум 95%
+            proba_home_win_capped = np.clip(raw_prob, 0.05, 0.95)
+        else:
+            proba_home_win_capped = None
+            
         row = {
             'date': str(r.get('date')),
             'home_team': r.get('home_team'),
             'away_team': r.get('away_team'),
-            'proba_home_win': float(p[i]) if i < len(p) else None
+            'proba_home_win': proba_home_win_capped
         }
         # Attach key explanatory features if available
         row['elo_home_win_prob'] = get_val(i, 'elo_home_win_prob', default=np.nan)
@@ -416,6 +534,55 @@ def main() -> None:
         row['rolling_10_win_rate_diff'] = get_val(i, 'rolling_10_win_rate_diff', default=np.nan)
         row['ewm_win_rate_diff'] = get_val(i, 'ewm_win_rate_diff', default=np.nan)
         row['rest_days_diff'] = get_val(i, 'rest_days_diff', default=np.nan)
+        # Winner and probability (using capped probabilities)
+        ph = float(row['proba_home_win']) if row['proba_home_win'] is not None else 0.0
+        winner = row['home_team'] if ph >= 0.5 else row['away_team']
+        winner_prob = ph if ph >= 0.5 else (1.0 - ph)
+        row['predicted_winner'] = winner
+        row['winner_probability'] = float(winner_prob)
+        
+        # Добавляем информацию об ограничении для прозрачности
+        if raw_prob is not None and (raw_prob < 0.05 or raw_prob > 0.95):
+            row['probability_capped'] = True
+            row['original_probability'] = float(raw_prob)
+        else:
+            row['probability_capped'] = False
+
+        # Odds/implied/edge if available
+        key = match_odds_key(str(row['home_team']), str(row['away_team']))
+        if key is not None:
+            om = odds_map.get(key, {})
+            row['odds'] = {
+                'bookmaker': om.get('bookmaker'),
+                'home_moneyline': om.get('home_moneyline'),
+                'away_moneyline': om.get('away_moneyline'),
+                'home_implied_prob': om.get('home_implied'),
+                'away_implied_prob': om.get('away_implied'),
+            }
+            if om.get('home_implied') is not None:
+                row['edge_home'] = float(ph - float(om['home_implied']))
+            if om.get('away_implied') is not None:
+                row['edge_away'] = float((1.0 - ph) - float(om['away_implied']))
+
+        # Explanations (reasons)
+        reasons: List[str] = []
+        if not np.isnan(row.get('elo_rating_diff', np.nan)):
+            reasons.append(f"Elo diff {row['elo_rating_diff']:+.0f}")
+        if not np.isnan(row.get('elo_home_win_prob', np.nan)):
+            reasons.append(f"Elo P(home)={row['elo_home_win_prob']:.2f}")
+        for nm in ['rolling_5_win_rate_diff', 'rolling_10_win_rate_diff', 'ewm_win_rate_diff']:
+            val = row.get(nm, np.nan)
+            if not np.isnan(val):
+                label = '5' if '5' in nm else ('10' if '10' in nm else 'EWMA')
+                if label in ['5', '10']:
+                    reasons.append(f"Форма diff ({label} игр) {val:+.2f}")
+                else:
+                    reasons.append(f"EWMA побед diff {val:+.2f}")
+        rd = row.get('rest_days_diff', np.nan)
+        if not np.isnan(rd) and rd != 0:
+            reasons.append(f"Дни отдыха diff {rd:+.0f}")
+        row['reasons'] = reasons
+
         out_rows.append(row)
     out_dir = Path('reports') / 'predictions'
     ensure_dir(out_dir)

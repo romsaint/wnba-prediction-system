@@ -98,17 +98,13 @@ class WNBAFeatureEngineer:
         df['month'] = df['date'].dt.month
         df['day_of_week'] = df['date'].dt.dayofweek
         
-        # Признаки счета
-        df['total_points'] = df['home_pts'] + df['away_pts']
-        df['point_differential'] = df['home_pts'] - df['away_pts']
-        df['home_pts_scored'] = df['home_pts']
-        df['away_pts_scored'] = df['away_pts']
-        df['home_pts_allowed'] = df['away_pts']
-        df['away_pts_allowed'] = df['home_pts']
-        
-        # Признаки результата
-        df['home_win'] = df['home_win'].astype(int)
-        df['away_win'] = 1 - df['home_win']
+        # ВАЖНО: удаляем пост-матчевые признаки, чтобы исключить утечки (используем только исторические значения через rolling/EWMA)
+        # Эти поля (очки/результат текущего матча) нельзя использовать как входы, оставляем их только если нужен target.
+        # Здесь оставим целевой столбец 'home_win' как метку; явные производные по очкам не формируем.
+        if 'home_win' in df.columns:
+            df['home_win'] = df['home_win'].astype(int)
+        # Поля с очками текущей игры не должны участвовать в признаках напрямую
+        # Они будут использованы только при построении исторических агрегатов с shift(1)
         
         return df
     

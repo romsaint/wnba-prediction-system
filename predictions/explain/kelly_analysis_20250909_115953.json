@@ -1,0 +1,13 @@
+{
+  "probability": 0.5704213401486965,
+  "odds": 1.78,
+  "bankroll": 10000,
+  "kelly_fraction": 0.019679468544461145,
+  "kelly_stake": 196.79468544461145,
+  "kelly_percentage": 1.9679468544461145,
+  "expected_return": 1.5349985464679805,
+  "recommendation": "SMALL BET",
+  "reason": "Низкое значение Kelly (< 2%)",
+  "edge": 0.008623587339707695,
+  "implied_probability": 0.5617977528089888
+}

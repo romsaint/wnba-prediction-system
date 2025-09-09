@@ -15,7 +15,7 @@ from utils import (
     HTTPClient, Cache, normalize_team_name, parse_date, format_date,
     ensure_dir, save_json, load_json, log_execution_time, get_env
 )
-from sample_data import get_sample_games, get_sample_odds, get_sample_player_stats
+# Removed sample_data import - using only real data sources
 
 logger = logging.getLogger(__name__)
 
@@ -115,21 +115,13 @@ class WNBADataFetcher:
                 self.cache.set(cache_key, games)
                 return games
             
-            # Final fallback: используем sample данные
-            logger.warning(f"All external sources failed for {year}, using sample data")
-            games = self._get_sample_games_for_year(year)
-            if games:
-                self.cache.set(cache_key, games)
-                return games
+            # All external sources failed
+            logger.error(f"All external sources failed for {year}")
+            return []
             
         except Exception as e:
             logger.error(f"Failed to fetch data for {year} season: {e}")
-            # Fallback to sample data on error
-            logger.warning(f"Using sample data for {year} due to error")
-            games = self._get_sample_games_for_year(year)
-            if games:
-                self.cache.set(cache_key, games)
-                return games
+            return []
         
         return []
     
@@ -337,34 +329,21 @@ class WNBADataFetcher:
         except Exception as e:
             logger.error(f"Failed to fetch odds: {e}")
             logger.warning("Using sample odds data as fallback")
-            sample_odds = get_sample_odds()
-            return pd.DataFrame(sample_odds)
+            logger.error("All odds sources failed")
+            return pd.DataFrame()
     
-    def _get_sample_games_for_year(self, year: int) -> List[Dict[str, Any]]:
-        """Получение sample данных для конкретного года"""
-        all_sample_games = get_sample_games()
-        year_games = [g for g in all_sample_games if g['season'] == year]
-        logger.info(f"Generated {len(year_games)} sample games for {year}")
-        return year_games
+    # Removed sample data methods - using only real data sources
     
     def fetch_player_stats(self, year: int) -> pd.DataFrame:
         """Получение статистики игроков"""
         try:
-            # Пытаемся получить реальные данные (пока не реализовано)
-            logger.info(f"Player stats fetching for {year} not implemented yet")
-            
-            # Fallback: используем sample данные
-            logger.warning(f"Using sample player stats for {year}")
-            all_sample_stats = get_sample_player_stats()
-            year_stats = [s for s in all_sample_stats if s['season'] == year]
-            return pd.DataFrame(year_stats)
+            # Real player stats will be fetched from Sportradar API
+            logger.warning(f"No player stats available for {year}")
+            return pd.DataFrame()
             
         except Exception as e:
             logger.error(f"Failed to fetch player stats for {year}: {e}")
-            # Final fallback
-            all_sample_stats = get_sample_player_stats()
-            year_stats = [s for s in all_sample_stats if s['season'] == year]
-            return pd.DataFrame(year_stats)
+            return pd.DataFrame()
     
     def save_data(self, data: pd.DataFrame, filepath: str) -> None:
         """Сохранение данных в файл"""
@@ -412,19 +391,8 @@ def main():
     try:
         # Получаем исторические матчи
         if args.use_sample:
-            logger.info("Using sample data mode...")
-            # Генерируем sample данные для всех лет
-            all_sample_games = get_sample_games()
-            games_df = pd.DataFrame(all_sample_games)
-            
-            # Фильтруем по датам
-            start_dt = parse_date(args.start_date)
-            end_dt = parse_date(args.end_date)
-            games_df['date'] = pd.to_datetime(games_df['date'])
-            games_df = games_df[(games_df['date'] >= start_dt) & (games_df['date'] <= end_dt)]
-            games_df = games_df.sort_values('date').reset_index(drop=True)
-            
-            logger.info(f"Generated {len(games_df)} sample games")
+            logger.error("Sample data mode is disabled - using only real data sources")
+            return
         else:
             logger.info("Fetching historical games...")
             games_df = fetcher.fetch_historical_games(args.start_date, args.end_date)
@@ -437,7 +405,7 @@ def main():
         if args.fetch_odds:
             if args.use_sample:
                 logger.info("Using sample odds data...")
-                odds_df = pd.DataFrame(get_sample_odds())
+                odds_df = pd.DataFrame()
                 logger.info(f"Generated {len(odds_df)} sample odds")
             else:
                 logger.info("Fetching odds data...")

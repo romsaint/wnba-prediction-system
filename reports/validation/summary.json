@@ -1,28 +1,33 @@
 {
   "dataset": "matches",
-  "files_checked": 4,
-  "rows_checked": 905,
-  "error_rows": 652,
+  "files_checked": 5,
+  "rows_checked": 1928,
+  "error_rows": 0,
   "by_file": {
-    "data\\parquet\\matches\\season=2020\\matches_2020.parquet": {
-      "rows": 146,
+    "data\\parquet\\matches\\season=2022\\matches_2022.parquet": {
+      "rows": 217,
       "missing_columns": [],
       "violations": 0
     },
     "data\\parquet\\matches\\season=2023\\matches_2023.parquet": {
-      "rows": 260,
+      "rows": 241,
       "missing_columns": [],
-      "violations": 236
+      "violations": 0
     },
     "data\\parquet\\matches\\season=2024\\matches_2024.parquet": {
-      "rows": 262,
+      "rows": 241,
       "missing_columns": [],
-      "violations": 219
+      "violations": 0
     },
     "data\\parquet\\matches\\season=2025\\matches_2025.parquet": {
-      "rows": 237,
+      "rows": 265,
       "missing_columns": [],
-      "violations": 197
+      "violations": 0
+    },
+    "data\\parquet\\matches\\wnba_real_matches.parquet": {
+      "rows": 964,
+      "missing_columns": [],
+      "violations": 0
     }
   }
 }

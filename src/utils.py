@@ -238,6 +238,53 @@ def normalize_team_name(name: str) -> str:
     
     return normalized
 
+def get_wnba_team_canonical_map() -> Dict[str, str]:
+    """Канонический маппинг названий WNBA команд (ESPN/TheOddsAPI/алиасы -> полное имя).
+
+    Возвращает словарь с ключами в нижнем регистре, значениями — канонические полные названия команд.
+    """
+    mapping_pairs = [
+        ("atl", "Atlanta Dream"), ("atlanta dream", "Atlanta Dream"), ("dream", "Atlanta Dream"),
+        ("chi", "Chicago Sky"), ("chicago sky", "Chicago Sky"), ("sky", "Chicago Sky"),
+        ("con", "Connecticut Sun"), ("connecticut sun", "Connecticut Sun"), ("sun", "Connecticut Sun"),
+        ("dal", "Dallas Wings"), ("dallas wings", "Dallas Wings"), ("wings", "Dallas Wings"),
+        ("ind", "Indiana Fever"), ("indiana fever", "Indiana Fever"), ("fever", "Indiana Fever"),
+        ("lva", "Las Vegas Aces"), ("las vegas aces", "Las Vegas Aces"), ("aces", "Las Vegas Aces"),
+        ("las", "Los Angeles Sparks"), ("los angeles sparks", "Los Angeles Sparks"), ("sparks", "Los Angeles Sparks"),
+        ("min", "Minnesota Lynx"), ("minnesota lynx", "Minnesota Lynx"), ("lynx", "Minnesota Lynx"),
+        ("nyl", "New York Liberty"), ("new york liberty", "New York Liberty"), ("liberty", "New York Liberty"),
+        ("phx", "Phoenix Mercury"), ("pho", "Phoenix Mercury"), ("phoenix mercury", "Phoenix Mercury"), ("mercury", "Phoenix Mercury"),
+        ("sea", "Seattle Storm"), ("seattle storm", "Seattle Storm"), ("storm", "Seattle Storm"),
+        ("was", "Washington Mystics"), ("washington mystics", "Washington Mystics"), ("mystics", "Washington Mystics"),
+        # 2025 expansion
+        ("gsv", "Golden State Valkyries"), ("golden state valkyries", "Golden State Valkyries"), ("valkyries", "Golden State Valkyries"),
+    ]
+    return {k: v for k, v in mapping_pairs}
+
+def canonical_team_name(name: Optional[str]) -> Optional[str]:
+    """Приведение названия команды к каноническому виду по общему маппингу.
+
+    - Принимает исходное имя, возвращает полное (ESPN-стиль) имя или исходную строку, если не найдено.
+    - Безопасна к None и лишним символам.
+    """
+    if not name:
+        return None
+    base = name.strip().lower()
+    cmap = get_wnba_team_canonical_map()
+    # прямая проверка
+    if base in cmap:
+        return cmap[base]
+    # токенизация и альтернативные формы
+    tokens = base.replace(".", "").replace("-", " ").split()
+    joined = " ".join(tokens)
+    if joined in cmap:
+        return cmap[joined]
+    for t in tokens:
+        if t in cmap:
+            return cmap[t]
+    # если ничего не нашли — вернуть аккуратную исходную строку
+    return name.strip()
+
 def calculate_elo_rating(
     current_rating: float,
     opponent_rating: float,
@@ -280,6 +327,20 @@ def expected_value(probability: float, odds: float) -> float:
     """Расчет ожидаемой ценности ставки"""
     # Reduce floating error impact
     return round(probability * odds - 1.0, 10)
+
+def dynamic_kelly_fraction(edge: float,
+                           base_fraction: float = 0.25,
+                           min_fraction: float = 0.05,
+                           max_fraction: float = 0.5) -> float:
+    """Динамическая фракция Келли как функция edge.
+    Увеличиваем фракцию при большем положительном edge и уменьшаем при малом.
+    """
+    if edge is None or np.isnan(edge):
+        return base_fraction
+    # Нулевая точка возле 0.02: до неё снижаем, после неё увеличиваем
+    adj = 1.0 + 2.0 * max(0.0, float(edge) - 0.02)
+    frac = base_fraction * adj
+    return float(np.clip(frac, min_fraction, max_fraction))
 
 # Утилиты для воспроизводимости
 def set_random_seed(seed: int = 42) -> None:

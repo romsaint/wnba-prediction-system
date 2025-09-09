@@ -948,27 +948,18 @@ class ModernWNBAPredictor:
     
     def _generate_fallback_prediction(self, home_team: str, away_team: str) -> Dict[str, Any]:
         """Generate a fallback prediction when the model is unavailable"""
-        # Simple random prediction for demonstration
-        import random
-        
-        # Simulate a prediction
-        home_prob = random.uniform(0.4, 0.6)
-        away_prob = 1 - home_prob
-        
-        if home_prob > away_prob:
-            predicted_winner = home_team
-            probability = home_prob
-        else:
-            predicted_winner = away_team
-            probability = away_prob
+        # Return neutral prediction when model is unavailable
+        logger.warning("Model unavailable - returning neutral prediction")
         
         return {
-            'predicted_winner': predicted_winner,
-            'probability': round(probability, 3),
+            'home_team': home_team,
+            'away_team': away_team,
+            'predicted_winner': 'Unknown',
+            'home_win_probability': 0.5,
+            'away_win_probability': 0.5,
             'confidence': 'Low',
-            'home_team_probability': round(home_prob, 3),
-            'away_team_probability': round(away_prob, 3),
-            'note': 'Fallback prediction - model not available'
+            'model_used': 'fallback',
+            'prediction_time': datetime.now().isoformat()
         }
 
 def main():

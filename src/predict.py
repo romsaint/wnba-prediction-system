@@ -12,7 +12,7 @@ import json
 
 from utils import (
     log_execution_time, ensure_dir, save_json, load_json,
-    calculate_edge, calculate_kelly_stake, expected_value
+    calculate_edge, calculate_kelly_stake, expected_value, dynamic_kelly_fraction
 )
 
 logger = logging.getLogger(__name__)
@@ -45,18 +45,52 @@ class WNBAPredictor:
             self.feature_importance = self.metadata.get('feature_importance', {})
             logger.info(f"Loaded metadata with {len(self.feature_names)} features")
         
-        # Загружаем модели
+        # Загружаем модели с приоритизацией калиброванных
         import joblib
+        loaded_models = {}
         for model_file in self.models_dir.glob("*.joblib"):
             if model_file.stem != "metadata":
                 model_name = model_file.stem
-                self.models[model_name] = joblib.load(model_file)
+                loaded_models[model_name] = joblib.load(model_file)
                 logger.info(f"Loaded {model_name} model")
         
-        if not self.models:
+        if not loaded_models:
             raise RuntimeError("No models loaded")
         
-        logger.info(f"Loaded {len(self.models)} models")
+        # Приоритизируем калиброванные модели
+        self.models = {}
+        
+        # 1. Сначала калиброванные модели (высший приоритет)
+        for name, model in loaded_models.items():
+            if 'calibrated' in name.lower():
+                self.models[name] = model
+                logger.info(f"Prioritized calibrated model: {name}")
+        
+        # 2. Затем обычные модели
+        for name, model in loaded_models.items():
+            if 'calibrated' not in name.lower():
+                self.models[name] = model
+        
+        # Определяем основную модель для предсказаний
+        self.primary_model = None
+        if 'calibrated_ensemble' in self.models:
+            self.primary_model = 'calibrated_ensemble'
+            logger.info("Using calibrated_ensemble as primary model")
+        elif 'calibrated_lightgbm' in self.models:
+            self.primary_model = 'calibrated_lightgbm'
+            logger.info("Using calibrated_lightgbm as primary model")
+        elif 'calibrated_xgboost' in self.models:
+            self.primary_model = 'calibrated_xgboost'
+            logger.info("Using calibrated_xgboost as primary model")
+        elif 'ensemble' in self.models:
+            self.primary_model = 'ensemble'
+            logger.info("Using ensemble as primary model")
+        else:
+            # Берем первую доступную модель
+            self.primary_model = list(self.models.keys())[0]
+            logger.info(f"Using {self.primary_model} as primary model")
+        
+        logger.info(f"Loaded {len(self.models)} models, primary: {self.primary_model}")
     
     @log_execution_time
     def predict_games(self, features_df: pd.DataFrame, 
@@ -107,12 +141,29 @@ class WNBAPredictor:
         # Объединяем с исходными данными
         result_df = pd.concat([features_df.reset_index(drop=True), pred_df], axis=1)
         
+        # Добавляем основное предсказание (от калиброванной модели)
+        if self.primary_model and f"{self.primary_model}_prob" in pred_df.columns:
+            result_df['proba_home_win'] = pred_df[f"{self.primary_model}_prob"]
+            result_df['prediction'] = pred_df[f"{self.primary_model}_pred"]
+            result_df['model_used'] = self.primary_model
+            logger.info(f"Primary predictions using {self.primary_model}")
+        else:
+            # Fallback на ensemble если основная модель недоступна
+            if 'ensemble_prob' in pred_df.columns:
+                result_df['proba_home_win'] = pred_df['ensemble_prob']
+                result_df['prediction'] = pred_df['ensemble_pred']
+                result_df['model_used'] = 'ensemble'
+                logger.warning("Using ensemble as fallback (calibrated model not available)")
+            else:
+                logger.error("No valid prediction model available")
+                return pd.DataFrame()
+        
         # Добавляем ensemble предсказание если есть
         if 'ensemble_prob' in pred_df.columns:
             result_df['ensemble_prob'] = pred_df['ensemble_prob']
             result_df['ensemble_pred'] = pred_df['ensemble_pred']
         
-        logger.info(f"Made predictions for {len(result_df)} games")
+        logger.info(f"Made predictions for {len(result_df)} games using {result_df['model_used'].iloc[0]}")
         return result_df
     
     @log_execution_time
@@ -167,13 +218,16 @@ class WNBAPredictor:
                     betting_df.loc[idx, 'home_odds_std'] = odds_data['home_odds_std']
                     betting_df.loc[idx, 'away_odds_std'] = odds_data['away_odds_std']
         
-        # Используем ensemble предсказания если есть
-        if 'ensemble_prob' in betting_df.columns:
-            model_prob = betting_df['ensemble_prob'].copy()
-            logger.info("Using ensemble probabilities")
-        else:
-            # Среднее по всем моделям
-            prob_cols = [col for col in betting_df.columns if col.endswith('_prob')]
+        # Выбор вероятности: предпочитаем calibrated_stacking, затем calibrated_ensemble, затем ensemble/среднее
+        prob_cols = [col for col in betting_df.columns if col.endswith('_prob')]
+        pref_order = ['calibrated_stacking_prob', 'calibrated_ensemble_prob', 'ensemble_prob']
+        model_prob = None
+        for col in pref_order:
+            if col in betting_df.columns:
+                model_prob = betting_df[col].copy()
+                logger.info(f"Using {col} for model probabilities")
+                break
+        if model_prob is None:
             if prob_cols:
                 model_prob = betting_df[prob_cols].mean(axis=1)
                 logger.info(f"Using average of {len(prob_cols)} probability columns")
@@ -211,17 +265,21 @@ class WNBAPredictor:
         # Рассчитываем Kelly stake
         logger.info("Calculating Kelly stakes...")
         try:
-            # Применяем функцию к каждой строке
+            # Динамический Kelly как функция edge
             betting_df['home_kelly_stake'] = betting_df.apply(
                 lambda row: calculate_kelly_stake(
-                    row['ensemble_prob'], row['home_odds'], kelly_fraction
-                ) if row['home_odds'] > 0 else 0.0, 
+                    float(model_prob.loc[row.name]),
+                    row['home_odds'],
+                    dynamic_kelly_fraction(row['home_edge'], kelly_fraction)
+                ) if row['home_odds'] > 0 else 0.0,
                 axis=1
             )
             betting_df['away_kelly_stake'] = betting_df.apply(
                 lambda row: calculate_kelly_stake(
-                    1 - row['ensemble_prob'], row['away_odds'], kelly_fraction
-                ) if row['away_odds'] > 0 else 0.0, 
+                    1.0 - float(model_prob.loc[row.name]),
+                    row['away_odds'],
+                    dynamic_kelly_fraction(row['away_edge'], kelly_fraction)
+                ) if row['away_odds'] > 0 else 0.0,
                 axis=1
             )
             logger.info("Kelly stakes calculated successfully")
@@ -415,6 +473,31 @@ def main():
         # Загружаем данные
         logger.info(f"Loading features from {args.features}")
         features_df = pd.read_csv(args.features)
+
+        # Фильтруем только матчи, которые еще не начались и в ближайшие 3 дня (включая сегодня)
+        try:
+            now_ts = pd.Timestamp.now()
+            start_day = now_ts.normalize()
+            end_day = start_day + pd.Timedelta(days=2)
+
+            if 'date' in features_df.columns:
+                features_df['date'] = pd.to_datetime(features_df['date'], errors='coerce')
+                date_mask = (features_df['date'] >= start_day) & (features_df['date'] <= end_day)
+            else:
+                date_mask = pd.Series([True] * len(features_df))
+
+            if 'commence_time' in features_df.columns:
+                ct = pd.to_datetime(features_df['commence_time'], errors='coerce')
+                not_started_mask = (ct.isna()) | (ct > now_ts)
+            else:
+                # Если нет точного времени начала, предполагаем, что по дате игра еще не началась сегодня
+                not_started_mask = features_df['date'].dt.normalize() >= start_day
+
+            pre_len = len(features_df)
+            features_df = features_df[date_mask & not_started_mask].reset_index(drop=True)
+            logger.info(f"Filtered upcoming (<=3d) not-started games: {len(features_df)} of {pre_len}")
+        except Exception as e:
+            logger.warning(f"Could not apply upcoming/not-started filter: {e}")
         
         odds_df = pd.DataFrame()
         if args.odds:

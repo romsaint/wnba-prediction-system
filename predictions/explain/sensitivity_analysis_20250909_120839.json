@@ -1,0 +1,444 @@
+{
+  "timestamp": "20250909_120839",
+  "base_prediction": 0.5393412971893419,
+  "sensitivity_results": {
+    "home_win_pct": {
+      "original_value": 0.5,
+      "sensitivity_data": [
+        {
+          "change_pct": -25,
+          "new_value": 0.375,
+          "new_prediction": 0.45945945945945943,
+          "prediction_change": -0.07988183772988244
+        },
+        {
+          "change_pct": -10,
+          "new_value": 0.45,
+          "new_prediction": 0.5,
+          "prediction_change": -0.03934129718934187
+        },
+        {
+          "change_pct": -5,
+          "new_value": 0.475,
+          "new_prediction": 0.5121951219512195,
+          "prediction_change": -0.02714617523812235
+        },
+        {
+          "change_pct": 0,
+          "new_value": 0.5,
+          "new_prediction": 0.5238095238095238,
+          "prediction_change": -0.015531773379818037
+        },
+        {
+          "change_pct": 5,
+          "new_value": 0.525,
+          "new_prediction": 0.5348837209302325,
+          "prediction_change": -0.004457576259109364
+        },
+        {
+          "change_pct": 10,
+          "new_value": 0.55,
+          "new_prediction": 0.5454545454545455,
+          "prediction_change": 0.006113248265203652
+        },
+        {
+          "change_pct": 25,
+          "new_value": 0.625,
+          "new_prediction": 0.574468085106383,
+          "prediction_change": 0.03512678791704116
+        }
+      ],
+      "flip_points": [
+        {
+          "change_pct": -10,
+          "value": 0.45,
+          "prediction": 0.5
+        }
+      ],
+      "max_change": 0.07988183772988244,
+      "sensitivity_score": 0.02965695656835984
+    },
+    "away_win_pct": {
+      "original_value": 0.5,
+      "sensitivity_data": [
+        {
+          "change_pct": -25,
+          "new_value": 0.375,
+          "new_prediction": 0.5945945945945946,
+          "prediction_change": 0.055253297405252755
+        },
+        {
+          "change_pct": -10,
+          "new_value": 0.45,
+          "new_prediction": 0.55,
+          "prediction_change": 0.010658702810658172
+        },
+        {
+          "change_pct": -5,
+          "new_value": 0.475,
+          "new_prediction": 0.5365853658536587,
+          "prediction_change": -0.0027559313356831927
+        },
+        {
+          "change_pct": 0,
+          "new_value": 0.5,
+          "new_prediction": 0.5238095238095238,
+          "prediction_change": -0.015531773379818037
+        },
+        {
+          "change_pct": 5,
+          "new_value": 0.525,
+          "new_prediction": 0.5116279069767441,
+          "prediction_change": -0.027713390212597777
+        },
+        {
+          "change_pct": 10,
+          "new_value": 0.55,
+          "new_prediction": 0.5,
+          "prediction_change": -0.03934129718934187
+        },
+        {
+          "change_pct": 25,
+          "new_value": 0.625,
+          "new_prediction": 0.46808510638297873,
+          "prediction_change": -0.07125619080636314
+        }
+      ],
+      "flip_points": [
+        {
+          "change_pct": 25,
+          "value": 0.625,
+          "prediction": 0.46808510638297873
+        }
+      ],
+      "max_change": 0.07125619080636314,
+      "sensitivity_score": 0.03178722616281642
+    },
+    "win_pct_diff": {
+      "original_value": 0.0,
+      "sensitivity_data": [
+        {
+          "change_pct": -25,
+          "new_value": -25.0,
+          "new_prediction": 0.5238095238095238,
+          "prediction_change": -0.015531773379818037
+        },
+        {
+          "change_pct": -10,
+          "new_value": -10.0,
+          "new_prediction": 0.5238095238095238,
+          "prediction_change": -0.015531773379818037
+        },
+        {
+          "change_pct": -5,
+          "new_value": -5.0,
+          "new_prediction": 0.5238095238095238,
+          "prediction_change": -0.015531773379818037
+        },
+        {
+          "change_pct": 0,
+          "new_value": 0.0,
+          "new_prediction": 0.5238095238095238,
+          "prediction_change": -0.015531773379818037
+        },
+        {
+          "change_pct": 5,
+          "new_value": 5.0,
+          "new_prediction": 0.5238095238095238,
+          "prediction_change": -0.015531773379818037
+        },
+        {
+          "change_pct": 10,
+          "new_value": 10.0,
+          "new_prediction": 0.5238095238095238,
+          "prediction_change": -0.015531773379818037
+        },
+        {
+          "change_pct": 25,
+          "new_value": 25.0,
+          "new_prediction": 0.5238095238095238,
+          "prediction_change": -0.015531773379818037
+        }
+      ],
+      "flip_points": [],
+      "max_change": 0.015531773379818037,
+      "sensitivity_score": 0.015531773379818037
+    },
+    "points_diff": {
+      "original_value": 0.0,
+      "sensitivity_data": [
+        {
+          "change_pct": -25,
+          "new_value": -25.0,
+          "new_prediction": 0.5238095238095238,
+          "prediction_change": -0.015531773379818037
+        },
+        {
+          "change_pct": -10,
+          "new_value": -10.0,
+          "new_prediction": 0.5238095238095238,
+          "prediction_change": -0.015531773379818037
+        },
+        {
+          "change_pct": -5,
+          "new_value": -5.0,
+          "new_prediction": 0.5238095238095238,
+          "prediction_change": -0.015531773379818037
+        },
+        {
+          "change_pct": 0,
+          "new_value": 0.0,
+          "new_prediction": 0.5238095238095238,
+          "prediction_change": -0.015531773379818037
+        },
+        {
+          "change_pct": 5,
+          "new_value": 5.0,
+          "new_prediction": 0.5238095238095238,
+          "prediction_change": -0.015531773379818037
+        },
+        {
+          "change_pct": 10,
+          "new_value": 10.0,
+          "new_prediction": 0.5238095238095238,
+          "prediction_change": -0.015531773379818037
+        },
+        {
+          "change_pct": 25,
+          "new_value": 25.0,
+          "new_prediction": 0.5238095238095238,
+          "prediction_change": -0.015531773379818037
+        }
+      ],
+      "flip_points": [],
+      "max_change": 0.015531773379818037,
+      "sensitivity_score": 0.015531773379818037
+    }
+  },
+  "most_sensitive_features": [
+    [
+      "away_win_pct",
+      {
+        "original_value": 0.5,
+        "sensitivity_data": [
+          {
+            "change_pct": -25,
+            "new_value": 0.375,
+            "new_prediction": 0.5945945945945946,
+            "prediction_change": 0.055253297405252755
+          },
+          {
+            "change_pct": -10,
+            "new_value": 0.45,
+            "new_prediction": 0.55,
+            "prediction_change": 0.010658702810658172
+          },
+          {
+            "change_pct": -5,
+            "new_value": 0.475,
+            "new_prediction": 0.5365853658536587,
+            "prediction_change": -0.0027559313356831927
+          },
+          {
+            "change_pct": 0,
+            "new_value": 0.5,
+            "new_prediction": 0.5238095238095238,
+            "prediction_change": -0.015531773379818037
+          },
+          {
+            "change_pct": 5,
+            "new_value": 0.525,
+            "new_prediction": 0.5116279069767441,
+            "prediction_change": -0.027713390212597777
+          },
+          {
+            "change_pct": 10,
+            "new_value": 0.55,
+            "new_prediction": 0.5,
+            "prediction_change": -0.03934129718934187
+          },
+          {
+            "change_pct": 25,
+            "new_value": 0.625,
+            "new_prediction": 0.46808510638297873,
+            "prediction_change": -0.07125619080636314
+          }
+        ],
+        "flip_points": [
+          {
+            "change_pct": 25,
+            "value": 0.625,
+            "prediction": 0.46808510638297873
+          }
+        ],
+        "max_change": 0.07125619080636314,
+        "sensitivity_score": 0.03178722616281642
+      }
+    ],
+    [
+      "home_win_pct",
+      {
+        "original_value": 0.5,
+        "sensitivity_data": [
+          {
+            "change_pct": -25,
+            "new_value": 0.375,
+            "new_prediction": 0.45945945945945943,
+            "prediction_change": -0.07988183772988244
+          },
+          {
+            "change_pct": -10,
+            "new_value": 0.45,
+            "new_prediction": 0.5,
+            "prediction_change": -0.03934129718934187
+          },
+          {
+            "change_pct": -5,
+            "new_value": 0.475,
+            "new_prediction": 0.5121951219512195,
+            "prediction_change": -0.02714617523812235
+          },
+          {
+            "change_pct": 0,
+            "new_value": 0.5,
+            "new_prediction": 0.5238095238095238,
+            "prediction_change": -0.015531773379818037
+          },
+          {
+            "change_pct": 5,
+            "new_value": 0.525,
+            "new_prediction": 0.5348837209302325,
+            "prediction_change": -0.004457576259109364
+          },
+          {
+            "change_pct": 10,
+            "new_value": 0.55,
+            "new_prediction": 0.5454545454545455,
+            "prediction_change": 0.006113248265203652
+          },
+          {
+            "change_pct": 25,
+            "new_value": 0.625,
+            "new_prediction": 0.574468085106383,
+            "prediction_change": 0.03512678791704116
+          }
+        ],
+        "flip_points": [
+          {
+            "change_pct": -10,
+            "value": 0.45,
+            "prediction": 0.5
+          }
+        ],
+        "max_change": 0.07988183772988244,
+        "sensitivity_score": 0.02965695656835984
+      }
+    ],
+    [
+      "win_pct_diff",
+      {
+        "original_value": 0.0,
+        "sensitivity_data": [
+          {
+            "change_pct": -25,
+            "new_value": -25.0,
+            "new_prediction": 0.5238095238095238,
+            "prediction_change": -0.015531773379818037
+          },
+          {
+            "change_pct": -10,
+            "new_value": -10.0,
+            "new_prediction": 0.5238095238095238,
+            "prediction_change": -0.015531773379818037
+          },
+          {
+            "change_pct": -5,
+            "new_value": -5.0,
+            "new_prediction": 0.5238095238095238,
+            "prediction_change": -0.015531773379818037
+          },
+          {
+            "change_pct": 0,
+            "new_value": 0.0,
+            "new_prediction": 0.5238095238095238,
+            "prediction_change": -0.015531773379818037
+          },
+          {
+            "change_pct": 5,
+            "new_value": 5.0,
+            "new_prediction": 0.5238095238095238,
+            "prediction_change": -0.015531773379818037
+          },
+          {
+            "change_pct": 10,
+            "new_value": 10.0,
+            "new_prediction": 0.5238095238095238,
+            "prediction_change": -0.015531773379818037
+          },
+          {
+            "change_pct": 25,
+            "new_value": 25.0,
+            "new_prediction": 0.5238095238095238,
+            "prediction_change": -0.015531773379818037
+          }
+        ],
+        "flip_points": [],
+        "max_change": 0.015531773379818037,
+        "sensitivity_score": 0.015531773379818037
+      }
+    ],
+    [
+      "points_diff",
+      {
+        "original_value": 0.0,
+        "sensitivity_data": [
+          {
+            "change_pct": -25,
+            "new_value": -25.0,
+            "new_prediction": 0.5238095238095238,
+            "prediction_change": -0.015531773379818037
+          },
+          {
+            "change_pct": -10,
+            "new_value": -10.0,
+            "new_prediction": 0.5238095238095238,
+            "prediction_change": -0.015531773379818037
+          },
+          {
+            "change_pct": -5,
+            "new_value": -5.0,
+            "new_prediction": 0.5238095238095238,
+            "prediction_change": -0.015531773379818037
+          },
+          {
+            "change_pct": 0,
+            "new_value": 0.0,
+            "new_prediction": 0.5238095238095238,
+            "prediction_change": -0.015531773379818037
+          },
+          {
+            "change_pct": 5,
+            "new_value": 5.0,
+            "new_prediction": 0.5238095238095238,
+            "prediction_change": -0.015531773379818037
+          },
+          {
+            "change_pct": 10,
+            "new_value": 10.0,
+            "new_prediction": 0.5238095238095238,
+            "prediction_change": -0.015531773379818037
+          },
+          {
+            "change_pct": 25,
+            "new_value": 25.0,
+            "new_prediction": 0.5238095238095238,
+            "prediction_change": -0.015531773379818037
+          }
+        ],
+        "flip_points": [],
+        "max_change": 0.015531773379818037,
+        "sensitivity_score": 0.015531773379818037
+      }
+    ]
+  ]
+}
