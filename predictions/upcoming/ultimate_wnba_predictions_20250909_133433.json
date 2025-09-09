@@ -1,0 +1,416 @@
+{
+  "meta": {
+    "created_at": "2025-09-09T13:34:33.151041",
+    "system": "Simplified Ultimate WNBA Explain System",
+    "window_days": 7,
+    "count": 14
+  },
+  "predictions": [
+    {
+      "date": "2025-09-10",
+      "match": "Mystics @ Liberty",
+      "favorite": "home",
+      "confidence": "58.3%",
+      "kelly": "0.0%",
+      "recommendation": "NO BET",
+      "per_model": {
+        "xgb": {
+          "home_prob": 0.5926585268838035,
+          "away_prob": 0.4073414731161965,
+          "confidence": 0.185317053767607,
+          "model_name": "XGBoost"
+        },
+        "lgb": {
+          "home_prob": 0.5636748901981063,
+          "away_prob": 0.43632510980189365,
+          "confidence": 0.1273497803962127,
+          "model_name": "LightGBM"
+        },
+        "rf": {
+          "home_prob": 0.5937303607572696,
+          "away_prob": 0.4062696392427304,
+          "confidence": 0.18746072151453919,
+          "model_name": "Random Forest"
+        }
+      },
+      "features_count": 20
+    },
+    {
+      "date": "2025-09-10",
+      "match": "Lynx @ Fever",
+      "favorite": "away",
+      "confidence": "44.7%",
+      "kelly": "2.1%",
+      "recommendation": "MEDIUM BET",
+      "per_model": {
+        "xgb": {
+          "home_prob": 0.45614268224136356,
+          "away_prob": 0.5438573177586364,
+          "confidence": 0.08771463551727288,
+          "model_name": "XGBoost"
+        },
+        "lgb": {
+          "home_prob": 0.42715904555566636,
+          "away_prob": 0.5728409544443336,
+          "confidence": 0.14568190888866728,
+          "model_name": "LightGBM"
+        },
+        "rf": {
+          "home_prob": 0.4572145161148296,
+          "away_prob": 0.5427854838851704,
+          "confidence": 0.08557096777034079,
+          "model_name": "Random Forest"
+        }
+      },
+      "features_count": 20
+    },
+    {
+      "date": "2025-09-10",
+      "match": "Sky @ Aces",
+      "favorite": "home",
+      "confidence": "52.2%",
+      "kelly": "0.0%",
+      "recommendation": "NO BET",
+      "per_model": {
+        "xgb": {
+          "home_prob": 0.5312815376636238,
+          "away_prob": 0.46871846233637615,
+          "confidence": 0.0625630753272477,
+          "model_name": "XGBoost"
+        },
+        "lgb": {
+          "home_prob": 0.5022979009779267,
+          "away_prob": 0.4977020990220733,
+          "confidence": 0.004595801955853407,
+          "model_name": "LightGBM"
+        },
+        "rf": {
+          "home_prob": 0.53235337153709,
+          "away_prob": 0.46764662846291005,
+          "confidence": 0.0647067430741799,
+          "model_name": "Random Forest"
+        }
+      },
+      "features_count": 20
+    },
+    {
+      "date": "2025-09-10",
+      "match": "Sparks @ Mercury",
+      "favorite": "away",
+      "confidence": "45.2%",
+      "kelly": "25.0%",
+      "recommendation": "MAXIMUM BET",
+      "per_model": {
+        "xgb": {
+          "home_prob": 0.4615739526147715,
+          "away_prob": 0.5384260473852285,
+          "confidence": 0.07685209477045696,
+          "model_name": "XGBoost"
+        },
+        "lgb": {
+          "home_prob": 0.4325903159290743,
+          "away_prob": 0.5674096840709257,
+          "confidence": 0.13481936814185136,
+          "model_name": "LightGBM"
+        },
+        "rf": {
+          "home_prob": 0.46264578648823756,
+          "away_prob": 0.5373542135117624,
+          "confidence": 0.07470842702352487,
+          "model_name": "Random Forest"
+        }
+      },
+      "features_count": 20
+    },
+    {
+      "date": "2025-09-10",
+      "match": "Valkyries @ Storm",
+      "favorite": "home",
+      "confidence": "55.3%",
+      "kelly": "0.0%",
+      "recommendation": "NO BET",
+      "per_model": {
+        "xgb": {
+          "home_prob": 0.5622887907726415,
+          "away_prob": 0.4377112092273585,
+          "confidence": 0.12457758154528298,
+          "model_name": "XGBoost"
+        },
+        "lgb": {
+          "home_prob": 0.5333051540869443,
+          "away_prob": 0.46669484591305566,
+          "confidence": 0.06661030817388869,
+          "model_name": "LightGBM"
+        },
+        "rf": {
+          "home_prob": 0.5633606246461076,
+          "away_prob": 0.4366393753538924,
+          "confidence": 0.12672124929221518,
+          "model_name": "Random Forest"
+        }
+      },
+      "features_count": 20
+    },
+    {
+      "date": "2025-09-11",
+      "match": "Dream @ Sun",
+      "favorite": "home",
+      "confidence": "71.3%",
+      "kelly": "25.0%",
+      "recommendation": "MAXIMUM BET",
+      "per_model": {
+        "xgb": {
+          "home_prob": 0.7221994139305434,
+          "away_prob": 0.27780058606945657,
+          "confidence": 0.44439882786108686,
+          "model_name": "XGBoost"
+        },
+        "lgb": {
+          "home_prob": 0.6932157772448463,
+          "away_prob": 0.3067842227551537,
+          "confidence": 0.3864315544896926,
+          "model_name": "LightGBM"
+        },
+        "rf": {
+          "home_prob": 0.7232712478040095,
+          "away_prob": 0.27672875219599047,
+          "confidence": 0.44654249560801906,
+          "model_name": "Random Forest"
+        }
+      },
+      "features_count": 20
+    },
+    {
+      "date": "2025-09-12",
+      "match": "Liberty @ Sky",
+      "favorite": "home",
+      "confidence": "54.8%",
+      "kelly": "21.9%",
+      "recommendation": "MAXIMUM BET",
+      "per_model": {
+        "xgb": {
+          "home_prob": 0.557663088554069,
+          "away_prob": 0.442336911445931,
+          "confidence": 0.11532617710813797,
+          "model_name": "XGBoost"
+        },
+        "lgb": {
+          "home_prob": 0.5286794518683718,
+          "away_prob": 0.47132054813162816,
+          "confidence": 0.05735890373674368,
+          "model_name": "LightGBM"
+        },
+        "rf": {
+          "home_prob": 0.5587349224275351,
+          "away_prob": 0.4412650775724649,
+          "confidence": 0.11746984485507017,
+          "model_name": "Random Forest"
+        }
+      },
+      "features_count": 20
+    },
+    {
+      "date": "2025-09-12",
+      "match": "Mercury @ Wings",
+      "favorite": "home",
+      "confidence": "58.1%",
+      "kelly": "23.2%",
+      "recommendation": "MAXIMUM BET",
+      "per_model": {
+        "xgb": {
+          "home_prob": 0.5903610647643984,
+          "away_prob": 0.4096389352356016,
+          "confidence": 0.18072212952879685,
+          "model_name": "XGBoost"
+        },
+        "lgb": {
+          "home_prob": 0.5613774280787013,
+          "away_prob": 0.4386225719212987,
+          "confidence": 0.12275485615740256,
+          "model_name": "LightGBM"
+        },
+        "rf": {
+          "home_prob": 0.5914328986378645,
+          "away_prob": 0.4085671013621355,
+          "confidence": 0.18286579727572905,
+          "model_name": "Random Forest"
+        }
+      },
+      "features_count": 20
+    },
+    {
+      "date": "2025-09-12",
+      "match": "Valkyries @ Lynx",
+      "favorite": "home",
+      "confidence": "55.4%",
+      "kelly": "0.0%",
+      "recommendation": "NO BET",
+      "per_model": {
+        "xgb": {
+          "home_prob": 0.5634344100426826,
+          "away_prob": 0.4365655899573174,
+          "confidence": 0.12686882008536515,
+          "model_name": "XGBoost"
+        },
+        "lgb": {
+          "home_prob": 0.5344507733569854,
+          "away_prob": 0.46554922664301457,
+          "confidence": 0.06890154671397086,
+          "model_name": "LightGBM"
+        },
+        "rf": {
+          "home_prob": 0.5645062439161487,
+          "away_prob": 0.4354937560838513,
+          "confidence": 0.12901248783229735,
+          "model_name": "Random Forest"
+        }
+      },
+      "features_count": 20
+    },
+    {
+      "date": "2025-09-12",
+      "match": "Aces @ Sparks",
+      "favorite": "home",
+      "confidence": "58.8%",
+      "kelly": "25.0%",
+      "recommendation": "MAXIMUM BET",
+      "per_model": {
+        "xgb": {
+          "home_prob": 0.5969897362134743,
+          "away_prob": 0.4030102637865257,
+          "confidence": 0.19397947242694857,
+          "model_name": "XGBoost"
+        },
+        "lgb": {
+          "home_prob": 0.5680060995277771,
+          "away_prob": 0.43199390047222286,
+          "confidence": 0.13601219905555428,
+          "model_name": "LightGBM"
+        },
+        "rf": {
+          "home_prob": 0.5980615700869404,
+          "away_prob": 0.4019384299130596,
+          "confidence": 0.19612314017388077,
+          "model_name": "Random Forest"
+        }
+      },
+      "features_count": 20
+    },
+    {
+      "date": "2025-09-14",
+      "match": "TBD @ TBD",
+      "favorite": "home",
+      "confidence": "53.9%",
+      "kelly": "8.3%",
+      "recommendation": "LARGE BET",
+      "per_model": {
+        "xgb": {
+          "home_prob": 0.5486452314600855,
+          "away_prob": 0.4513547685399145,
+          "confidence": 0.09729046292017096,
+          "model_name": "XGBoost"
+        },
+        "lgb": {
+          "home_prob": 0.5196615947743883,
+          "away_prob": 0.48033840522561166,
+          "confidence": 0.03932318954877667,
+          "model_name": "LightGBM"
+        },
+        "rf": {
+          "home_prob": 0.5497170653335516,
+          "away_prob": 0.4502829346664484,
+          "confidence": 0.09943413066710316,
+          "model_name": "Random Forest"
+        }
+      },
+      "features_count": 20
+    },
+    {
+      "date": "2025-09-14",
+      "match": "TBD @ TBD",
+      "favorite": "home",
+      "confidence": "53.9%",
+      "kelly": "8.3%",
+      "recommendation": "LARGE BET",
+      "per_model": {
+        "xgb": {
+          "home_prob": 0.5486452314600855,
+          "away_prob": 0.4513547685399145,
+          "confidence": 0.09729046292017096,
+          "model_name": "XGBoost"
+        },
+        "lgb": {
+          "home_prob": 0.5196615947743883,
+          "away_prob": 0.48033840522561166,
+          "confidence": 0.03932318954877667,
+          "model_name": "LightGBM"
+        },
+        "rf": {
+          "home_prob": 0.5497170653335516,
+          "away_prob": 0.4502829346664484,
+          "confidence": 0.09943413066710316,
+          "model_name": "Random Forest"
+        }
+      },
+      "features_count": 20
+    },
+    {
+      "date": "2025-09-14",
+      "match": "TBD @ TBD",
+      "favorite": "home",
+      "confidence": "53.9%",
+      "kelly": "8.3%",
+      "recommendation": "LARGE BET",
+      "per_model": {
+        "xgb": {
+          "home_prob": 0.5486452314600855,
+          "away_prob": 0.4513547685399145,
+          "confidence": 0.09729046292017096,
+          "model_name": "XGBoost"
+        },
+        "lgb": {
+          "home_prob": 0.5196615947743883,
+          "away_prob": 0.48033840522561166,
+          "confidence": 0.03932318954877667,
+          "model_name": "LightGBM"
+        },
+        "rf": {
+          "home_prob": 0.5497170653335516,
+          "away_prob": 0.4502829346664484,
+          "confidence": 0.09943413066710316,
+          "model_name": "Random Forest"
+        }
+      },
+      "features_count": 20
+    },
+    {
+      "date": "2025-09-15",
+      "match": "TBD @ TBD",
+      "favorite": "home",
+      "confidence": "53.9%",
+      "kelly": "8.3%",
+      "recommendation": "LARGE BET",
+      "per_model": {
+        "xgb": {
+          "home_prob": 0.5486452314600855,
+          "away_prob": 0.4513547685399145,
+          "confidence": 0.09729046292017096,
+          "model_name": "XGBoost"
+        },
+        "lgb": {
+          "home_prob": 0.5196615947743883,
+          "away_prob": 0.48033840522561166,
+          "confidence": 0.03932318954877667,
+          "model_name": "LightGBM"
+        },
+        "rf": {
+          "home_prob": 0.5497170653335516,
+          "away_prob": 0.4502829346664484,
+          "confidence": 0.09943413066710316,
+          "model_name": "Random Forest"
+        }
+      },
+      "features_count": 20
+    }
+  ]
+}

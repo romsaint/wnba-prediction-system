@@ -118,18 +118,27 @@ class TheOddsApiClient:
 
     def get_odds(self, sport_key: str, params: Optional[Dict[str, Any]] = None, use_cache: bool = True) -> List[Dict[str, Any]]:
         # Set default parameters for odds endpoint
-        default_params = {"regions": "us", "markets": "h2h,spreads,totals"}
+        # IMPORTANT: Use decimal odds and ISO dates to align with downstream consumers
+        default_params = {
+            "regions": "us",
+            "markets": "h2h,spreads,totals",
+            "oddsFormat": "decimal",
+            "dateFormat": "iso",
+        }
         if params:
             default_params.update(params)
-        
+
         key = f"odds_{sport_key}_{json.dumps(default_params, sort_keys=True)}"
         if use_cache:
             cached = self._read_cache(key)
             if cached is not None:
+                if isinstance(cached, dict) and "data" in cached:
+                    return cached.get("data") or []
                 return cached
-        data, headers = self._request(f"/sports/{sport_key}/odds", default_params)
-        # Save headers alongside data to monitor quota (optional)
-        self._write_cache(key, {"data": data, "headers": headers})
+        data, _headers = self._request(f"/sports/{sport_key}/odds", default_params)
+        if use_cache:
+            # Cache ONLY the raw data to keep return shape consistent across cached/non-cached paths
+            self._write_cache(key, data)
         return data
 
     def get_scores(self, sport_key: str, params: Optional[Dict[str, Any]] = None, use_cache: bool = True) -> List[Dict[str, Any]]:
@@ -144,17 +153,25 @@ class TheOddsApiClient:
 
     def get_event_odds(self, sport_key: str, event_id: str, params: Optional[Dict[str, Any]] = None, use_cache: bool = True) -> Dict[str, Any]:
         # Set default parameters for event odds endpoint
-        default_params = {"regions": "us", "markets": "h2h,spreads,totals"}
+        default_params = {
+            "regions": "us",
+            "markets": "h2h,spreads,totals",
+            "oddsFormat": "decimal",
+            "dateFormat": "iso",
+        }
         if params:
             default_params.update(params)
-        
+
         key = f"event_odds_{sport_key}_{event_id}_{json.dumps(default_params, sort_keys=True)}"
         if use_cache:
             cached = self._read_cache(key)
             if cached is not None:
+                if isinstance(cached, dict) and "data" in cached:
+                    return cached.get("data") or {}
                 return cached
-        data, headers = self._request(f"/sports/{sport_key}/events/{event_id}/odds", default_params)
-        self._write_cache(key, {"data": data, "headers": headers})
+        data, _headers = self._request(f"/sports/{sport_key}/events/{event_id}/odds", default_params)
+        if use_cache:
+            self._write_cache(key, data)
         return data
 
 

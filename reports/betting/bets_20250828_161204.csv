@@ -1,6 +1,0 @@
-date,match,side,p,odds_best,odds_med,ev,kelly_fraction,stake,explanation
-2025-08-29,Liberty vs Mystics,away,0.9890905398773095,6.75,6.5,5.676361144171839,0.25,2500.0,Model P(Mystics)=0.989 vs best odds 6.75; Median market odds 6.50; EV=5.676; Kelly=0.250
-2025-08-30,Dream vs Wings,away,0.9520811094947237,6.4,5.5,5.093319100766232,0.25,2500.0,Model P(Wings)=0.952 vs best odds 6.40; Median market odds 5.50; EV=5.093; Kelly=0.250
-2025-08-29,Lynx vs Storm,away,0.9632784474576912,4.5,4.225,3.3347530135596104,0.25,2500.0,Model P(Storm)=0.963 vs best odds 4.50; Median market odds 4.22; EV=3.335; Kelly=0.250
-2025-08-29,Mercury vs Sky,away,0.292649727298101,7.0,6.125,1.048548091086707,0.08737900759055893,873.79,Model P(Sky)=0.293 vs best odds 7.00; Median market odds 6.12; EV=1.049; Kelly=0.087
-2025-08-30,Sparks vs Fever,home,0.866478919728589,1.78,1.76,0.5423324771168885,0.25,2500.0,Model P(Sparks)=0.866 vs best odds 1.78; Median market odds 1.76; EV=0.542; Kelly=0.250

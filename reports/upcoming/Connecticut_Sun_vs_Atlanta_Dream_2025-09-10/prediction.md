@@ -2,7 +2,7 @@
 
 **Match**: Connecticut Sun vs Atlanta Dream
 **Date**: 2025-09-10
-**Analysis Date**: 2025-09-08 17:58:42
+**Analysis Date**: 2025-09-09 16:28:37
 
 ## TEAM STRENGTH ANALYSIS
 

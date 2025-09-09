@@ -1,0 +1,13 @@
+{
+  "probability": 0.5810571304936547,
+  "odds": 2.2,
+  "bankroll": 10000,
+  "kelly_fraction": 0.23193807257170032,
+  "kelly_stake": 2319.3807257170033,
+  "kelly_percentage": 23.193807257170032,
+  "expected_return": 27.832568708604043,
+  "recommendation": "MAXIMUM BET",
+  "reason": "Очень высокое значение Kelly (> 10%)",
+  "edge": 0.12651167594820018,
+  "implied_probability": 0.45454545454545453
+}

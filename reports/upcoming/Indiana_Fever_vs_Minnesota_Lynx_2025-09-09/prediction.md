@@ -2,7 +2,7 @@
 
 **Match**: Indiana Fever vs Minnesota Lynx
 **Date**: 2025-09-09
-**Analysis Date**: 2025-09-08 17:58:11
+**Analysis Date**: 2025-09-09 16:28:35
 
 ## TEAM STRENGTH ANALYSIS
 

@@ -1,0 +1,62 @@
+{
+  "match": "Mystics @ Liberty",
+  "timestamp": "20250909_133433",
+  "features": {
+    "home_win_pct": 0.56513256631745,
+    "away_win_pct": 0.468185231914211,
+    "home_avg_points_for": 79.41032161748161,
+    "away_avg_points_for": 80.22519191634524,
+    "home_avg_points_against": 79.0448544968185,
+    "away_avg_points_against": 82.32271807184645,
+    "win_pct_diff": 0.096947334403239,
+    "points_diff": -0.8148702988636245,
+    "total_points_expected": 159.63551353382684,
+    "home_rest_days": 6,
+    "away_rest_days": 3,
+    "travel_distance": 2278.565124503122,
+    "is_weekend": false,
+    "season_progress": 0.75,
+    "h2h_home_win_pct": 0.7935109458880154,
+    "h2h_total_games": 7,
+    "home_recent_win_pct": 0.794701175682186,
+    "away_recent_win_pct": 0.33900302083006606,
+    "home_win_streak": 3,
+    "away_win_streak": 4
+  },
+  "feature_count": 20,
+  "feature_categories": {
+    "team_performance": [
+      "home_win_pct",
+      "away_win_pct",
+      "home_avg_points_for",
+      "away_avg_points_for",
+      "home_avg_points_against",
+      "away_avg_points_against",
+      "win_pct_diff",
+      "points_diff",
+      "total_points_expected",
+      "h2h_home_win_pct",
+      "home_recent_win_pct",
+      "away_recent_win_pct"
+    ],
+    "head_to_head": [
+      "h2h_total_games"
+    ],
+    "momentum": [
+      "home_win_streak",
+      "away_win_streak"
+    ],
+    "rest_travel": [
+      "home_rest_days",
+      "away_rest_days",
+      "travel_distance"
+    ],
+    "seasonal": [
+      "season_progress"
+    ],
+    "interaction": [],
+    "statistical": [
+      "is_weekend"
+    ]
+  }
+}

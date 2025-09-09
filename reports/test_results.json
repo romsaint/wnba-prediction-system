@@ -1,6 +1,0 @@
-{
-  "timestamp": "2025-08-27T10:12:29.816039",
-  "exit_code": 0,
-  "stdout": "...............                                                          [100%]\n============================== warnings summary ===============================\ntools/test_dataset_builder.py::test_dataset_builder\n  C:\\Users\\romag\\AppData\\Roaming\\Python\\Python313\\site-packages\\_pytest\\python.py:161: PytestReturnNotNoneWarning: Test functions should return None, but tools/test_dataset_builder.py::test_dataset_builder returned <class 'bool'>.\n  Did you mean to use `assert` instead of `return`?\n  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.\n    warnings.warn(\n\ntools/test_pyball.py::test_pyball_client\n  C:\\Users\\romag\\AppData\\Roaming\\Python\\Python313\\site-packages\\_pytest\\python.py:161: PytestReturnNotNoneWarning: Test functions should return None, but tools/test_pyball.py::test_pyball_client returned <class 'bool'>.\n  Did you mean to use `assert` instead of `return`?\n  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n15 passed, 2 warnings in 65.83s (0:01:05)\n",
-  "stderr": ""
-}

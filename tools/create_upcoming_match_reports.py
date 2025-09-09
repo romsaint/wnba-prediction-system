@@ -871,23 +871,50 @@ class UpcomingMatchReportGenerator:
         minimal_all_stat += f"Venue: {venue}\n"
         minimal_all_stat += f"Time: {time}\n"
         if odds_data and odds_data.get('bookmakers'):
-            minimal_value = None
-            minimal_team = None
-            minimal_bookmaker = None
-            for bm in odds_data.get('bookmakers', []):
+            # Show lowest decimal odds per side from live API (no cache for upcoming)
+            lowest_home_val = None
+            lowest_home_bm = None
+            highest_home_val = None
+            highest_home_bm = None
+            lowest_away_val = None
+            lowest_away_bm = None
+            highest_away_val = None
+            highest_away_bm = None
+            for bm in odds_data.get('bookmakers', []) or []:
                 ml = bm.get('moneyline') or {}
-                for team_key, team_name in [('home', home_team), ('away', away_team)]:
-                    val = ml.get(team_key)
-                    try:
-                        dec = float(val)
-                    except Exception:
-                        continue
-                    if minimal_value is None or dec < minimal_value:
-                        minimal_value = dec
-                        minimal_team = team_name
-                        minimal_bookmaker = bm.get('bookmaker')
-            if minimal_value is not None:
-                minimal_all_stat += f"\nOdds(min): {minimal_value} ({minimal_team}, {minimal_bookmaker})\n"
+                # Home
+                try:
+                    hv = float(ml.get('home')) if ml.get('home') is not None else None
+                except Exception:
+                    hv = None
+                if hv is not None:
+                    if lowest_home_val is None or hv < lowest_home_val:
+                        lowest_home_val = hv
+                        lowest_home_bm = bm.get('bookmaker')
+                    if highest_home_val is None or hv > highest_home_val:
+                        highest_home_val = hv
+                        highest_home_bm = bm.get('bookmaker')
+                # Away
+                try:
+                    av = float(ml.get('away')) if ml.get('away') is not None else None
+                except Exception:
+                    av = None
+                if av is not None:
+                    if lowest_away_val is None or av < lowest_away_val:
+                        lowest_away_val = av
+                        lowest_away_bm = bm.get('bookmaker')
+                    if highest_away_val is None or av > highest_away_val:
+                        highest_away_val = av
+                        highest_away_bm = bm.get('bookmaker')
+            if lowest_home_val is not None:
+                minimal_all_stat += f"\nLowest {home_team} Moneyline (live): {lowest_home_val} ({lowest_home_bm})\n"
+            if lowest_away_val is not None:
+                minimal_all_stat += f"Lowest {away_team} Moneyline (live): {lowest_away_val} ({lowest_away_bm})\n"
+            # Diagnostic lines (not required for users but help verify range integrity); keep compact
+            if highest_home_val is not None:
+                minimal_all_stat += f"Home moneyline range: {lowest_home_val}–{highest_home_val}\n"
+            if highest_away_val is not None:
+                minimal_all_stat += f"Away moneyline range: {lowest_away_val}–{highest_away_val}\n"
 
         # Aggregate existing files into the all_stat content
         from pathlib import Path as _Path
@@ -914,6 +941,16 @@ class UpcomingMatchReportGenerator:
                     content_parts.append("\n")
                 except Exception:
                     pass
+
+        # Append roster check if present
+        roster_path = match_dir / "roster_check.md"
+        if roster_path.exists():
+            try:
+                content_parts.append("## LIVE ROSTERS & AVAILABILITY (ESPN)\n\n")
+                content_parts.append(roster_path.read_text(encoding='utf-8'))
+                content_parts.append("\n")
+            except Exception:
+                pass
 
         # Helper to append CSV as markdown table
         def _csv_to_md(path: _Path, section_title: str) -> Optional[str]:
@@ -1632,82 +1669,120 @@ class UpcomingMatchReportGenerator:
             if self._odds_client is None:
                 from src.providers.theoddsapi_client import TheOddsApiClient
                 self._odds_client = TheOddsApiClient()
-            
-            # Get WNBA odds
-            odds_data = self._odds_client.get_odds("basketball_wnba")
-            
-            # Find the specific match
-            for event in odds_data:
-                home_team_api = event.get('home_team', '')
-                away_team_api = event.get('away_team', '')
-                
-                # Try to match team names
-                if (self._match_team_names(home_team, home_team_api) and 
-                    self._match_team_names(away_team, away_team_api)):
-                    
-                    # Extract odds from ALL bookmakers
-                    bookmakers = event.get('bookmakers', [])
-                    if bookmakers:
-                        all_odds = {
-                            'last_updated': event.get('last_update', 'N/A'),
-                            'bookmakers': []
-                        }
-                        
-                        # Process each bookmaker
-                        for bookmaker in bookmakers:
-                            bookmaker_name = bookmaker.get('title', 'Unknown')
-                            markets = bookmaker.get('markets', [])
-                            
-                            bookmaker_odds = {
-                                'bookmaker': bookmaker_name,
-                                'last_update': bookmaker.get('last_update', 'N/A')
-                            }
-                            
-                            for market in markets:
-                                market_key = market.get('key', '')
-                                
-                                if market_key == 'h2h':  # Moneyline
-                                    outcomes = market.get('outcomes', [])
-                                    moneyline = {}
-                                    for outcome in outcomes:
-                                        if outcome.get('name') == home_team_api:
-                                            moneyline['home'] = outcome.get('price', 'N/A')
-                                        elif outcome.get('name') == away_team_api:
-                                            moneyline['away'] = outcome.get('price', 'N/A')
-                                    bookmaker_odds['moneyline'] = moneyline
-                                
-                                elif market_key == 'spreads':  # Point spread
-                                    outcomes = market.get('outcomes', [])
-                                    spread = {}
-                                    for outcome in outcomes:
-                                        if outcome.get('name') == home_team_api:
-                                            spread['home_line'] = outcome.get('point', 'N/A')
-                                            spread['home_odds'] = outcome.get('price', 'N/A')
-                                        elif outcome.get('name') == away_team_api:
-                                            spread['away_line'] = outcome.get('point', 'N/A')
-                                            spread['away_odds'] = outcome.get('price', 'N/A')
-                                    bookmaker_odds['spread'] = spread
-                                
-                                elif market_key == 'totals':  # Total points
-                                    outcomes = market.get('outcomes', [])
-                                    totals = {}
-                                    for outcome in outcomes:
-                                        if outcome.get('name') == 'Over':
-                                            totals['line'] = outcome.get('point', 'N/A')
-                                            totals['over_odds'] = outcome.get('price', 'N/A')
-                                        elif outcome.get('name') == 'Under':
-                                            totals['under_odds'] = outcome.get('price', 'N/A')
-                                    bookmaker_odds['totals'] = totals
-                            
-                            all_odds['bookmakers'].append(bookmaker_odds)
-                        
-                        # Also create a summary with best odds
-                        summary_odds = self._create_odds_summary(all_odds['bookmakers'])
-                        all_odds['summary'] = summary_odds
-                        
-                        return all_odds
-            
-            return {}
+
+            # Resolve event ID first via live events (no cache)
+            def _norm(name: str) -> str:
+                try:
+                    return str(name or '').lower().strip()
+                except Exception:
+                    return str(name)
+
+            events = self._odds_client.get_events("basketball_wnba", use_cache=False)
+            target_event = None
+            # First pass: strict normalized equality
+            for ev in events or []:
+                ev_home = ev.get('home_team', '')
+                ev_away = ev.get('away_team', '')
+                if _norm(home_team) == _norm(ev_home) and _norm(away_team) == _norm(ev_away):
+                    target_event = ev
+                    break
+                if _norm(home_team) == _norm(ev_away) and _norm(away_team) == _norm(ev_home):
+                    target_event = ev
+                    break
+            # Second pass: fuzzy, only if strict failed
+            if not target_event:
+                for ev in events or []:
+                    ev_home = ev.get('home_team', '')
+                    ev_away = ev.get('away_team', '')
+                    if self._match_team_names(home_team, ev_home) and self._match_team_names(away_team, ev_away):
+                        target_event = ev
+                        break
+                    if self._match_team_names(home_team, ev_away) and self._match_team_names(away_team, ev_home):
+                        target_event = ev
+                        break
+
+            if target_event and target_event.get('id'):
+                ev_home = target_event.get('home_team', '')
+                ev_away = target_event.get('away_team', '')
+                ev_id = target_event['id']
+                ev_odds = self._odds_client.get_event_odds("basketball_wnba", ev_id, use_cache=False)
+                bookmakers = ev_odds.get('bookmakers') if isinstance(ev_odds, dict) else ev_odds
+            else:
+                # Fallback: full odds list (still live, uncached)
+                full_odds = self._odds_client.get_odds("basketball_wnba", use_cache=False)
+                bookmakers = []
+                ev_home = ev_away = ''
+                for ev in full_odds or []:
+                    h = ev.get('home_team', '')
+                    a = ev.get('away_team', '')
+                    if self._match_team_names(home_team, h) and self._match_team_names(away_team, a):
+                        bookmakers = ev.get('bookmakers', [])
+                        ev_home, ev_away = h, a
+                        break
+
+            if not bookmakers:
+                # Provide reference note only
+                return {"bookmakers": [], "reference": "No live odds available; refer to OddsPortal historical if needed"}
+
+            # Extract odds from ALL bookmakers using API event team names
+            all_odds = {
+                'last_updated': target_event.get('commence_time') if target_event else 'N/A',
+                'bookmakers': [],
+                'source': 'theoddsapi_event' if target_event else 'theoddsapi_list',
+                'event_id': target_event.get('id') if target_event else None,
+                'event_home': ev_home,
+                'event_away': ev_away,
+            }
+
+            for bookmaker in bookmakers:
+                bookmaker_name = bookmaker.get('title', 'Unknown')
+                markets = bookmaker.get('markets', [])
+
+                bookmaker_odds = {
+                    'bookmaker': bookmaker_name,
+                    'last_update': bookmaker.get('last_update', 'N/A')
+                }
+                for market in markets:
+                    market_key = market.get('key', '')
+                    if market_key == 'h2h':
+                        outcomes = market.get('outcomes', [])
+                        moneyline = {}
+                        for outcome in outcomes:
+                            nm = outcome.get('name')
+                            if nm == ev_home:
+                                moneyline['home'] = outcome.get('price', 'N/A')
+                            elif nm == ev_away:
+                                moneyline['away'] = outcome.get('price', 'N/A')
+                        bookmaker_odds['moneyline'] = moneyline
+                    elif market_key == 'spreads':
+                        outcomes = market.get('outcomes', [])
+                        spread = {}
+                        for outcome in outcomes:
+                            nm = outcome.get('name')
+                            if nm == ev_home:
+                                spread['home_line'] = outcome.get('point', 'N/A')
+                                spread['home_odds'] = outcome.get('price', 'N/A')
+                            elif nm == ev_away:
+                                spread['away_line'] = outcome.get('point', 'N/A')
+                                spread['away_odds'] = outcome.get('price', 'N/A')
+                        bookmaker_odds['spread'] = spread
+                    elif market_key == 'totals':
+                        outcomes = market.get('outcomes', [])
+                        totals = {}
+                        for outcome in outcomes:
+                            if outcome.get('name') == 'Over':
+                                totals['line'] = outcome.get('point', 'N/A')
+                                totals['over_odds'] = outcome.get('price', 'N/A')
+                            elif outcome.get('name') == 'Under':
+                                totals['under_odds'] = outcome.get('price', 'N/A')
+                        bookmaker_odds['totals'] = totals
+                all_odds['bookmakers'].append(bookmaker_odds)
+
+            # Compute summary (best = highest). Lowest per team will be shown in ALL STAT section.
+            summary_odds = self._create_odds_summary(all_odds['bookmakers'])
+            all_odds['summary'] = summary_odds
+
+            return all_odds
             
         except Exception as e:
             logger.warning(f"Failed to fetch odds for {home_team} vs {away_team}: {e}")

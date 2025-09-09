@@ -1,0 +1,359 @@
+{
+  "match_info": {
+    "home_team": "Sparks",
+    "away_team": "Aces",
+    "match": "Aces @ Sparks",
+    "timestamp": "2025-09-09T13:34:33.116605"
+  },
+  "features": {
+    "count": 20,
+    "categories": {
+      "team_performance": [
+        "home_win_pct",
+        "away_win_pct",
+        "home_avg_points_for",
+        "away_avg_points_for",
+        "home_avg_points_against",
+        "away_avg_points_against",
+        "win_pct_diff",
+        "points_diff",
+        "total_points_expected",
+        "h2h_home_win_pct",
+        "home_recent_win_pct",
+        "away_recent_win_pct"
+      ],
+      "head_to_head": [
+        "h2h_total_games"
+      ],
+      "momentum": [
+        "home_win_streak",
+        "away_win_streak"
+      ],
+      "rest_travel": [
+        "home_rest_days",
+        "away_rest_days",
+        "travel_distance"
+      ],
+      "seasonal": [
+        "season_progress"
+      ],
+      "interaction": [],
+      "statistical": [
+        "is_weekend"
+      ]
+    },
+    "top_features": [
+      [
+        "travel_distance",
+        429.94230638140664
+      ],
+      [
+        "total_points_expected",
+        156.85799708256678
+      ],
+      [
+        "away_avg_points_against",
+        83.76665377862449
+      ],
+      [
+        "home_avg_points_against",
+        80.88554228973246
+      ],
+      [
+        "away_avg_points_for",
+        79.26817056654865
+      ],
+      [
+        "home_avg_points_for",
+        77.58982651601814
+      ],
+      [
+        "h2h_total_games",
+        5
+      ],
+      [
+        "home_win_streak",
+        4
+      ],
+      [
+        "away_rest_days",
+        3
+      ],
+      [
+        "home_rest_days",
+        2
+      ]
+    ]
+  },
+  "predictions": {
+    "ensemble_probability": 0.5876858019427306,
+    "winner": "home",
+    "home_probability": 0.5876858019427306,
+    "away_probability": 0.41231419805726943,
+    "per_model_probabilities": {
+      "xgb": {
+        "home_prob": 0.5969897362134743,
+        "away_prob": 0.4030102637865257,
+        "confidence": 0.19397947242694857,
+        "model_name": "XGBoost"
+      },
+      "lgb": {
+        "home_prob": 0.5680060995277771,
+        "away_prob": 0.43199390047222286,
+        "confidence": 0.13601219905555428,
+        "model_name": "LightGBM"
+      },
+      "rf": {
+        "home_prob": 0.5980615700869404,
+        "away_prob": 0.4019384299130596,
+        "confidence": 0.19612314017388077,
+        "model_name": "Random Forest"
+      }
+    }
+  },
+  "sensitivity_analysis": {
+    "home_win_pct": {
+      "original_value": 0.6989946610716917,
+      "sensitivity_data": [
+        {
+          "change_pct": -25,
+          "new_value": 0.5242459958037688,
+          "new_prediction": 0.5062424251456289,
+          "prediction_change": -0.08144337679710167
+        },
+        {
+          "change_pct": -10,
+          "new_value": 0.6290951949645226,
+          "new_prediction": 0.5480201472201811,
+          "prediction_change": -0.03966565472254946
+        },
+        {
+          "change_pct": -5,
+          "new_value": 0.6640449280181071,
+          "new_prediction": 0.5604180876261724,
+          "prediction_change": -0.027267714316558167
+        },
+        {
+          "change_pct": 0,
+          "new_value": 0.6989946610716917,
+          "new_prediction": 0.5721540285629126,
+          "prediction_change": -0.015531773379817926
+        },
+        {
+          "change_pct": 5,
+          "new_value": 0.7339443941252763,
+          "new_prediction": 0.5832796133674487,
+          "prediction_change": -0.004406188575281855
+        },
+        {
+          "change_pct": 10,
+          "new_value": 0.768894127178861,
+          "new_prediction": 0.5938412498455707,
+          "prediction_change": 0.006155447902840172
+        },
+        {
+          "change_pct": 25,
+          "new_value": 0.8737433263396146,
+          "new_prediction": 0.6225409626444531,
+          "prediction_change": 0.034855160701722565
+        }
+      ],
+      "flip_points": [],
+      "max_change": 0.08144337679710167,
+      "sensitivity_score": 0.02990361662798169
+    },
+    "away_win_pct": {
+      "original_value": 0.560084054939366,
+      "sensitivity_data": [
+        {
+          "change_pct": -25,
+          "new_value": 0.4200630412045245,
+          "new_prediction": 0.6406823714632393,
+          "prediction_change": 0.052996569520508685
+        },
+        {
+          "change_pct": -10,
+          "new_value": 0.5040756494454294,
+          "new_prediction": 0.5977275614826388,
+          "prediction_change": 0.010041759539908268
+        },
+        {
+          "change_pct": -5,
+          "new_value": 0.5320798521923976,
+          "new_prediction": 0.5846612771674812,
+          "prediction_change": -0.003024524775249393
+        },
+        {
+          "change_pct": 0,
+          "new_value": 0.560084054939366,
+          "new_prediction": 0.5721540285629126,
+          "prediction_change": -0.015531773379817926
+        },
+        {
+          "change_pct": 5,
+          "new_value": 0.5880882576863343,
+          "new_prediction": 0.5601706899130902,
+          "prediction_change": -0.02751511202964041
+        },
+        {
+          "change_pct": 10,
+          "new_value": 0.6160924604333026,
+          "new_prediction": 0.5486790178241026,
+          "prediction_change": -0.03900678411862801
+        },
+        {
+          "change_pct": 25,
+          "new_value": 0.7001050686742074,
+          "new_prediction": 0.5168689536661694,
+          "prediction_change": -0.0708168482765612
+        }
+      ],
+      "flip_points": [],
+      "max_change": 0.0708168482765612,
+      "sensitivity_score": 0.03127619594861627
+    },
+    "win_pct_diff": {
+      "original_value": 0.13891060613232575,
+      "sensitivity_data": [
+        {
+          "change_pct": -25,
+          "new_value": 0.10418295459924432,
+          "new_prediction": 0.5721540285629126,
+          "prediction_change": -0.015531773379817926
+        },
+        {
+          "change_pct": -10,
+          "new_value": 0.1250195455190932,
+          "new_prediction": 0.5721540285629126,
+          "prediction_change": -0.015531773379817926
+        },
+        {
+          "change_pct": -5,
+          "new_value": 0.13196507582570946,
+          "new_prediction": 0.5721540285629126,
+          "prediction_change": -0.015531773379817926
+        },
+        {
+          "change_pct": 0,
+          "new_value": 0.13891060613232575,
+          "new_prediction": 0.5721540285629126,
+          "prediction_change": -0.015531773379817926
+        },
+        {
+          "change_pct": 5,
+          "new_value": 0.14585613643894205,
+          "new_prediction": 0.5721540285629126,
+          "prediction_change": -0.015531773379817926
+        },
+        {
+          "change_pct": 10,
+          "new_value": 0.15280166674555834,
+          "new_prediction": 0.5721540285629126,
+          "prediction_change": -0.015531773379817926
+        },
+        {
+          "change_pct": 25,
+          "new_value": 0.1736382576654072,
+          "new_prediction": 0.5721540285629126,
+          "prediction_change": -0.015531773379817926
+        }
+      ],
+      "flip_points": [],
+      "max_change": 0.015531773379817926,
+      "sensitivity_score": 0.015531773379817926
+    },
+    "points_diff": {
+      "original_value": -1.6783440505305123,
+      "sensitivity_data": [
+        {
+          "change_pct": -25,
+          "new_value": -1.2587580378978842,
+          "new_prediction": 0.5721540285629126,
+          "prediction_change": -0.015531773379817926
+        },
+        {
+          "change_pct": -10,
+          "new_value": -1.5105096454774611,
+          "new_prediction": 0.5721540285629126,
+          "prediction_change": -0.015531773379817926
+        },
+        {
+          "change_pct": -5,
+          "new_value": -1.5944268480039865,
+          "new_prediction": 0.5721540285629126,
+          "prediction_change": -0.015531773379817926
+        },
+        {
+          "change_pct": 0,
+          "new_value": -1.6783440505305123,
+          "new_prediction": 0.5721540285629126,
+          "prediction_change": -0.015531773379817926
+        },
+        {
+          "change_pct": 5,
+          "new_value": -1.762261253057038,
+          "new_prediction": 0.5721540285629126,
+          "prediction_change": -0.015531773379817926
+        },
+        {
+          "change_pct": 10,
+          "new_value": -1.8461784555835636,
+          "new_prediction": 0.5721540285629126,
+          "prediction_change": -0.015531773379817926
+        },
+        {
+          "change_pct": 25,
+          "new_value": -2.0979300631631403,
+          "new_prediction": 0.5721540285629126,
+          "prediction_change": -0.015531773379817926
+        }
+      ],
+      "flip_points": [],
+      "max_change": 0.015531773379817926,
+      "sensitivity_score": 0.015531773379817926
+    }
+  },
+  "odds_integration": {
+    "synthetic_odds": {
+      "home_odds": 3.16,
+      "away_odds": 1.58,
+      "home_probability": 0.3333333333333333,
+      "away_probability": 0.6666666666666667,
+      "source": "synthetic",
+      "margin": 0.05
+    },
+    "best_odds": {
+      "home_odds": 3.16,
+      "away_odds": 1.58,
+      "home_probability": 0.3333333333333333,
+      "away_probability": 0.6666666666666667,
+      "source": "synthetic",
+      "margin": 0.05
+    },
+    "odds_source": "synthetic"
+  },
+  "kelly_criterion": {
+    "probability": 0.5876858019427306,
+    "odds": 3.16,
+    "bankroll": 10000,
+    "kelly_fraction": 0.25,
+    "kelly_stake": 2500.0,
+    "kelly_percentage": 25.0,
+    "expected_return": 85.70871341390286,
+    "recommendation": "MAXIMUM BET",
+    "reason": "Очень высокое значение Kelly (> 10%)",
+    "edge": 0.27123010574019896,
+    "implied_probability": 0.3164556962025316
+  },
+  "summary": {
+    "favorite": "home",
+    "confidence": "58.8%",
+    "recommendation": "MAXIMUM BET",
+    "kelly_percentage": "25.0%",
+    "key_insights": [
+      "home является фаворитом с уверенностью 58.8%",
+      "Рекомендация: MAXIMUM BET",
+      "Размер ставки по Kelly: 25.0%"
+    ]
+  }
+}

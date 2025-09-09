@@ -2,7 +2,7 @@
 
 **Match**: New York Liberty vs Washington Mystics
 **Date**: 2025-09-09
-**Analysis Date**: 2025-09-08 17:57:54
+**Analysis Date**: 2025-09-09 16:28:34
 
 ## TEAM STRENGTH ANALYSIS
 
