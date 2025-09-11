@@ -1,0 +1,154 @@
+A. Список всех команд WNBA
+
+URL
+
+https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/teams
+
+
+Что возвращает
+
+id — team_id
+
+displayName — название команды
+
+abbreviation — короткое имя
+
+links — roster, schedule
+
+record — текущая статистика побед/поражений
+
+B. Ростер команды (игроки)
+
+URL
+
+https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/teams/{team_id}/roster
+
+
+Пример
+
+https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/teams/17/roster
+
+
+Что возвращает
+
+Список игроков команды
+
+fullName, position, jersey
+
+injuries — если есть травма, вернёт статус
+
+statistics — базовая статистика игрока
+
+C. Список всех матчей (расписание)
+
+URL
+
+https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard
+
+
+Параметры (опционально):
+
+dates=20250826 → дата в формате yyyymmdd
+
+limit=100 → кол-во игр
+
+groups=18 → ID WNBA лиги
+
+Пример
+
+https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20250902
+
+
+Что возвращает
+
+Матчи за день
+
+Команды, счета, статусы игр
+
+odds — иногда возвращает базовые коэффициенты букмекеров
+
+D. Подробности матча (Boxscore + Odds + Injuries)
+
+URL
+
+https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/summary?event={game_id}
+
+
+Пример
+
+https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/summary?event=401736352
+
+
+Что возвращает:
+
+Подробная статистика игроков (очки, ассисты, подборы и т.д.)
+
+Информация по травмам
+
+Odds → часть букмекеров (DraftKings, Caesars, FanDuel)
+
+Team stats, individual player stats
+
+E. Индивидуальная статистика игрока
+
+URL
+
+https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/athletes/{player_id}/statistics
+
+
+Пример
+
+https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/athletes/3054017/statistics
+
+
+Что возвращает:
+
+Реал-тайм статистика игрока
+
+Очки, ассисты, фолы, usage rate
+
+Advanced stats: +/- рейтинг, PIE, efficiency
+
+F. Injury Reports (Актуальные травмы)
+
+URL
+
+https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/injuries
+
+
+Что возвращает:
+
+Список всех травм WNBA
+
+Игрок, команда, тип травмы
+
+status → OUT / DAY-TO-DAY / PROBABLE
+
+description → причина отсутствия
+
+2. Как применить эти эндпоинты для твоей задачи
+A. Feature Engineering (добавляем разнообразие)
+
+Из roster → подключаем рост, позицию, опыт игрока
+
+Из summary → забираем реальные boxscore stats
+
+Из player stats → добавляем средние показатели за сезон
+
+Из injuries → учитываем травмированных игроков в прогнозе
+
+B. API Integration (исправляем ESPN API)
+
+Используем официальные ESPN REST эндпоинты выше
+
+Обновляем парсинг odds → теперь они есть в summary endpoint
+
+Если odds нет → fallback на The Odds API
+
+C. Увеличиваем дифференциацию прогнозов
+
+Используем реальные player stats и injury data
+
+Подключаем несколько источников odds: ESPN + Odds API + Sportradar
+
+В прогнозах можно учитывать rest days, head-to-head, travel distance

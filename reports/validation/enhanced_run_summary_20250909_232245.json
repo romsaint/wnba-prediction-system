@@ -1,0 +1,736 @@
+{
+  "run_timestamp": "2025-09-09T23:22:45.369903",
+  "data_files": {
+    "matches": {
+      "exists": true,
+      "size": 97567,
+      "sha256": "c5a332e44011370b6d728416ea54223c5aec2533af03ae942ab4d572abeb8e23",
+      "rows": 974,
+      "schema_ok": true,
+      "nulls_critical": "True",
+      "notes": "Parquet file with 974 rows"
+    },
+    "player_stats": {
+      "exists": true,
+      "size": 120899,
+      "sha256": "303fecdb0e429978c172b0025c235cd37483b47904e897c95ae88fa3af7afebb",
+      "rows": 3757,
+      "schema_ok": true,
+      "nulls_critical": "True",
+      "notes": "Parquet file with 3757 rows"
+    },
+    "predictions": {
+      "exists": true,
+      "size": 14172,
+      "sha256": "34c1a9fd137b39a1e63924c4cbccb66e2116d99539d172cc43d7abd5c14a703f",
+      "rows": 5,
+      "schema_ok": true,
+      "nulls_critical": "False",
+      "notes": "Parquet file with 5 rows"
+    },
+    "historical_odds": {
+      "exists": true,
+      "size": 9858,
+      "sha256": "eae54355546876aed740778c953284ba8e5912b515810e45f8197f31cd643948",
+      "rows": 55,
+      "schema_ok": true,
+      "nulls_critical": "True",
+      "notes": "Parquet file with 55 rows"
+    }
+  },
+  "upcoming_reports": [
+    {
+      "match_dir": "reports\\upcoming\\Chicago_Sky_vs_New_York_Liberty_2025-09-11",
+      "files": {
+        "h2h_report.md": {
+          "exists": true,
+          "size": 1764,
+          "sha256": "29e5c0e2cc7e75a7319a47bcb2fbac6cf79513f1e2ca20e8953ea1b34941d2a0",
+          "rows": 24,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 24 rows"
+        },
+        "last10_home.md": {
+          "exists": true,
+          "size": 892,
+          "sha256": "bd87b0d3422559bc2d1edad5e94b0a773dd9b6b093cd89fdc794ab35d62f9536",
+          "rows": 19,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 19 rows"
+        },
+        "last10_away.md": {
+          "exists": true,
+          "size": 896,
+          "sha256": "9ee09d9dda516bea6137255baa0f9af0a7b7c44739824241c3d8b1174152deed",
+          "rows": 19,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 19 rows"
+        },
+        "players_home.md": {
+          "exists": false,
+          "size": 0,
+          "sha256": null,
+          "rows": 0,
+          "schema_ok": false,
+          "nulls_critical": false,
+          "notes": "File not found"
+        },
+        "players_away.md": {
+          "exists": false,
+          "size": 0,
+          "sha256": null,
+          "rows": 0,
+          "schema_ok": false,
+          "nulls_critical": false,
+          "notes": "File not found"
+        },
+        "prediction.md": {
+          "exists": true,
+          "size": 1494,
+          "sha256": "c96951683b655ef6f1351769104fdeaf31018e947c1241e1f88a2a9f252e52b1",
+          "rows": 59,
+          "schema_ok": true,
+          "nulls_critical": false,
+          "notes": "Text file with 59 lines"
+        },
+        "all_stat.md": {
+          "exists": true,
+          "size": 14045,
+          "sha256": "73f2a0ac9eab22e80a9fdee44551480c83afe773193029084535d95d0101b921",
+          "rows": 307,
+          "schema_ok": true,
+          "nulls_critical": false,
+          "notes": "Text file with 307 lines"
+        }
+      }
+    },
+    {
+      "match_dir": "reports\\upcoming\\Connecticut_Sun_vs_Atlanta_Dream_2025-09-10",
+      "files": {
+        "h2h_report.md": {
+          "exists": true,
+          "size": 1699,
+          "sha256": "f39a34a7d8162f0ad0ce96e2ce43d72730fe6e5b18e5638cf4b0da3172b9727a",
+          "rows": 23,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 23 rows"
+        },
+        "last10_home.md": {
+          "exists": true,
+          "size": 888,
+          "sha256": "cd58dfe9689f99327ac836fc767c11f5c7eb1b3c0661bd8c2ecbd09efb76ac0a",
+          "rows": 19,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 19 rows"
+        },
+        "last10_away.md": {
+          "exists": true,
+          "size": 902,
+          "sha256": "487d77c15207940fd831a0eb7ff544daa3bd564937b2b9dc190121d0b796ef54",
+          "rows": 19,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 19 rows"
+        },
+        "players_home.md": {
+          "exists": false,
+          "size": 0,
+          "sha256": null,
+          "rows": 0,
+          "schema_ok": false,
+          "nulls_critical": false,
+          "notes": "File not found"
+        },
+        "players_away.md": {
+          "exists": false,
+          "size": 0,
+          "sha256": null,
+          "rows": 0,
+          "schema_ok": false,
+          "nulls_critical": false,
+          "notes": "File not found"
+        },
+        "prediction.md": {
+          "exists": true,
+          "size": 1499,
+          "sha256": "94d28b32f5f0101a3926bb4d66f064e5f8933be9b4aa98e32f5f61f330d4bd59",
+          "rows": 59,
+          "schema_ok": true,
+          "nulls_critical": false,
+          "notes": "Text file with 59 lines"
+        },
+        "all_stat.md": {
+          "exists": true,
+          "size": 25216,
+          "sha256": "fbbb20d7df03a69038f42b2368dfd63a7f99e325a0c97ecd056eca15bf6c2664",
+          "rows": 490,
+          "schema_ok": true,
+          "nulls_critical": false,
+          "notes": "Text file with 490 lines"
+        }
+      }
+    },
+    {
+      "match_dir": "reports\\upcoming\\Dallas_Wings_vs_Phoenix_Mercury_2025-09-11",
+      "files": {
+        "h2h_report.md": {
+          "exists": true,
+          "size": 1763,
+          "sha256": "e5defe3688b64c5283764a71cd56556e66ba060d850e5e5b001f8b7f5eb532cc",
+          "rows": 24,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 24 rows"
+        },
+        "last10_home.md": {
+          "exists": true,
+          "size": 914,
+          "sha256": "90232bfdaa79545d8f0f58e5b99dd3ae33782389da50ef79ca4cb856c1b4e6f0",
+          "rows": 19,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 19 rows"
+        },
+        "last10_away.md": {
+          "exists": true,
+          "size": 908,
+          "sha256": "f49eee00221bd203f11bca671874a241b82f8715b9e384dc757596f415062fe8",
+          "rows": 19,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 19 rows"
+        },
+        "players_home.md": {
+          "exists": false,
+          "size": 0,
+          "sha256": null,
+          "rows": 0,
+          "schema_ok": false,
+          "nulls_critical": false,
+          "notes": "File not found"
+        },
+        "players_away.md": {
+          "exists": false,
+          "size": 0,
+          "sha256": null,
+          "rows": 0,
+          "schema_ok": false,
+          "nulls_critical": false,
+          "notes": "File not found"
+        },
+        "prediction.md": {
+          "exists": true,
+          "size": 1504,
+          "sha256": "f7c24c3b601380ed1ac08cf6a872d661d4a71c9d4eb3f80637aa080c917a91ad",
+          "rows": 59,
+          "schema_ok": true,
+          "nulls_critical": false,
+          "notes": "Text file with 59 lines"
+        },
+        "all_stat.md": {
+          "exists": true,
+          "size": 25944,
+          "sha256": "1a019f94f474f9139ac4c7aba6f884669059b1f8a7b7bd03beff4586357b0410",
+          "rows": 505,
+          "schema_ok": true,
+          "nulls_critical": false,
+          "notes": "Text file with 505 lines"
+        }
+      }
+    },
+    {
+      "match_dir": "reports\\upcoming\\Indiana_Fever_vs_Minnesota_Lynx_2025-09-09",
+      "files": {
+        "h2h_report.md": {
+          "exists": true,
+          "size": 1497,
+          "sha256": "1f0c83f92ba1c59cc09dc5012b00473e43fd4756f64ae84277f1372e6050bced",
+          "rows": 21,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 21 rows"
+        },
+        "last10_home.md": {
+          "exists": true,
+          "size": 902,
+          "sha256": "18fa2bc796d0e48daefa97bda396dd9a2fbf45530ed401c3c9f83bf49e4a8db0",
+          "rows": 19,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 19 rows"
+        },
+        "last10_away.md": {
+          "exists": true,
+          "size": 892,
+          "sha256": "9a8720b4259bbc34171bb35e3270cd7c90eabac94e8b548f92b833a70b2156a7",
+          "rows": 19,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 19 rows"
+        },
+        "players_home.md": {
+          "exists": false,
+          "size": 0,
+          "sha256": null,
+          "rows": 0,
+          "schema_ok": false,
+          "nulls_critical": false,
+          "notes": "File not found"
+        },
+        "players_away.md": {
+          "exists": false,
+          "size": 0,
+          "sha256": null,
+          "rows": 0,
+          "schema_ok": false,
+          "nulls_critical": false,
+          "notes": "File not found"
+        },
+        "prediction.md": {
+          "exists": true,
+          "size": 1410,
+          "sha256": "f480cea6caab9d3e31a086a4fa2c62b29c559c914fd4cdf8778976509e8bd00f",
+          "rows": 58,
+          "schema_ok": true,
+          "nulls_critical": false,
+          "notes": "Text file with 58 lines"
+        },
+        "all_stat.md": {
+          "exists": true,
+          "size": 22441,
+          "sha256": "4675bea51ab198e9e002554e8d6eada623b2fbb56d929ba990fe1803a5921b1f",
+          "rows": 448,
+          "schema_ok": true,
+          "nulls_critical": false,
+          "notes": "Text file with 448 lines"
+        }
+      }
+    },
+    {
+      "match_dir": "reports\\upcoming\\Las_Vegas_Aces_vs_Chicago_Sky_2025-09-09",
+      "files": {
+        "h2h_report.md": {
+          "exists": true,
+          "size": 1472,
+          "sha256": "45c5484b1f5f6225fd72360a41b4fdeaf1f2e6e2adc8de38ccd1004463e3cebe",
+          "rows": 21,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 21 rows"
+        },
+        "last10_home.md": {
+          "exists": true,
+          "size": 886,
+          "sha256": "ebf5598cc582895eafe5ed6abee49dc6cb80d6bab85bbe84592bf9cc6ffb0a11",
+          "rows": 19,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 19 rows"
+        },
+        "last10_away.md": {
+          "exists": true,
+          "size": 892,
+          "sha256": "bd87b0d3422559bc2d1edad5e94b0a773dd9b6b093cd89fdc794ab35d62f9536",
+          "rows": 19,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 19 rows"
+        },
+        "players_home.md": {
+          "exists": false,
+          "size": 0,
+          "sha256": null,
+          "rows": 0,
+          "schema_ok": false,
+          "nulls_critical": false,
+          "notes": "File not found"
+        },
+        "players_away.md": {
+          "exists": false,
+          "size": 0,
+          "sha256": null,
+          "rows": 0,
+          "schema_ok": false,
+          "nulls_critical": false,
+          "notes": "File not found"
+        },
+        "prediction.md": {
+          "exists": true,
+          "size": 1566,
+          "sha256": "b25de7d15310e3f7b96f134df3740d61b687c29aafe0228b7c57c344848bd797",
+          "rows": 60,
+          "schema_ok": true,
+          "nulls_critical": false,
+          "notes": "Text file with 60 lines"
+        },
+        "all_stat.md": {
+          "exists": true,
+          "size": 22010,
+          "sha256": "cd7612ba97bd6ebc630a9d9a1ecf378b1ff1e017006c4d326042671fe1b49da0",
+          "rows": 445,
+          "schema_ok": true,
+          "nulls_critical": false,
+          "notes": "Text file with 445 lines"
+        }
+      }
+    },
+    {
+      "match_dir": "reports\\upcoming\\Los_Angeles_Sparks_vs_Las_Vegas_Aces_2025-09-11",
+      "files": {
+        "h2h_report.md": {
+          "exists": true,
+          "size": 1870,
+          "sha256": "d02e0baa489bcd5d104d02b8a148babcfb4a22cc798325751df89e4f8c8eba2f",
+          "rows": 24,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 24 rows"
+        },
+        "last10_home.md": {
+          "exists": true,
+          "size": 889,
+          "sha256": "0a1ff9e8d79d792c42089efe471db80cc66500e7df834adeb44db4ac99990a13",
+          "rows": 19,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 19 rows"
+        },
+        "last10_away.md": {
+          "exists": true,
+          "size": 886,
+          "sha256": "ebf5598cc582895eafe5ed6abee49dc6cb80d6bab85bbe84592bf9cc6ffb0a11",
+          "rows": 19,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 19 rows"
+        },
+        "players_home.md": {
+          "exists": false,
+          "size": 0,
+          "sha256": null,
+          "rows": 0,
+          "schema_ok": false,
+          "nulls_critical": false,
+          "notes": "File not found"
+        },
+        "players_away.md": {
+          "exists": false,
+          "size": 0,
+          "sha256": null,
+          "rows": 0,
+          "schema_ok": false,
+          "nulls_critical": false,
+          "notes": "File not found"
+        },
+        "prediction.md": {
+          "exists": true,
+          "size": 1529,
+          "sha256": "0d81b4db58ed471f191add7c4dbd9239ee4bae9e672e6bbf6aacf7d8dfcf3e76",
+          "rows": 59,
+          "schema_ok": true,
+          "nulls_critical": false,
+          "notes": "Text file with 59 lines"
+        },
+        "all_stat.md": {
+          "exists": true,
+          "size": 16243,
+          "sha256": "b4bd49745cece99de246c93faaa184950987608527ae3190784c517f71847344",
+          "rows": 341,
+          "schema_ok": true,
+          "nulls_critical": false,
+          "notes": "Text file with 341 lines"
+        }
+      }
+    },
+    {
+      "match_dir": "reports\\upcoming\\Minnesota_Lynx_vs_Golden_State_Valkyries_2025-09-11",
+      "files": {
+        "h2h_report.md": {
+          "exists": true,
+          "size": 755,
+          "sha256": "1a6a438646acb22ebd4841f0e074374e44bee13c5ea3a54bf7d2d34aff83fa65",
+          "rows": 12,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 12 rows"
+        },
+        "last10_home.md": {
+          "exists": true,
+          "size": 892,
+          "sha256": "9a8720b4259bbc34171bb35e3270cd7c90eabac94e8b548f92b833a70b2156a7",
+          "rows": 19,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 19 rows"
+        },
+        "last10_away.md": {
+          "exists": true,
+          "size": 892,
+          "sha256": "d03f6c7794ee63c38f27c089a86d8f116d0f321549f7ec0019c7fe58bffba7cd",
+          "rows": 19,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 19 rows"
+        },
+        "players_home.md": {
+          "exists": false,
+          "size": 0,
+          "sha256": null,
+          "rows": 0,
+          "schema_ok": false,
+          "nulls_critical": false,
+          "notes": "File not found"
+        },
+        "players_away.md": {
+          "exists": false,
+          "size": 0,
+          "sha256": null,
+          "rows": 0,
+          "schema_ok": false,
+          "nulls_critical": false,
+          "notes": "File not found"
+        },
+        "prediction.md": {
+          "exists": true,
+          "size": 1566,
+          "sha256": "b6b59f13f586c6d021f5a73ae556b236183e5f505ecd65117161ce0970f1b906",
+          "rows": 60,
+          "schema_ok": true,
+          "nulls_critical": false,
+          "notes": "Text file with 60 lines"
+        },
+        "all_stat.md": {
+          "exists": true,
+          "size": 13227,
+          "sha256": "b4d5ad9770264b217d7258761eaa3ef307789c182421171d34d1f69dc188b9a2",
+          "rows": 297,
+          "schema_ok": true,
+          "nulls_critical": false,
+          "notes": "Text file with 297 lines"
+        }
+      }
+    },
+    {
+      "match_dir": "reports\\upcoming\\New_York_Liberty_vs_Washington_Mystics_2025-09-09",
+      "files": {
+        "h2h_report.md": {
+          "exists": true,
+          "size": 1828,
+          "sha256": "81ce3c5d71509c4adc7f4949a891d942455ec92c2acd70d04a2b27416e7b16b1",
+          "rows": 23,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 23 rows"
+        },
+        "last10_home.md": {
+          "exists": true,
+          "size": 896,
+          "sha256": "9ee09d9dda516bea6137255baa0f9af0a7b7c44739824241c3d8b1174152deed",
+          "rows": 19,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 19 rows"
+        },
+        "last10_away.md": {
+          "exists": true,
+          "size": 909,
+          "sha256": "75eab683f0f7addd80d3404869965841a648c5a76643a107a6b7170af5a83eb9",
+          "rows": 19,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 19 rows"
+        },
+        "players_home.md": {
+          "exists": false,
+          "size": 0,
+          "sha256": null,
+          "rows": 0,
+          "schema_ok": false,
+          "nulls_critical": false,
+          "notes": "File not found"
+        },
+        "players_away.md": {
+          "exists": false,
+          "size": 0,
+          "sha256": null,
+          "rows": 0,
+          "schema_ok": false,
+          "nulls_critical": false,
+          "notes": "File not found"
+        },
+        "prediction.md": {
+          "exists": true,
+          "size": 1538,
+          "sha256": "19e03414ea775e7a17850af0a9fca6baa6c5ac4ef133a3151271f75cddb821cc",
+          "rows": 59,
+          "schema_ok": true,
+          "nulls_critical": false,
+          "notes": "Text file with 59 lines"
+        },
+        "all_stat.md": {
+          "exists": true,
+          "size": 25226,
+          "sha256": "308e3135360a427fc3982d45ab4017ed7476f394b1a1cc6cd48bf84769bab64f",
+          "rows": 484,
+          "schema_ok": true,
+          "nulls_critical": false,
+          "notes": "Text file with 484 lines"
+        }
+      }
+    },
+    {
+      "match_dir": "reports\\upcoming\\Phoenix_Mercury_vs_Los_Angeles_Sparks_2025-09-09",
+      "files": {
+        "h2h_report.md": {
+          "exists": true,
+          "size": 1901,
+          "sha256": "bfdf913176160649950f02e8c23b2e531aa43a5049069db48917b3a3e0b04625",
+          "rows": 24,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 24 rows"
+        },
+        "last10_home.md": {
+          "exists": true,
+          "size": 908,
+          "sha256": "f49eee00221bd203f11bca671874a241b82f8715b9e384dc757596f415062fe8",
+          "rows": 19,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 19 rows"
+        },
+        "last10_away.md": {
+          "exists": true,
+          "size": 889,
+          "sha256": "0a1ff9e8d79d792c42089efe471db80cc66500e7df834adeb44db4ac99990a13",
+          "rows": 19,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 19 rows"
+        },
+        "players_home.md": {
+          "exists": false,
+          "size": 0,
+          "sha256": null,
+          "rows": 0,
+          "schema_ok": false,
+          "nulls_critical": false,
+          "notes": "File not found"
+        },
+        "players_away.md": {
+          "exists": false,
+          "size": 0,
+          "sha256": null,
+          "rows": 0,
+          "schema_ok": false,
+          "nulls_critical": false,
+          "notes": "File not found"
+        },
+        "prediction.md": {
+          "exists": true,
+          "size": 1517,
+          "sha256": "d2d6153725b92d3568c7cf14a21b7920eaf2ee31a1f527f13c06eaddb36dc5a8",
+          "rows": 59,
+          "schema_ok": true,
+          "nulls_critical": false,
+          "notes": "Text file with 59 lines"
+        },
+        "all_stat.md": {
+          "exists": true,
+          "size": 26335,
+          "sha256": "f82d1f1d373b2416b7abc8719a999709617a6c9451ab48b405c58a19364358d3",
+          "rows": 508,
+          "schema_ok": true,
+          "nulls_critical": false,
+          "notes": "Text file with 508 lines"
+        }
+      }
+    },
+    {
+      "match_dir": "reports\\upcoming\\Seattle_Storm_vs_Golden_State_Valkyries_2025-09-09",
+      "files": {
+        "h2h_report.md": {
+          "exists": true,
+          "size": 764,
+          "sha256": "ff3d2cc548b9939de93ddeb5219ad14d0f24f77203480b3795afe3c3f84affe3",
+          "rows": 12,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 12 rows"
+        },
+        "last10_home.md": {
+          "exists": true,
+          "size": 885,
+          "sha256": "bb0eeeccb6aab826fbe93cfebd856ced700a3c748cd058bf63d27110bc5275ad",
+          "rows": 19,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 19 rows"
+        },
+        "last10_away.md": {
+          "exists": true,
+          "size": 892,
+          "sha256": "d03f6c7794ee63c38f27c089a86d8f116d0f321549f7ec0019c7fe58bffba7cd",
+          "rows": 19,
+          "schema_ok": true,
+          "nulls_critical": "False",
+          "notes": "CSV file with 19 rows"
+        },
+        "players_home.md": {
+          "exists": false,
+          "size": 0,
+          "sha256": null,
+          "rows": 0,
+          "schema_ok": false,
+          "nulls_critical": false,
+          "notes": "File not found"
+        },
+        "players_away.md": {
+          "exists": false,
+          "size": 0,
+          "sha256": null,
+          "rows": 0,
+          "schema_ok": false,
+          "nulls_critical": false,
+          "notes": "File not found"
+        },
+        "prediction.md": {
+          "exists": true,
+          "size": 1492,
+          "sha256": "c6e0d0c3597c747202b818835c8110dbbb0741c1bf3e48f255ece9e317c81337",
+          "rows": 59,
+          "schema_ok": true,
+          "nulls_critical": false,
+          "notes": "Text file with 59 lines"
+        },
+        "all_stat.md": {
+          "exists": true,
+          "size": 4452,
+          "sha256": "599ef62bc11ead2a7b288c4f5494604691fed6457c068e231862cd2b09b9b5ed",
+          "rows": 152,
+          "schema_ok": true,
+          "nulls_critical": false,
+          "notes": "Text file with 152 lines"
+        }
+      }
+    }
+  ],
+  "log_analysis": {
+    "files": {
+      "logs/pipeline_run.log": {
+        "exists": false
+      },
+      "logs/boxscore_failed.log": {
+        "exists": false
+      }
+    },
+    "total_errors": 0,
+    "total_warnings": 0
+  },
+  "status": "PASS"
+}

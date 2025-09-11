@@ -9,7 +9,7 @@ import json
 import logging
 from pathlib import Path
 from datetime import datetime, timedelta
-from typing import Dict, List, Optional, Any
+from typing import Dict, List, Optional, Any, Tuple
 import sys
 import os
 
@@ -649,7 +649,34 @@ class UpcomingMatchReportGenerator:
         new_rows = []
         for gid in missing:
             try:
-                data = self._sportradar_fetcher.fetch_game_boxscore(gid, bypass_cache=bypass_cache)
+                # Try fetch by provided game_id; on 404 it may resolve real id via schedule
+                # Provide fallback date and team names when available for resolution
+                fallback_date = None
+                fallback_home = None
+                fallback_away = None
+                try:
+                    # Attempt to infer date and teams from matches_df
+                    if not self.matches_df.empty and 'game_id' in self.matches_df.columns:
+                        row = self.matches_df[self.matches_df['game_id'].astype(str) == str(gid)].head(1)
+                        if not row.empty:
+                            if 'scheduled' in row.columns:
+                                try:
+                                    dt = pd.to_datetime(row.iloc[0].get('scheduled'))
+                                    fallback_date = dt.strftime('%Y-%m-%d')
+                                except Exception:
+                                    pass
+                            fallback_home = row.iloc[0].get('home_team_name') or None
+                            fallback_away = row.iloc[0].get('away_team_name') or None
+                except Exception:
+                    pass
+
+                data = self._sportradar_fetcher.fetch_game_boxscore(
+                    gid,
+                    bypass_cache=bypass_cache,
+                    fallback_date=fallback_date,
+                    fallback_home_team=fallback_home,
+                    fallback_away_team=fallback_away
+                )
                 if data:
                     rows = self._sportradar_fetcher.parse_player_stats(data, gid)
                     if rows:

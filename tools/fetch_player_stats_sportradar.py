@@ -46,8 +46,15 @@ class SportradarPlayerStatsFetcher:
             time.sleep(sleep_time)
         self.last_request_time = time.time()
     
-    def fetch_game_boxscore(self, game_id: str, bypass_cache: bool = False) -> Optional[Dict]:
-        """Fetch game summary (player stats). If bypass_cache=True, do not read/write disk cache."""
+    def fetch_game_boxscore(self, game_id: str, bypass_cache: bool = False,
+                            fallback_date: Optional[str] = None,
+                            fallback_home_team: Optional[str] = None,
+                            fallback_away_team: Optional[str] = None) -> Optional[Dict]:
+        """Fetch game summary (player stats).
+        If bypass_cache=True, do not read/write disk cache.
+        If a 404 is encountered, optionally resolve real Sportradar game id via schedule
+        using fallback_date (YYYY-MM-DD), fallback_home_team, fallback_away_team.
+        """
         cache_path = self.cache_dir / f"{game_id}.json"
         if not bypass_cache and cache_path.exists():
             try:
@@ -64,6 +71,7 @@ class SportradarPlayerStatsFetcher:
         for attempt in range(1, max_retries + 1):
             self._rate_limit()
             try:
+                logger.info(f"GET {url}")
                 response = requests.get(url, timeout=20)
                 status = response.status_code
                 if status == 200:
@@ -78,6 +86,21 @@ class SportradarPlayerStatsFetcher:
                     return data
                 if status == 404:
                     logger.warning(f"Game {game_id} not found (404)")
+                    try:
+                        logger.debug(f"Response body (404): {response.text[:1000]}")
+                    except Exception:
+                        pass
+                    # Optional fallback: resolve via schedule by date and team names
+                    if fallback_date and fallback_home_team and fallback_away_team:
+                        resolved_id = self.find_game_id_by_date_and_teams(
+                            date_str=fallback_date,
+                            home_name=fallback_home_team,
+                            away_name=fallback_away_team
+                        )
+                        if resolved_id and resolved_id != game_id:
+                            logger.info(f"Resolved real game_id via schedule: {game_id} -> {resolved_id}")
+                            # Try once with resolved id (no recursive fallback)
+                            return self.fetch_game_boxscore(resolved_id, bypass_cache=bypass_cache)
                     return None
                 if status == 403:
                     logger.error(f"Access denied for game {game_id} (403) - check API key")
@@ -101,7 +124,11 @@ class SportradarPlayerStatsFetcher:
                     time.sleep(backoff)
                     backoff = min(backoff * 2.0, 8.0)
                     continue
-                logger.warning(f"Failed to fetch game {game_id}: {status}")
+                try:
+                    body_snippet = response.text[:500]
+                except Exception:
+                    body_snippet = "<no body>"
+                logger.warning(f"Failed to fetch game {game_id}: {status} body={body_snippet}")
                 return None
             except requests.exceptions.Timeout:
                 logger.error(f"Timeout fetching game {game_id}, attempt {attempt}/{max_retries}")
@@ -113,6 +140,41 @@ class SportradarPlayerStatsFetcher:
                 backoff = min(backoff * 2.0, 8.0)
         logger.error(f"Exhausted retries for game {game_id}")
         return None
+
+    def find_game_id_by_date_and_teams(self, date_str: str, home_name: str, away_name: str) -> Optional[str]:
+        """Resolve Sportradar game.id using Daily Schedule by date and team names.
+        date_str must be YYYY-MM-DD. Team names compared case-insensitively by substring.
+        """
+        try:
+            y, m, d = date_str.split("-")
+            endpoint = f"games/{y}/{m}/{d}/schedule.json"
+            url = f"{self.base_url}/{endpoint}?api_key={self.api_key}"
+            self._rate_limit()
+            logger.info(f"GET {url}")
+            r = requests.get(url, timeout=20)
+            logger.info(f"GET {url} -> {r.status_code}")
+            if r.status_code != 200:
+                try:
+                    logger.debug(f"Schedule response body: {r.text[:1000]}")
+                except Exception:
+                    pass
+                return None
+            data = r.json()
+            games = data.get('games', [])
+            hn = (home_name or '').lower()
+            an = (away_name or '').lower()
+            for g in games:
+                home = (g.get('home', {}) or {}).get('name', '')
+                away = (g.get('away', {}) or {}).get('name', '')
+                if home and away:
+                    if hn in home.lower() and an in away.lower():
+                        return g.get('id') or g.get('game', {}).get('id') or g.get('game_id')
+                    if hn in away.lower() and an in home.lower():
+                        return g.get('id') or g.get('game', {}).get('id') or g.get('game_id')
+            return None
+        except Exception as e:
+            logger.warning(f"Failed to resolve game id via schedule for {date_str} {home_name} vs {away_name}: {e}")
+            return None
     
     def parse_player_stats(self, summary_data: Dict, game_id: str) -> List[Dict]:
         """Parse player statistics from summary data"""
