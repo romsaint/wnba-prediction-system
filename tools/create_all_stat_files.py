@@ -196,38 +196,42 @@ This comprehensive report consolidates all available data for the upcoming match
 
 """
         
-        # Add odds information
+        # Add odds information (minimal h2h prices per team only)
         if odds_data and 'odds' in odds_data:
             content += "### TheOddsAPI Coefficients\n\n"
             try:
                 odds = odds_data['odds']
-                if isinstance(odds, dict) and 'bookmakers' in odds:
-                    bookmakers = odds['bookmakers']
-                    if isinstance(bookmakers, list) and len(bookmakers) > 0:
-                        for bookmaker in bookmakers:
-                            if isinstance(bookmaker, dict):
-                                bookmaker_name = bookmaker.get('title', 'Unknown')
-                                content += f"**{bookmaker_name}**\n"
-                                
-                                markets = bookmaker.get('markets', [])
-                                for market in markets:
-                                    if isinstance(market, dict):
-                                        market_key = market.get('key', 'Unknown')
-                                        content += f"  - {market_key}:\n"
-                                        
-                                        outcomes = market.get('outcomes', [])
-                                        for outcome in outcomes:
-                                            if isinstance(outcome, dict):
-                                                name = outcome.get('name', 'Unknown')
-                                                price = outcome.get('price', 'N/A')
-                                                point = outcome.get('point', '')
-                                                point_str = f" ({point})" if point else ""
-                                                content += f"    * {name}: {price}{point_str}\n"
-                                content += "\n"
+                home_name = match_info.get('home_team', '')
+                away_name = match_info.get('away_team', '')
+                min_home = None
+                min_away = None
+                if isinstance(odds, dict):
+                    for bm in odds.get('bookmakers', []) or []:
+                        for mk in bm.get('markets', []) or []:
+                            if str(mk.get('key')) != 'h2h':
+                                continue
+                            for oc in mk.get('outcomes', []) or []:
+                                name = (oc.get('name') or '').strip()
+                                price = oc.get('price')
+                                if not isinstance(price, (int, float)):
+                                    continue
+                                if name.lower() == home_name.lower():
+                                    min_home = price if min_home is None or price < min_home else min_home
+                                if name.lower() == away_name.lower():
+                                    min_away = price if min_away is None or price < min_away else min_away
+                lines = []
+                if min_home is not None or min_away is not None:
+                    if min_home is not None:
+                        lines.append(f"- {home_name}: {min_home}")
                     else:
-                        content += f"Raw odds data: {json.dumps(odds, indent=2)}\n\n"
+                        lines.append(f"- {home_name}: N/A")
+                    if min_away is not None:
+                        lines.append(f"- {away_name}: {min_away}")
+                    else:
+                        lines.append(f"- {away_name}: N/A")
+                    content += "\n".join(lines) + "\n\n"
                 else:
-                    content += f"Raw odds data: {json.dumps(odds, indent=2)}\n\n"
+                    content += "No h2h odds available\n\n"
             except Exception as e:
                 content += f"Error parsing odds: {e}\n\n"
         else:

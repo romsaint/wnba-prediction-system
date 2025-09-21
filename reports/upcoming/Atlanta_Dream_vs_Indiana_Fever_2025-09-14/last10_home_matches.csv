@@ -1,0 +1,11 @@
+game_id,scheduled,home_team,away_team,home_score,away_score,venue,season,overtime,margin
+1ecad64f-deda-4055-95e7-198f2df3fa68,2025-09-10T23:00:00+0000,Connecticut Sun,Atlanta Dream,72.0,88.0,Mohegan Sun Arena,2025,False,-16.0
+066fe1b5-ac89-4da1-be0d-7a9f9c1ee193,2025-09-08T23:30:00+0000,Atlanta Dream,Connecticut Sun,87.0,62.0,Gateway Center Arena,2025,False,25.0
+1fbd18c4-cdc0-447c-b339-e189c095c217,2025-09-05T23:30:00+0000,Atlanta Dream,Los Angeles Sparks,104.0,85.0,Gateway Center Arena,2025,False,19.0
+e83198ea-0baf-4a62-aaaa-8d6e6ff8cee7,2025-09-03T23:30:00+0000,Atlanta Dream,Los Angeles Sparks,86.0,75.0,Gateway Center Arena,2025,False,11.0
+229cd339-d841-43e9-8caf-50acf5713440,2025-09-01T17:00:00+0000,Connecticut Sun,Atlanta Dream,76.0,93.0,Mohegan Sun Arena,2025,False,-17.0
+6391d63f-5468-49cc-98d6-d6f2d7c9bc9a,2025-08-29T23:30:00+0000,Atlanta Dream,Dallas Wings,100.0,78.0,Gateway Center Arena,2025,False,22.0
+73346e21-9cac-4ec6-b33b-5475f90cc65d,2025-08-27T23:30:00+0000,Atlanta Dream,Las Vegas Aces,75.0,81.0,Gateway Center Arena,2025,False,-6.0
+7ae48770-c55c-4f0a-af4c-c12583ea049f,2025-08-23T18:00:00+0000,Atlanta Dream,New York Liberty,78.0,62.0,Gateway Center Arena,2025,False,16.0
+1bfb21d0-94d4-414b-872a-8caa5df09a89,2025-08-21T23:30:00+0000,Atlanta Dream,Minnesota Lynx,75.0,73.0,Gateway Center Arena,2025,False,2.0
+dfddb2f2-d585-40c5-b962-cc34ca2a9374,2025-08-20T02:00:00+0000,Las Vegas Aces,Atlanta Dream,74.0,72.0,Michelob ULTRA Arena,2025,False,2.0

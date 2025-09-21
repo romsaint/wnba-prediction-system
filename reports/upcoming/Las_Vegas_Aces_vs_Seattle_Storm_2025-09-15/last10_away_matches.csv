@@ -1,0 +1,11 @@
+game_id,scheduled,home_team,away_team,home_score,away_score,venue,season,overtime,margin
+e9ff9be0-15cb-4e16-86a5-89be878b6745,2025-09-10T02:00:00+0000,Seattle Storm,Golden State Valkyries,74.0,73.0,Climate Pledge Arena,2025,False,1.0
+1cf9c10b-f66e-464f-8cf5-6cb1f3ea43c6,2025-09-06T02:00:00+0000,Seattle Storm,New York Liberty,76.0,84.0,Climate Pledge Arena,2025,False,-8.0
+7c219682-63ed-42c1-8555-c42addba3a67,2025-09-02T02:00:00+0000,Seattle Storm,Los Angeles Sparks,85.0,91.0,Climate Pledge Arena,2025,False,-6.0
+f9f13a3c-2e9d-4f16-9b69-ae8ecde4a9f7,2025-08-31T01:00:00+0000,Seattle Storm,Chicago Sky,79.0,69.0,Climate Pledge Arena,2025,False,10.0
+5bd3c372-8440-42c1-890b-1f50980339f6,2025-08-29T00:00:00+0000,Minnesota Lynx,Seattle Storm,79.0,93.0,Target Center,2025,False,-14.0
+ab22cb38-adf5-49e7-8d94-af37949f1527,2025-08-26T23:00:00+0000,Indiana Fever,Seattle Storm,95.0,75.0,Gainbridge Fieldhouse,2025,False,20.0
+bb8576ec-3270-4ee6-9d85-f37e6e502af7,2025-08-24T19:00:00+0000,Washington Mystics,Seattle Storm,82.0,84.0,CareFirst Arena,2025,False,-2.0
+1146f4af-8af9-4447-97da-96ce6b61a481,2025-08-22T23:30:00+0000,Dallas Wings,Seattle Storm,60.0,95.0,College Park Center,2025,False,-35.0
+45ff0733-6194-4e63-bc59-0cc5efa69256,2025-08-20T00:00:00+0000,Chicago Sky,Seattle Storm,88.0,94.0,Wintrust Arena,2025,False,-6.0
+b233aa62-25a1-489f-9f1a-ad31d9a6a7c2,2025-08-17T22:00:00+0000,Seattle Storm,Phoenix Mercury,82.0,85.0,Climate Pledge Arena,2025,False,-3.0

@@ -1,0 +1,11 @@
+game_id,scheduled,home_team,away_team,home_score,away_score,venue,season,overtime,margin
+26dc7ac4-cdfa-4270-bdb1-394c4e513476,2025-09-12T00:00:00+0000,Minnesota Lynx,Golden State Valkyries,,,Target Center,2025,False,
+31d89653-50a1-4688-b507-15c8e12dad33,2025-09-09T23:30:00+0000,Indiana Fever,Minnesota Lynx,83.0,72.0,Gainbridge Fieldhouse,2025,False,11.0
+421e879b-21e1-43a9-a641-5a1e5cb320a3,2025-09-07T00:30:00+0000,Golden State Valkyries,Minnesota Lynx,72.0,78.0,Chase Center,2025,False,-6.0
+c65312de-0424-41f1-8439-c23a319d23ac,2025-09-05T02:00:00+0000,Las Vegas Aces,Minnesota Lynx,97.0,87.0,T-Mobile Arena,2025,False,10.0
+d781abdf-d0a8-43bb-8830-cc7ac2b713cf,2025-09-02T00:00:00+0000,Minnesota Lynx,Dallas Wings,96.0,71.0,Target Center,2025,False,25.0
+f4a43e2c-aa5d-4868-a4ec-16ded7246011,2025-08-30T23:00:00+0000,Connecticut Sun,Minnesota Lynx,70.0,94.0,Mohegan Sun Arena,2025,False,-24.0
+5bd3c372-8440-42c1-890b-1f50980339f6,2025-08-29T00:00:00+0000,Minnesota Lynx,Seattle Storm,79.0,93.0,Target Center,2025,False,-14.0
+dbd3b99e-a600-4ca7-96e5-6a28e87a5b44,2025-08-24T23:00:00+0000,Minnesota Lynx,Indiana Fever,97.0,84.0,Target Center,2025,False,13.0
+c033c39a-f504-457a-ac46-8c49ea427508,2025-08-22T23:30:00+0000,Indiana Fever,Minnesota Lynx,90.0,95.0,Gainbridge Fieldhouse,2025,False,-5.0
+1bfb21d0-94d4-414b-872a-8caa5df09a89,2025-08-21T23:30:00+0000,Atlanta Dream,Minnesota Lynx,75.0,73.0,Gateway Center Arena,2025,False,2.0

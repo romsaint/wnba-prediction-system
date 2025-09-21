@@ -1,0 +1,11 @@
+game_id,scheduled,home_team,away_team,home_score,away_score,venue,season,overtime,margin
+31d89653-50a1-4688-b507-15c8e12dad33,2025-09-09T23:30:00+0000,Indiana Fever,Minnesota Lynx,83.0,72.0,Gainbridge Fieldhouse,2025,False,11.0
+dc1cf6a2-4fd5-4b84-aab8-3d18b59e14a5,2025-09-07T19:00:00+0000,Washington Mystics,Indiana Fever,65.0,94.0,CFG Bank Arena,2025,False,-29.0
+f9c188c7-35cd-436c-8d11-7f1b0131ba33,2025-09-05T23:30:00+0000,Indiana Fever,Chicago Sky,97.0,77.0,Gainbridge Fieldhouse,2025,False,20.0
+384c2c90-ef47-49cb-b607-d5752ff7bff9,2025-09-03T02:00:00+0000,Phoenix Mercury,Indiana Fever,85.0,79.0,PHX Arena,2025,False,6.0
+908cd927-f426-47f8-95c4-207b14d9de72,2025-09-01T00:30:00+0000,Golden State Valkyries,Indiana Fever,75.0,63.0,Chase Center,2025,False,12.0
+6d17df9c-9585-4b14-b1ab-7334c0443b45,2025-08-30T02:00:00+0000,Los Angeles Sparks,Indiana Fever,75.0,76.0,Crypto.com Arena,2025,False,-1.0
+ab22cb38-adf5-49e7-8d94-af37949f1527,2025-08-26T23:00:00+0000,Indiana Fever,Seattle Storm,95.0,75.0,Gainbridge Fieldhouse,2025,False,20.0
+dbd3b99e-a600-4ca7-96e5-6a28e87a5b44,2025-08-24T23:00:00+0000,Minnesota Lynx,Indiana Fever,97.0,84.0,Target Center,2025,False,13.0
+c033c39a-f504-457a-ac46-8c49ea427508,2025-08-22T23:30:00+0000,Indiana Fever,Minnesota Lynx,90.0,95.0,Gainbridge Fieldhouse,2025,False,-5.0
+211705ef-50b5-48b3-8486-1e18374bada4,2025-08-17T17:00:00+0000,Connecticut Sun,Indiana Fever,93.0,99.0,Mohegan Sun Arena,2025,False,-6.0

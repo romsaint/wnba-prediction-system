@@ -1,0 +1,11 @@
+{
+  "run_timestamp": "20250912T093431",
+  "timezone": "Europe/Warsaw",
+  "upcoming_matches": [],
+  "api_calls": [],
+  "errors": [],
+  "notes": [
+    "This run only performed discovery (B) and name normalization (C).",
+    "Next steps: D/E/F/G to generate per-match outputs."
+  ]
+}

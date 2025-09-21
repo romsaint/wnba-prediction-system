@@ -7,7 +7,6 @@ Reduces API calls by 80%+ through intelligent caching and league_schedule usage
 import json
 import logging
 import os
-import time
 from datetime import datetime, timedelta, date
 from pathlib import Path
 from typing import Dict, List, Optional, Any, Tuple
@@ -40,6 +39,7 @@ class OptimizedSportradarClient:
         if not self.api_key:
             raise ValueError("SPORTRADAR_API_KEY not provided")
         
+        # Official US host per Sportradar docs
         self.base_url = "https://api.sportradar.us/wnba/trial/v8/en"
         self.cache_ttl = timedelta(hours=cache_ttl_hours)
         self.session = requests.Session()
@@ -61,83 +61,40 @@ class OptimizedSportradarClient:
         # API call tracking
         self.stats = APICallStats()
         
-        # Rate limiting (default ~1.1s to respect trial limits)
-        self.last_request_time = 0
-        try:
-            min_interval_ms = float(os.getenv('SPORTRADAR_MIN_INTERVAL_MS', '1100'))
-        except Exception:
-            min_interval_ms = 1100.0
-        self.min_request_interval = max(0.0, min_interval_ms / 1000.0)
         
         logger.info("OptimizedSportradarClient initialized")
     
-    def _rate_limit(self):
-        """Enforce rate limiting"""
-        current_time = time.time()
-        time_since_last = current_time - self.last_request_time
-        if time_since_last < self.min_request_interval:
-            time.sleep(self.min_request_interval - time_since_last)
-        self.last_request_time = time.time()
-    
     def _make_request(self, endpoint: str, use_cache: bool = True) -> Optional[Dict]:
-        """Make rate-limited API request with retry/backoff handling 429 and 5xx."""
+        """Make API request without any artificial rate limiting or backoff."""
         url = f"{self.base_url}/{endpoint}?api_key={self.api_key}"
-        max_retries = 5
-        backoff = 2.0
-        for attempt in range(1, max_retries + 1):
-            self._rate_limit()
-            try:
-                response = self.session.get(url, timeout=30)
-            except requests.exceptions.RequestException as e:
-                logger.error(f"API request transport error for {endpoint}: {e}")
-                if attempt == max_retries:
-                    return None
-                time.sleep(backoff)
-                backoff *= 1.5
-                continue
-
-            # Fast-path success
-            if 200 <= response.status_code < 300:
-                try:
-                    data = response.json()
-                except ValueError:
-                    logger.error(f"Invalid JSON for {endpoint}")
-                    return None
-                self.stats.total_calls += 1
-                return data
-
-            # 404: not found → no retry
-            if response.status_code == 404:
-                logger.warning(f"API 404 for {endpoint}")
-                return None
-
-            # 429: Too Many Requests → honor Retry-After if present
-            if response.status_code == 429:
-                retry_after = response.headers.get('Retry-After')
-                sleep_seconds = None
-                if retry_after:
-                    try:
-                        sleep_seconds = float(retry_after)
-                    except ValueError:
-                        sleep_seconds = None
-                if sleep_seconds is None:
-                    sleep_seconds = backoff
-                logger.warning(f"429 for {endpoint}, sleeping {sleep_seconds:.2f}s (attempt {attempt}/{max_retries})")
-                time.sleep(sleep_seconds)
-                backoff = min(backoff * 1.5, 30.0)
-                continue
-
-            # 5xx: server errors → retry with backoff
-            if 500 <= response.status_code < 600:
-                logger.warning(f"API {response.status_code} for {endpoint}, retrying in {backoff:.1f}s (attempt {attempt}/{max_retries})")
-                time.sleep(backoff)
-                backoff = min(backoff * 1.5, 30.0)
-                continue
-
-            # Other errors → log and abort
-            logger.error(f"API error {response.status_code} for {endpoint}: {response.text[:200]}")
+        try:
+            response = self.session.get(url, timeout=30)
+        except requests.exceptions.RequestException as e:
+            logger.error(f"API request transport error for {endpoint}: {e}")
             return None
 
+        if 200 <= response.status_code < 300:
+            try:
+                data = response.json()
+            except ValueError:
+                logger.error(f"Invalid JSON for {endpoint}")
+                return None
+            self.stats.total_calls += 1
+            return data
+
+        if response.status_code == 404:
+            logger.warning(f"API 404 for {endpoint}")
+            return None
+
+        if response.status_code == 429:
+            logger.warning(f"429 Too Many Requests for {endpoint}")
+            return None
+
+        if 500 <= response.status_code < 600:
+            logger.warning(f"API {response.status_code} server error for {endpoint}")
+            return None
+
+        logger.error(f"API error {response.status_code} for {endpoint}: {response.text[:200]}")
         return None
     
     def _get_cache_path(self, cache_type: str, key: str) -> Path:
@@ -242,41 +199,11 @@ class OptimizedSportradarClient:
             logger.info(f"Fetched daily change log for {year:04d}-{month:02d}-{day:02d}")
         return data
     
+    # Daily schedule disabled per requirements — use only league schedule
     def get_daily_schedule_optimized(self, year: int, month: int, day: int, 
                                    force_fresh: bool = False) -> Optional[Dict]:
-        """
-        Get daily schedule with intelligent caching
-        - For today: always fetch fresh (force_fresh=True)
-        - For past dates: use cache if available
-        - For future dates: use cache if available
-        """
-        target_date = date(year, month, day)
-        today = date.today()
-        
-        # Determine if we should use cache
-        use_cache = not force_fresh and target_date < today
-        
-        cache_key = f"daily_schedule_{year:04d}_{month:02d}_{day:02d}"
-        cache_path = self._get_cache_path("schedule", cache_key)
-        
-        # Check cache first (only for past dates)
-        if use_cache and self._is_cache_valid(cache_path):
-            cached_data = self._load_cache(cache_path)
-            if cached_data:
-                logger.info(f"Using cached daily schedule for {year}-{month:02d}-{day:02d}")
-                return cached_data
-        
-        # Make API request
-        endpoint = f"games/{year:04d}/{month:02d}/{day:02d}/schedule.json"
-        data = self._make_request(endpoint)
-        
-        if data:
-            self.stats.daily_schedule_calls += 1
-            # Cache the response
-            self._save_cache(cache_path, data)
-            logger.info(f"Fetched daily schedule for {year}-{month:02d}-{day:02d}")
-        
-        return data
+        logger.info("Daily schedule endpoint disabled. Use league/schedule.json only.")
+        return None
     
     def get_boxscore(self, game_id: str, use_cache: bool = True) -> Optional[Dict]:
         """
@@ -294,7 +221,8 @@ class OptimizedSportradarClient:
                 return cached_data
         
         # Make API request
-        endpoint = f"games/{game_id}/boxscore.json"
+        # Prefer summary.json for stable player/team stats
+        endpoint = f"games/{game_id}/summary.json"
         data = self._make_request(endpoint)
         
         if data:
@@ -332,20 +260,7 @@ class OptimizedSportradarClient:
                     logger.warning(f"Error parsing game date: {e}")
                     continue
         
-        # If league schedule didn't work or we need fresh data, fall back to daily schedules
-        if not games or force_fresh:
-            logger.info(f"Falling back to daily schedules for {start_date} to {end_date}")
-            current_date = start_date
-            while current_date <= end_date:
-                daily_schedule = self.get_daily_schedule_optimized(
-                    current_date.year, current_date.month, current_date.day, 
-                    force_fresh=force_fresh
-                )
-                
-                if daily_schedule and 'games' in daily_schedule:
-                    games.extend(daily_schedule['games'])
-                
-                current_date += timedelta(days=1)
+        # No fallback to daily schedules — single league schedule request is used
         
         logger.info(f"Found {len(games)} games for date range {start_date} to {end_date}")
         return games

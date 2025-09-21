@@ -1,0 +1,11 @@
+game_id,scheduled,home_team,away_team,home_score,away_score,venue,season,overtime,margin
+93a98ff0-ed90-4c11-8f56-dfd70e55ed58,2025-09-12T00:00:00+0000,Dallas Wings,Phoenix Mercury,,,College Park Center,2025,False,
+428eaadb-1bde-4aa3-85ad-6353e5c1f025,2025-09-10T02:00:00+0000,Phoenix Mercury,Los Angeles Sparks,83.0,88.0,PHX Arena,2025,False,-5.0
+f0ccfa2d-7cf2-4828-a0e0-1495c228fdb2,2025-09-06T17:00:00+0000,Connecticut Sun,Phoenix Mercury,87.0,84.0,Mohegan Sun Arena,2025,False,3.0
+a5a85e15-27f1-40da-8969-5c14497c18ee,2025-09-04T23:30:00+0000,Washington Mystics,Phoenix Mercury,69.0,75.0,CareFirst Arena,2025,False,-6.0
+384c2c90-ef47-49cb-b607-d5752ff7bff9,2025-09-03T02:00:00+0000,Phoenix Mercury,Indiana Fever,85.0,79.0,PHX Arena,2025,False,6.0
+b8a9473b-b08f-4b3a-9a87-ddf2aa6fb0a7,2025-08-31T02:00:00+0000,Phoenix Mercury,New York Liberty,80.0,63.0,PHX Arena,2025,False,17.0
+839042f6-f98f-4f3b-98fa-9fe9138ab502,2025-08-29T02:00:00+0000,Phoenix Mercury,Chicago Sky,83.0,79.0,PHX Arena,2025,False,4.0
+07de9590-90f6-48b8-87d9-f4870dd9e369,2025-08-27T02:00:00+0000,Los Angeles Sparks,Phoenix Mercury,84.0,92.0,Crypto.com Arena,2025,False,-8.0
+545784f9-c706-42ad-9145-9424c6f683b3,2025-08-23T02:00:00+0000,Phoenix Mercury,Golden State Valkyries,81.0,72.0,PHX Arena,2025,False,9.0
+6284f010-f6d1-40dc-8fca-3b4803fd645b,2025-08-22T02:00:00+0000,Las Vegas Aces,Phoenix Mercury,83.0,61.0,Michelob ULTRA Arena,2025,False,22.0

@@ -1,0 +1,11 @@
+game_id,scheduled,home_team,away_team,home_score,away_score,venue,season,overtime,margin
+d15b970b-6606-4246-a924-bc903756c55f,2025-09-12T00:00:00+0000,Chicago Sky,New York Liberty,,,Wintrust Arena,2025,False,
+bf12976a-1b69-4b23-b6b9-9e4244ae6401,2025-09-09T23:00:00+0000,New York Liberty,Washington Mystics,75.0,66.0,Barclays Center,2025,False,9.0
+1cf9c10b-f66e-464f-8cf5-6cb1f3ea43c6,2025-09-06T02:00:00+0000,Seattle Storm,New York Liberty,76.0,84.0,Climate Pledge Arena,2025,False,-8.0
+86c4cd99-dcc3-4400-aa83-33d156304c10,2025-09-03T02:00:00+0000,Golden State Valkyries,New York Liberty,66.0,58.0,Chase Center,2025,False,8.0
+b8a9473b-b08f-4b3a-9a87-ddf2aa6fb0a7,2025-08-31T02:00:00+0000,Phoenix Mercury,New York Liberty,80.0,63.0,PHX Arena,2025,False,17.0
+0293e78b-c940-41cf-a0cd-7e8477e22e8c,2025-08-28T23:00:00+0000,New York Liberty,Washington Mystics,89.0,63.0,Barclays Center,2025,False,26.0
+b1c16ad6-2122-4340-859a-d8167bec0518,2025-08-25T23:00:00+0000,New York Liberty,Connecticut Sun,81.0,79.0,Barclays Center,2025,False,2.0
+7ae48770-c55c-4f0a-af4c-c12583ea049f,2025-08-23T18:00:00+0000,Atlanta Dream,New York Liberty,78.0,62.0,Gateway Center Arena,2025,False,16.0
+e294a887-c480-4ae6-b011-de2aaa055059,2025-08-21T23:00:00+0000,New York Liberty,Chicago Sky,85.0,91.0,Barclays Center,2025,False,-6.0
+b6df91b4-c8f5-45f8-bebf-c6845d61912b,2025-08-19T23:00:00+0000,New York Liberty,Minnesota Lynx,85.0,75.0,Barclays Center,2025,False,10.0

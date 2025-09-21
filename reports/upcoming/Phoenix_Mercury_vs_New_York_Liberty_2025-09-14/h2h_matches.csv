@@ -1,0 +1,14 @@
+game_id,scheduled,home_team,away_team,home_score,away_score,venue,season,overtime,margin
+b8a9473b-b08f-4b3a-9a87-ddf2aa6fb0a7,2025-08-31T02:00:00+0000,Phoenix Mercury,New York Liberty,80.0,63.0,PHX Arena,2025,False,17.0
+886f70ad-6601-4949-8361-19950f284336,2025-07-25T23:30:00+0000,New York Liberty,Phoenix Mercury,89.0,76.0,Barclays Center,2025,False,13.0
+02291b17-b5ee-4973-b184-51149f2c1817,2025-06-28T02:00:00+0000,Phoenix Mercury,New York Liberty,106.0,91.0,PHX Arena,2025,False,15.0
+c9537ded-ab0e-4847-9c8a-61866576706f,2025-06-19T23:00:00+0000,New York Liberty,Phoenix Mercury,81.0,89.0,Barclays Center,2025,False,-8.0
+ee05f09d-8485-420d-be93-676eb15f6dbf,2024-08-27T02:00:00+0000,Phoenix Mercury,New York Liberty,70.0,84.0,PHX Arena,2024,False,-14.0
+a8e069c8-3902-4d07-8048-d10945b31114,2024-06-19T02:00:00+0000,Phoenix Mercury,New York Liberty,99.0,93.0,PHX Arena,2024,False,6.0
+08ac97c8-97c3-4669-a17a-eb7e153bbb6c,2024-05-29T23:00:00+0000,New York Liberty,Phoenix Mercury,81.0,78.0,Barclays Center,2024,False,3.0
+7e080bda-bee8-4657-9619-2d48360dd52a,2023-08-19T02:00:00+0000,Phoenix Mercury,New York Liberty,63.0,85.0,PHX Arena,2023,False,-22.0
+057f83fb-4cc0-4298-a7e3-fc4fabc34285,2023-07-05T23:00:00+0000,New York Liberty,Phoenix Mercury,99.0,95.0,Barclays Center,2023,False,4.0
+0cd1b4ea-2ba4-49ef-ba5a-6d52d94adb19,2023-06-18T16:00:00+0000,New York Liberty,Phoenix Mercury,89.0,71.0,Barclays Center,2023,False,18.0
+217eb45a-d11e-4786-92b5-2094ae36e548,2022-08-07T02:00:00+0000,Phoenix Mercury,New York Liberty,76.0,62.0,PHX Arena,2022,False,14.0
+2d2e3b06-49fb-462f-9534-48ff7960213f,2022-07-31T18:00:00+0000,New York Liberty,Phoenix Mercury,89.0,69.0,Barclays Center,2022,False,20.0
+f6b4b77a-9dd8-4e58-aaa5-52fe1abbbb40,2022-07-08T02:00:00+0000,Phoenix Mercury,New York Liberty,84.0,81.0,PHX Arena,2022,False,3.0

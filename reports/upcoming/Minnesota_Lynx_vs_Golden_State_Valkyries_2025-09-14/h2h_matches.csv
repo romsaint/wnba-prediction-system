@@ -1,0 +1,5 @@
+game_id,scheduled,home_team,away_team,home_score,away_score,venue,season,overtime,margin
+26dc7ac4-cdfa-4270-bdb1-394c4e513476,2025-09-12T00:00:00+0000,Minnesota Lynx,Golden State Valkyries,,,Target Center,2025,False,
+421e879b-21e1-43a9-a641-5a1e5cb320a3,2025-09-07T00:30:00+0000,Golden State Valkyries,Minnesota Lynx,72.0,78.0,Chase Center,2025,False,-6.0
+7d922f87-8ed8-4992-9dd4-4f167d608dd6,2025-07-06T00:00:00+0000,Minnesota Lynx,Golden State Valkyries,82.0,71.0,Target Center,2025,False,11.0
+9998a61a-229c-44c2-b892-ee5b1ea16c23,2025-06-02T00:30:00+0000,Golden State Valkyries,Minnesota Lynx,75.0,86.0,Chase Center,2025,False,-11.0

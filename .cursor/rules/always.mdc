@@ -1,0 +1,5 @@
+---
+description: never use python - << 'PY' in console.
+globs:
+alwaysApply: true
+---

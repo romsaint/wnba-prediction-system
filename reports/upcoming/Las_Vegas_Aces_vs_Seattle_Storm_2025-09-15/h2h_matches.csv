@@ -1,0 +1,17 @@
+game_id,scheduled,home_team,away_team,home_score,away_score,venue,season,overtime,margin
+25596e43-21b0-4411-b093-a5ca0b6480d6,2025-08-09T02:00:00+0000,Las Vegas Aces,Seattle Storm,90.0,86.0,Michelob ULTRA Arena,2025,False,4.0
+2d265850-900a-4d26-b91d-9ea1c0a1b382,2025-06-21T02:00:00+0000,Las Vegas Aces,Seattle Storm,83.0,90.0,Michelob ULTRA Arena,2025,False,-7.0
+58213aa0-65d0-474d-8f26-5b28ea18b59d,2025-06-01T22:00:00+0000,Seattle Storm,Las Vegas Aces,70.0,75.0,Climate Pledge Arena,2025,False,-5.0
+5a9dfeb9-11f2-42a8-97c9-81e381c4a9fa,2025-05-25T22:00:00+0000,Seattle Storm,Las Vegas Aces,102.0,82.0,Climate Pledge Arena,2025,False,20.0
+15ff444e-7cca-4097-98ac-c8f2549ff082,2024-09-18T02:00:00+0000,Seattle Storm,Las Vegas Aces,72.0,85.0,Climate Pledge Arena,2024,False,-13.0
+99d3a0e3-3753-49d4-b08e-9885783a4e9e,2024-07-10T19:00:00+0000,Seattle Storm,Las Vegas Aces,79.0,84.0,Climate Pledge Arena,2024,False,-5.0
+9320f67c-0dac-4674-ae00-6bef0a0e2deb,2024-06-20T02:00:00+0000,Las Vegas Aces,Seattle Storm,94.0,83.0,Michelob ULTRA Arena,2024,False,11.0
+730a6d47-dd4c-466c-9b51-0d117efcb7fa,2024-06-08T02:00:00+0000,Las Vegas Aces,Seattle Storm,65.0,78.0,Michelob ULTRA Arena,2024,False,-13.0
+53ad619e-852f-4fbf-866a-9a0463a897b4,2023-09-03T01:00:00+0000,Las Vegas Aces,Seattle Storm,103.0,77.0,Michelob ULTRA Arena,2023,False,26.0
+fccec898-2466-476a-8595-1c56564b9794,2023-07-21T02:00:00+0000,Seattle Storm,Las Vegas Aces,63.0,79.0,Climate Pledge Arena,2023,False,-16.0
+76a7c581-b49b-4c49-a567-9345868d1073,2023-06-16T02:00:00+0000,Las Vegas Aces,Seattle Storm,96.0,63.0,Michelob ULTRA Arena,2023,False,33.0
+844e7cc6-eefe-4c46-8f26-6ba1bc719444,2023-05-20T19:00:00+0000,Seattle Storm,Las Vegas Aces,64.0,105.0,Climate Pledge Arena,2023,False,-41.0
+73670ea0-8aa1-49ad-9260-c3e6e71c6618,2022-08-14T19:00:00+0000,Las Vegas Aces,Seattle Storm,109.0,100.0,Michelob ULTRA Arena,2022,False,9.0
+a1a512cb-d115-48a5-b4db-0f4a17b54f55,2022-08-07T19:00:00+0000,Seattle Storm,Las Vegas Aces,81.0,89.0,Climate Pledge Arena,2022,False,-8.0
+6a40ce71-0f17-4f03-b223-1dcf3fbac997,2022-06-30T02:00:00+0000,Seattle Storm,Las Vegas Aces,88.0,78.0,Climate Pledge Arena,2022,False,10.0
+0b7d2558-1dc6-4196-b8fb-39c9202382fd,2022-05-09T02:00:00+0000,Las Vegas Aces,Seattle Storm,85.0,74.0,Michelob ULTRA Arena,2022,False,11.0
